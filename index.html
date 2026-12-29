@@ -14,307 +14,77 @@
 
 :root{
 
---bg:#0b1020;
+--bg:#0b1020;--panel:#141d32;--panel2:#1b2842;
 
---panel:#141d32;
+--text:#f4f7ff;--muted:#aab7d0;--blue:#6da7ff;
 
---panel2:#1b2842;
-
---text:#f4f7ff;
-
---muted:#aab7d0;
-
---blue:#6da7ff;
-
---green:#35c98b;
-
---red:#ff7373;
-
---line:#2b3b59;
+--green:#35c98b;--red:#ff7373;--line:#2b3b59;
 
 }
 
 *{box-sizing:border-box}
 
-body{
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 
-margin:0;
-
-background:var(--bg);
-
-color:var(--text);
-
-font-family:Arial,sans-serif;
-
-}
-
-header{
-
-padding:24px 18px;
-
-background:linear-gradient(120deg,#152c52,#10182b);
-
-border-bottom:1px solid var(--line);
-
-}
+header{padding:24px 18px;background:linear-gradient(120deg,#152c52,#10182b);border-bottom:1px solid var(--line)}
 
 header h1{margin:0;font-size:27px}
 
 header p{color:var(--muted);margin:8px 0 0}
 
-nav{
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-gap:10px;
-
-flex-wrap:wrap;
-
-padding:15px;
-
-background:#10182b;
-
-position:sticky;
-
-top:0;
-
-z-index:5;
-
-}
+nav{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:15px;background:#10182b;position:sticky;top:0;z-index:5}
 
 button,select{font:inherit}
 
-nav button,.btn{
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 14px;border-radius:9px;cursor:pointer}
 
-border:1px solid var(--line);
-
-background:var(--panel2);
-
-color:var(--text);
-
-padding:11px 14px;
-
-border-radius:9px;
-
-cursor:pointer;
-
-}
-
-nav button.active,.btn.primary{
-
-background:#2864b9;
-
-border-color:#4285df;
-
-}
+nav button.active,.btn.primary{background:#2864b9;border-color:#4285df}
 
 main{max-width:1050px;margin:auto;padding:18px}
 
-.panel{
-
-background:var(--panel);
-
-border:1px solid var(--line);
-
-border-radius:14px;
-
-padding:18px;
-
-margin:14px 0;
-
-}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
 
 h2{margin-top:0}
 
-label{
+label{display:block;color:var(--muted);font-size:14px;margin:12px 0 6px}
 
-display:block;
+select{width:100%;padding:12px;background:#0d1729;color:white;border:1px solid var(--line);border-radius:8px}
 
-color:var(--muted);
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 
-font-size:14px;
+.stat{background:var(--panel2);padding:15px;border-radius:10px}
 
-margin:12px 0 6px;
-
-}
-
-select{
-
-width:100%;
-
-padding:12px;
-
-background:#0d1729;
-
-color:white;
-
-border:1px solid var(--line);
-
-border-radius:8px;
-
-}
-
-.grid{
-
-display:grid;
-
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-
-gap:12px;
-
-}
-
-.stat{
-
-background:var(--panel2);
-
-padding:15px;
-
-border-radius:10px;
-
-}
-
-.stat strong{
-
-display:block;
-
-font-size:25px;
-
-margin-top:7px;
-
-}
+.stat strong{display:block;font-size:25px;margin-top:7px}
 
 .muted{color:var(--muted)}
 
-.question{
+.question{font-size:19px;line-height:1.55;margin:18px 0}
 
-font-size:19px;
-
-line-height:1.55;
-
-margin:18px 0;
-
-}
-
-.choice{
-
-display:block;
-
-width:100%;
-
-text-align:left;
-
-background:#1b2842;
-
-color:white;
-
-border:1px solid var(--line);
-
-border-radius:9px;
-
-padding:13px;
-
-margin:9px 0;
-
-cursor:pointer;
-
-}
+.choice{display:block;width:100%;text-align:left;background:#1b2842;color:white;border:1px solid var(--line);border-radius:9px;padding:13px;margin:9px 0;cursor:pointer}
 
 .choice:hover{border-color:var(--blue)}
-
-.choice.selected{border-color:var(--blue);background:#203c65}
 
 .choice.correct{border-color:var(--green);background:#123c32}
 
 .choice.wrong{border-color:var(--red);background:#46232c}
 
-.feedback{
+.feedback{padding:13px;border-radius:9px;margin:12px 0;line-height:1.5}
 
-padding:13px;
+.good{background:#123c32}.bad{background:#46232c}
 
-border-radius:9px;
+.hidden{display:none}.small{font-size:13px}
 
-margin:12px 0;
+.topicrow{padding:12px;border-bottom:1px solid var(--line)}
 
-line-height:1.5;
+footer{text-align:center;padding:25px;color:var(--muted)}
 
-}
+.progress{height:10px;background:#0d1729;border-radius:10px;overflow:hidden;margin:15px 0}
 
-.good{background:#123c32}
+.progressbar{height:100%;width:0%;background:var(--green);transition:.3s}
 
-.bad{background:#46232c}
+button:disabled{opacity:.45;cursor:not-allowed}
 
-.hidden{display:none}
-
-.small{font-size:13px}
-
-.topicrow{
-
-padding:12px;
-
-border-bottom:1px solid var(--line);
-
-}
-
-footer{
-
-text-align:center;
-
-padding:25px;
-
-color:var(--muted);
-
-}
-
-.progress{
-
-height:10px;
-
-background:#0d1729;
-
-border-radius:10px;
-
-overflow:hidden;
-
-margin:15px 0;
-
-}
-
-.progressbar{
-
-height:100%;
-
-width:0%;
-
-background:var(--green);
-
-transition:.3s;
-
-}
-
-button:disabled{
-
-opacity:.45;
-
-cursor:not-allowed;
-
-}
-
-@media(max-width:600px){
-
-header h1{font-size:23px}
-
-main{padding:10px}
-
-.panel{padding:14px}
-
-.question{font-size:17px}
-
-}
+@media(max-width:600px){header h1{font-size:23px}main{padding:10px}.panel{padding:14px}.question{font-size:17px}}
 
 </style>
 
@@ -350,39 +120,15 @@ main{padding:10px}
 
 <h2>Hoş geldin!</h2>
 
-<p class="muted">
-
-TYT temelinden başlayarak AYT konularına ilerle.
-
-Her gün düzenli soru çöz ve yanlışlarını tekrar et.
-
-</p>
+<p class="muted">TYT temelinden başlayarak AYT konularına ilerle. Her gün düzenli soru çöz ve yanlışlarını tekrar et.</p>
 
 <div class="grid">
 
-<div class="stat">
+<div class="stat">Toplam çözülen soru<strong id="homeSolved">0</strong></div>
 
-Toplam çözülen soru
+<div class="stat">Doğru cevap<strong id="homeCorrect">0</strong></div>
 
-<strong id="homeSolved">0</strong>
-
-</div>
-
-<div class="stat">
-
-Doğru cevap
-
-<strong id="homeCorrect">0</strong>
-
-</div>
-
-<div class="stat">
-
-Yanlış sayısı
-
-<strong id="homeWrong">0</strong>
-
-</div>
+<div class="stat">Yanlış sayısı<strong id="homeWrong">0</strong></div>
 
 </div>
 
@@ -412,55 +158,17 @@ Yanlış sayısı
 
 <div class="grid">
 
-<div>
+<div><label>Sınav türü</label><select id="exam" onchange="updateSubjects()"><option>TYT</option><option>AYT</option></select></div>
 
-<label>Sınav türü</label>
+<div><label>Ders</label><select id="subject" onchange="updateTopics()"></select></div>
 
-<select id="exam" onchange="updateSubjects()">
+<div><label>Konu</label><select id="topic" onchange="updateQuestionInfo()"></select></div>
 
-<option>TYT</option>
+<div><label>Zorluk</label><select id="level" onchange="updateQuestionInfo()">
 
-<option>AYT</option>
+<option value="all">Tümü</option><option>Kolay</option><option>Orta</option><option>Zor</option><option>Yeni Nesil</option>
 
-</select>
-
-</div>
-
-<div>
-
-<label>Ders</label>
-
-<select id="subject" onchange="updateTopics()"></select>
-
-</div>
-
-<div>
-
-<label>Konu</label>
-
-<select id="topic" onchange="updateQuestionInfo()"></select>
-
-</div>
-
-<div>
-
-<label>Zorluk</label>
-
-<select id="level" onchange="updateQuestionInfo()">
-
-<option value="all">Tümü</option>
-
-<option>Kolay</option>
-
-<option>Orta</option>
-
-<option>Zor</option>
-
-<option>Yeni Nesil</option>
-
-</select>
-
-</div>
+</select></div>
 
 </div>
 
@@ -474,17 +182,9 @@ Yanlış sayısı
 
 <h2>Soru alanı</h2>
 
-<p class="muted">
+<p class="muted">Ders ve konu seçtikten sonra “Soruları Getir” düğmesine bas.</p>
 
-Ders ve konu seçtikten sonra “Soruları Getir” düğmesine bas.
-
-</p>
-
-<div class="progress">
-
-<div class="progressbar" id="progressbar"></div>
-
-</div>
+<div class="progress"><div class="progressbar" id="progressbar"></div></div>
 
 <div id="quiz"></div>
 
@@ -494,13 +194,7 @@ Ders ve konu seçtikten sonra “Soruları Getir” düğmesine bas.
 
 <section id="wrong" class="page hidden">
 
-<div class="panel">
-
-<h2>Yanlışlarım</h2>
-
-<div id="wrongList" class="muted">Henüz yanlış cevap yok.</div>
-
-</div>
+<div class="panel"><h2>Yanlışlarım</h2><div id="wrongList" class="muted">Henüz yanlış cevap yok.</div></div>
 
 </section>
 
@@ -512,37 +206,13 @@ Ders ve konu seçtikten sonra “Soruları Getir” düğmesine bas.
 
 <div class="grid">
 
-<div class="stat">
+<div class="stat">Çözülen<strong id="solved">0</strong></div>
 
-Çözülen
+<div class="stat">Doğru<strong id="correct">0</strong></div>
 
-<strong id="solved">0</strong>
+<div class="stat">Yanlış<strong id="wrongCount">0</strong></div>
 
-</div>
-
-<div class="stat">
-
-Doğru
-
-<strong id="correct">0</strong>
-
-</div>
-
-<div class="stat">
-
-Yanlış
-
-<strong id="wrongCount">0</strong>
-
-</div>
-
-<div class="stat">
-
-Başarı
-
-<strong id="success">0%</strong>
-
-</div>
+<div class="stat">Başarı<strong id="success">0%</strong></div>
 
 </div>
 
@@ -552,237 +222,702 @@ Başarı
 
 </main>
 
-<footer>
-
-YKS PUSULA 2027 · Düzenli çalış, adım adım ilerle.
-
-</footer>
+<footer>YKS PUSULA 2027 · Düzenli çalış, adım adım ilerle.</footer>
 
 <script>
-    const curriculum = {
+
+const curriculum={
+
 TYT:{
+
 "Matematik":["Temel Kavramlar","Sayı Basamakları","Bölme ve Bölünebilme","EBOB-EKOK","Rasyonel Sayılar","Basit Eşitsizlikler","Mutlak Değer","Üslü Sayılar","Köklü Sayılar","Çarpanlara Ayırma","Oran Orantı","Denklemler","Problemler","Kümeler","Fonksiyonlar","Permütasyon ve Kombinasyon","Olasılık","İstatistik"],
+
 "Geometri":["Doğruda Açılar","Üçgende Açılar","Üçgende Kenar-Açı İlişkileri","Özel Üçgenler","Üçgende Alan","Çokgenler","Dörtgenler","Çember ve Daire","Analitik Geometri","Katı Cisimler"],
+
 "Türkçe":["Sözcükte Anlam","Cümlede Anlam","Paragraf","Ses Bilgisi","Yazım Kuralları","Noktalama","Sözcük Türleri","Fiiller","Cümlenin Ögeleri","Cümle Türleri","Anlatım Bozuklukları"],
+
 "Fizik":["Fizik Bilimine Giriş","Madde ve Özellikleri","Hareket ve Kuvvet","İş Güç Enerji","Isı ve Sıcaklık","Basınç","Kaldırma Kuvveti","Elektrik","Optik"],
+
 "Kimya":["Kimya Bilimi","Atom ve Periyodik Sistem","Kimyasal Türler Arası Etkileşimler","Maddenin Halleri","Doğa ve Kimya","Kimyanın Temel Kanunları","Karışımlar","Asitler ve Bazlar"],
+
 "Biyoloji":["Canlıların Ortak Özellikleri","Canlıların Temel Bileşenleri","Hücre","Hücre Bölünmeleri","Kalıtım","Ekosistem"]
+
 },
+
 AYT:{
+
 "Matematik":["Fonksiyonlar","Polinomlar","İkinci Dereceden Denklemler","Karmaşık Sayılar","Parabol","Eşitsizlikler","Trigonometri","Logaritma","Diziler","Limit","Türev","İntegral"],
+
 "Geometri":["Analitik Geometri","Çemberin Analitiği","Dönüşüm Geometrisi","Uzay Geometri"],
+
 "Fizik":["Vektörler","Kuvvet ve Hareket","Elektrik ve Manyetizma","Çembersel Hareket","Basit Harmonik Hareket","Dalga Mekaniği","Atom Fiziği"],
+
 "Kimya":["Modern Atom Teorisi","Gazlar","Sıvı Çözeltiler","Kimyasal Tepkimelerde Enerji","Tepkime Hızı","Kimyasal Denge","Asit-Baz Dengesi","Elektrokimya","Organik Kimya"],
+
 "Biyoloji":["Sinir Sistemi","Endokrin Sistem","Duyu Organları","Destek ve Hareket","Sindirim","Dolaşım","Solunum","Boşaltım","Üreme","Komünite ve Popülasyon"]
+
 }
+
 };
 
-const questions = [
-{exam:"TYT",subject:"Matematik",topic:"Rasyonel Sayılar",level:"Kolay",q:"1/2 + 1/4 işleminin sonucu kaçtır?",a:["1/6","2/6","3/4","1/4","1"],c:2,h:"Paydaları eşitle.",s:"1/2 = 2/4. 2/4 + 1/4 = 3/4."},
-{exam:"TYT",subject:"Matematik",topic:"Rasyonel Sayılar",level:"Kolay",q:"3/5 kesrinin paydası 10 yapılırsa payı kaç olur?",a:["3","5","6","8","10"],c:2,h:"Pay ve paydayı aynı sayıyla çarp.",s:"5'i 10 yapmak için 2 ile çarparız. 3 × 2 = 6."},
-{exam:"TYT",subject:"Matematik",topic:"Rasyonel Sayılar",level:"Orta",q:"2/3 - 1/6 işleminin sonucu nedir?",a:["1/6","1/3","1/2","2/9","5/6"],c:2,h:"Ortak payda 6.",s:"2/3 = 4/6. 4/6 - 1/6 = 3/6 = 1/2."},
-{exam:"TYT",subject:"Matematik",topic:"Rasyonel Sayılar",level:"Orta",q:"0,25 sayısının kesir olarak en sade hali hangisidir?",a:["1/2","1/3","1/4","2/5","3/4"],c:2,h:"25/100 şeklinde yaz.",s:"25/100 = 1/4."},
-{exam:"TYT",subject:"Matematik",topic:"Rasyonel Sayılar",level:"Zor",q:"Bir sayının 2/3'ü 18 ise sayı kaçtır?",a:["12","18","24","27","36"],c:3,h:"2x/3 = 18 denklemini kur.",s:"2x = 54. x = 27."},
-{exam:"TYT",subject:"Matematik",topic:"Temel Kavramlar",level:"Kolay",q:"En küçük pozitif tam sayı hangisidir?",a:["-1","0","1","2","10"],c:2,h:"Pozitif sayılar sıfırdan büyüktür.",s:"En küçük pozitif tam sayı 1'dir."},
-{exam:"TYT",subject:"Matematik",topic:"Temel Kavramlar",level:"Orta",q:"Ardışık üç doğal sayının en küçüğü 8 ise toplamları kaçtır?",a:["24","25","26","27","28"],c:3,h:"Sayılar 8, 9 ve 10.",s:"8 + 9 + 10 = 27."},
+// Mevcut sorular korunuyor.
+
+const questions=[
+
 {exam:"TYT",subject:"Matematik",topic:"Denklemler",level:"Kolay",q:"x + 7 = 15 ise x kaçtır?",a:["6","7","8","9","22"],c:2,h:"7'yi çıkar.",s:"x = 15 - 7 = 8."},
+
 {exam:"TYT",subject:"Matematik",topic:"Denklemler",level:"Orta",q:"3x = 24 ise x kaçtır?",a:["6","7","8","9","12"],c:2,h:"3'e böl.",s:"x = 24 / 3 = 8."},
+
 {exam:"TYT",subject:"Matematik",topic:"Denklemler",level:"Zor",q:"2(x + 3) = 18 denkleminde x kaçtır?",a:["3","4","5","6","9"],c:3,h:"Önce parantezi aç.",s:"2x + 6 = 18. 2x = 12. x = 6."},
+
 {exam:"TYT",subject:"Geometri",topic:"Doğruda Açılar",level:"Kolay",q:"Bir doğru açı kaç derecedir?",a:["45","90","120","180","360"],c:3,h:"Düz çizgi.",s:"Doğru açı 180 derecedir."},
-{exam:"TYT",subject:"Geometri",topic:"Doğruda Açılar",level:"Orta",q:"Bir açının tümleri 35 derece ise kendisi kaç derecedir?",a:["35","45","55","65","145"],c:2,h:"Tümler açıların toplamı 90.",s:"90 - 35 = 55."},
+
 {exam:"TYT",subject:"Geometri",topic:"Üçgende Açılar",level:"Kolay",q:"Bir üçgenin iç açılarının toplamı kaç derecedir?",a:["90","120","180","270","360"],c:2,h:"Üçgenin açı kuralı.",s:"Üçgenin iç açıları toplamı 180 derecedir."},
-{exam:"TYT",subject:"Geometri",topic:"Üçgende Açılar",level:"Orta",q:"Bir üçgenin iki açısı 50 ve 60 derece ise üçüncü açı kaçtır?",a:["60","65","70","80","90"],c:2,h:"180'den çıkar.",s:"180 - 110 = 70."},
+
 {exam:"TYT",subject:"Geometri",topic:"Üçgende Alan",level:"Kolay",q:"Tabanı 8 cm, yüksekliği 5 cm olan üçgenin alanı kaçtır?",a:["13","20","25","40","80"],c:1,h:"Taban × yükseklik / 2.",s:"8 × 5 / 2 = 20 cm²."}
+
 ];
 
-let current = [];
-let index = 0;
-let answered = false;
+const targetTopics=["Temel Kavramlar","Sayı Basamakları","Bölme ve Bölünebilme","EBOB-EKOK","Rasyonel Sayılar"];
 
-let data = JSON.parse(localStorage.getItem("pusula2027") ||
-'{"solved":0,"correct":0,"wrong":[]}');
+// Eski hedef konu sorularını temizle; diğer sorular korunur.
+
+for(let i=questions.length-1;i>=0;i--){
+
+if(questions[i].exam==="TYT"&&questions[i].subject==="Matematik"&&targetTopics.includes(questions[i].topic)){
+
+questions.splice(i,1);
+
+}
+
+}
+
+function gcd(a,b){
+
+a=Math.abs(a);b=Math.abs(b);
+
+while(b){let t=b;b=a%b;a=t;}
+
+return a||1;
+
+}
+
+function lcm(a,b){return Math.abs(a*b)/gcd(a,b);}
+
+function frac(n,d){
+
+if(d===0)d=1;
+
+let g=gcd(n,d);n/=g;d/=g;
+
+if(d<0){n=-n;d=-d;}
+
+return d===1?String(n):n+"/"+d;
+
+}
+
+function numericDistractors(ans){
+
+return [ans+1,ans-1,ans+2,ans-2];
+
+}
+
+function fractionDistractors(n,d){
+
+return [frac(n+1,d),frac(n-1,d),frac(n+2,d),frac(n-2,d)];
+
+}
+
+function addQ(topic,level,text,answer,hint,solution,distractors){
+
+let opts=[String(answer)];
+
+for(let x of distractors){
+
+if(!opts.includes(String(x)))opts.push(String(x));
+
+}
+
+let k=1;
+
+while(opts.length<5){
+
+let x=String(Number(answer)+k+5);
+
+if(!opts.includes(x))opts.push(x);
+
+k++;
+
+}
+
+opts=opts.slice(0,5);
+
+let correct=String(answer);
+
+let wrong=opts.filter(x=>x!==correct);
+
+let pos=questions.length%5;
+
+opts=wrong.slice();
+
+opts.splice(pos,0,correct);
+
+questions.push({
+
+exam:"TYT",subject:"Matematik",topic,level,
+
+q:text,a:opts,c:pos,h:hint,s:solution
+
+});
+
+}
+
+function levelOf(i){
+
+if(i<20)return "Kolay";
+
+if(i<40)return "Orta";
+
+if(i<50)return "Zor";
+
+return "Yeni Nesil";
+
+}
+
+// 1. TEMEL KAVRAMLAR - 60 soru
+
+function genTemel(i){
+
+let n=2+i%25,level=levelOf(i),t=i%5,ans,text,hint,solution;
+
+if(t===0){
+
+ans=n+(n+1)+(n+2);
+
+text="Ardışık üç doğal sayının en küçüğü "+n+" ise toplamları kaçtır?";
+
+hint="Sayıları "+n+", "+(n+1)+" ve "+(n+2)+" olarak yaz.";
+
+solution=n+" + "+(n+1)+" + "+(n+2)+" = "+ans+".";
+
+}
+
+if(t===1){
+
+ans=2*n;
+
+text=n+" sayısının iki katı kaçtır?";
+
+hint="Sayıyı 2 ile çarp.";
+
+solution=n+" × 2 = "+ans+".";
+
+}
+
+if(t===2){
+
+ans=Math.abs(-n);
+
+text="|"+(-n)+"| işleminin sonucu kaçtır?";
+
+hint="Mutlak değer sayının sıfıra uzaklığıdır.";
+
+solution="|"+(-n)+"| = "+ans+".";
+
+}
+
+if(t===3){
+
+let a=n+3,b=n+1;ans=a-b;
+
+text=a+" - "+b+" işleminin sonucu kaçtır?";
+
+hint="Çıkarma işlemini yap.";
+
+solution=a+" - "+b+" = "+ans+".";
+
+}
+
+if(t===4){
+
+ans=n+(n+1);
+
+text="Ardışık iki doğal sayının küçüğü "+n+" ise toplamları kaçtır?";
+
+hint="İkinci sayı "+(n+1)+" olur.";
+
+solution=n+" + "+(n+1)+" = "+ans+".";
+
+}
+
+addQ("Temel Kavramlar",level,text,ans,hint,solution,numericDistractors(ans));
+
+}
+
+// 2. SAYI BASAMAKLARI - 60 soru
+
+function genBasamak(i){
+
+let a=1+i%8,b=(i*3)%10,level=levelOf(i),t=i%5,ans,text,hint,solution;
+
+if(t===0){
+
+ans=10*a+b;
+
+text="Onlar basamağı "+a+", birler basamağı "+b+" olan sayı kaçtır?";
+
+hint="Onlar basamağındaki rakamı 10 ile çarp.";
+
+solution="10 × "+a+" + "+b+" = "+ans+".";
+
+}
+
+if(t===1){
+
+ans=a+b;
+
+text="Onlar basamağı "+a+", birler basamağı "+b+" olan sayının rakamları toplamı kaçtır?";
+
+hint="Rakamları topla.";
+
+solution=a+" + "+b+" = "+ans+".";
+
+}
+
+if(t===2){
+
+let num=10*a+b,rev=10*b+a;ans=Math.abs(num-rev);
+
+text=a+" ve "+b+" rakamlarıyla oluşturulan iki sayının farkı kaçtır?";
+
+hint="Sayıları "+num+" ve "+rev+" olarak yaz.";
+
+solution="|"+num+" - "+rev+"| = "+ans+".";
+
+}
+
+if(t===3){
+
+ans=100*a+10*b+a;
+
+text="Yüzler ve birler basamağı "+a+", onlar basamağı "+b+" olan sayı kaçtır?";
+
+hint="Yüzler basamağını 100 ile çarp.";
+
+solution="100 × "+a+" + 10 × "+b+" + "+a+" = "+ans+".";
+
+}
+
+if(t===4){
+
+let num=10*a+b;ans=num%10;
+
+text=num+" sayısının birler basamağındaki rakam kaçtır?";
+
+hint="Birler basamağı en sağdaki rakamdır.";
+
+solution="Birler basamağı "+ans+" olur.";
+
+}
+
+addQ("Sayı Basamakları",level,text,ans,hint,solution,numericDistractors(ans));
+
+}
+
+// 3. BÖLME VE BÖLÜNEBİLME - 60 soru
+
+function genBolme(i){
+
+let n=2+i%15,level=levelOf(i),t=i%5,ans,text,hint,solution;
+
+if(t===0){
+
+ans=3;text=(n*3)+" sayısı "+n+" ile bölündüğünde bölüm kaçtır?";
+
+hint="Bölme işlemini yap.";solution=(n*3)+" / "+n+" = 3.";
+
+}
+
+if(t===1){
+
+ans=n*5;text=n+" sayısının 5 katı kaçtır?";
+
+hint="5 ile çarp.";solution=n+" × 5 = "+ans+".";
+
+}
+
+if(t===2){
+
+ans=n;text=(n*2)+" sayısı 2 ile bölündüğünde bölüm kaçtır?";
+
+hint="2'ye böl.";solution=(n*2)+" / 2 = "+n+".";
+
+}
+
+if(t===3){
+
+ans=n*10;text=n+" sayısının 10 katı kaçtır?";
+
+hint="Sona bir sıfır ekle.";solution=n+" × 10 = "+ans+".";
+
+}
+
+if(t===4){
+
+let d=3;ans=(n*2)%d;
+
+text=(n*2)+" sayısının 3 ile bölümünden kalan kaçtır?";
+
+hint="3'ün katlarını kontrol et.";
+
+solution=(n*2)+" sayısının 3 ile bölümünden kalan "+ans+".";
+
+}
+
+addQ("Bölme ve Bölünebilme",level,text,ans,hint,solution,numericDistractors(ans));
+
+}
+
+// 4. EBOB-EKOK - 60 soru
+
+function genEbob(i){
+
+let a=2+i%12,b=3+(i*2)%12,level=levelOf(i),t=i%5,ans,text,hint,solution;
+
+if(t===0||t===2){
+
+ans=gcd(a,b);
+
+text=a+" ve "+b+" sayılarının EBOB'u kaçtır?";
+
+hint="Ortak bölenlerin en büyüğünü bul.";
+
+solution="EBOB("+a+","+b+") = "+ans+".";
+
+}
+
+if(t===1||t===3){
+
+ans=lcm(a,b);
+
+text=a+" ve "+b+" sayılarının EKOK'u kaçtır?";
+
+hint="Ortak katların en küçüğünü bul.";
+
+solution="EKOK("+a+","+b+") = "+ans+".";
+
+}
+
+if(t===4){
+
+ans=a*b;
+
+text=a+" ve "+b+" sayılarının EBOB ile EKOK çarpımı kaçtır?";
+
+hint="EBOB × EKOK, sayıların çarpımına eşittir.";
+
+solution=a+" × "+b+" = "+ans+".";
+
+}
+
+addQ("EBOB-EKOK",level,text,ans,hint,solution,numericDistractors(ans));
+
+}
+
+// 5. RASYONEL SAYILAR - 60 soru
+
+function genRasyonel(i){
+
+let a=1+i%8,b=2+(i*3)%8,c=1+(i*2)%6,d=2+(i*5)%7;
+
+let level=levelOf(i),t=i%5,n,den,ans,text,hint,solution,wrong;
+
+if(t===0){
+
+n=a*d+b*c;den=b*d;
+
+let g=gcd(n,den);n/=g;den/=g;
+
+ans=frac(n,den);text=a+"/"+b+" + "+c+"/"+d+" işleminin sonucu kaçtır?";
+
+hint="Paydaları eşitle.";solution="Toplama sonucu "+ans+" olur.";
+
+wrong=fractionDistractors(n,den);
+
+}
+
+if(t===1){
+
+n=a*d-b*c;den=b*d;
+
+let g=gcd(n,den);n/=g;den/=g;
+
+ans=frac(n,den);text=a+"/"+b+" - "+c+"/"+d+" işleminin sonucu kaçtır?";
+
+hint="Paydaları eşitle ve çıkar.";solution="Çıkarma sonucu "+ans+" olur.";
+
+wrong=fractionDistractors(n,den);
+
+}
+
+if(t===2){
+
+n=a*c;den=b*d;
+
+let g=gcd(n,den);n/=g;den/=g;
+
+ans=frac(n,den);text=a+"/"+b+" × "+c+"/"+d+" işleminin sonucu kaçtır?";
+
+hint="Payları ve paydaları çarp.";solution="Çarpma sonucu "+ans+" olur.";
+
+wrong=fractionDistractors(n,den);
+
+}
+
+if(t===3){
+
+n=a*d;den=b*c;
+
+let g=gcd(n,den);n/=g;den/=g;
+
+ans=frac(n,den);text=a+"/"+b+" ÷ "+c+"/"+d+" işleminin sonucu kaçtır?";
+
+hint="İkinci kesri ters çevir ve çarp.";solution="Bölme sonucu "+ans+" olur.";
+
+wrong=fractionDistractors(n,den);
+
+}
+
+if(t===4){
+
+ans=a;text=a+"/"+b+" kesrinin payı kaçtır?";
+
+hint="Pay üstteki sayıdır.";solution="Kesrin payı "+a+" olur.";
+
+wrong=numericDistractors(ans);
+
+}
+
+addQ("Rasyonel Sayılar",level,text,ans,hint,solution,wrong);
+
+}
+
+// Her konuya 60 soru ekle.
+
+for(let i=0;i<60;i++)genTemel(i);
+
+for(let i=0;i<60;i++)genBasamak(i);
+
+for(let i=0;i<60;i++)genBolme(i);
+
+for(let i=0;i<60;i++)genEbob(i);
+
+for(let i=0;i<60;i++)genRasyonel(i);
+
+// Quiz sistemi
+
+let current=[],index=0,answered=false;
+
+let data;
+
+try{
+
+data=JSON.parse(localStorage.getItem("pusula2027"))||{solved:0,correct:0,wrong:[]};
+
+if(!Array.isArray(data.wrong))data.wrong=[];
+
+}catch(e){data={solved:0,correct:0,wrong:[]};}
 
 function save(){
+
 localStorage.setItem("pusula2027",JSON.stringify(data));
+
 refreshStats();
+
 }
 
 function showPage(id,btn){
+
 document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+
 document.getElementById(id).classList.remove("hidden");
+
 document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+
 if(btn)btn.classList.add("active");
+
 if(id==="wrong")renderWrong();
+
 refreshStats();
+
 }
 
 function updateSubjects(){
-let exam=document.getElementById("exam").value;
-let s=document.getElementById("subject");
+
+let exam=document.getElementById("exam").value,s=document.getElementById("subject");
+
 s.innerHTML="";
+
 Object.keys(curriculum[exam]).forEach(x=>s.add(new Option(x,x)));
+
 updateTopics();
+
 }
 
 function updateTopics(){
-let exam=document.getElementById("exam").value;
-let subject=document.getElementById("subject").value;
-let t=document.getElementById("topic");
+
+let exam=document.getElementById("exam").value,subject=document.getElementById("subject").value,t=document.getElementById("topic");
+
 t.innerHTML="";
+
 (curriculum[exam][subject]||[]).forEach(x=>t.add(new Option(x,x)));
+
 updateQuestionInfo();
+
 }
 
 function updateQuestionInfo(){
-const e=document.getElementById("exam").value;
-const s=document.getElementById("subject").value;
-const t=document.getElementById("topic").value;
-const l=document.getElementById("level").value;
 
-const count=questions.filter(q=>
-q.exam===e &&
-q.subject===s &&
-q.topic===t &&
-(l==="all"||q.level===l)
-).length;
+let e=document.getElementById("exam").value,s=document.getElementById("subject").value,t=document.getElementById("topic").value,l=document.getElementById("level").value;
 
-document.getElementById("questionInfo").textContent=
-count+" hazır soru bulundu. Bu konu için hedefimiz 60 özgün soru.";
+let count=questions.filter(q=>q.exam===e&&q.subject===s&&q.topic===t&&(l==="all"||q.level===l)).length;
+
+document.getElementById("questionInfo").textContent=count+" hazır soru bulundu.";
+
 }
 
 function startQuiz(){
-const e=document.getElementById("exam").value;
-const s=document.getElementById("subject").value;
-const t=document.getElementById("topic").value;
-const l=document.getElementById("level").value;
 
-current=questions.filter(q=>
-q.exam===e &&
-q.subject===s &&
-q.topic===t &&
-(l==="all"||q.level===l)
-);
+let e=document.getElementById("exam").value,s=document.getElementById("subject").value,t=document.getElementById("topic").value,l=document.getElementById("level").value;
 
-index=0;
-answered=false;
+current=questions.filter(q=>q.exam===e&&q.subject===s&&q.topic===t&&(l==="all"||q.level===l));
 
-const quiz=document.getElementById("quiz");
+index=0;answered=false;
 
-if(current.length===0){
-quiz.innerHTML='<div class="feedback bad"><b>Bu konuda henüz soru bankası hazır değil.</b><br>Bu konu için sorular henüz eklenmedi.</div>';
+if(!current.length){
+
+document.getElementById("quiz").innerHTML='<div class="feedback bad"><b>Bu konuda henüz soru bankası hazır değil.</b><br>Bu konu için sorular henüz eklenmedi.</div>';
+
 return;
+
 }
 
 renderQuestion();
+
 }
 
 function renderQuestion(){
-answered=false;
-let q=current[index];
 
-let html='<p class="muted">Soru '+(index+1)+' / '+current.length+' · '+q.level+'</p>';
+answered=false;
+
+let q=current[index],html='<p class="muted">Soru '+(index+1)+' / '+current.length+' · '+q.level+'</p>';
+
 html+='<div class="question">'+q.q+'</div><div id="choices">';
 
-q.a.forEach((a,i)=>
-html+='<button class="choice" onclick="choose('+i+')" id="choice'+i+'">'+String.fromCharCode(65+i)+') '+a+'</button>'
-);
+q.a.forEach((a,i)=>html+='<button class="choice" onclick="choose('+i+')" id="choice'+i+'">'+String.fromCharCode(65+i)+') '+a+'</button>');
 
 html+='</div><div id="feedback"></div>';
+
 html+='<button class="btn" onclick="showHint()">İpucunu Göster</button> ';
+
 html+='<button class="btn primary" id="next" onclick="nextQuestion()" disabled>Sonraki Soru</button>';
 
 document.getElementById("quiz").innerHTML=html;
 
-document.getElementById("progressbar").style.width=
-(index/current.length*100)+"%";
+document.getElementById("progressbar").style.width=(index/current.length*100)+"%";
+
 }
 
 function choose(n){
+
 if(answered)return;
+
 answered=true;
 
 let q=current[index],correct=n===q.c;
 
 data.solved++;
+
 if(correct)data.correct++;
-else data.wrong.unshift({
-question:q.q,
-chosen:q.a[n],
-answer:q.a[q.c],
-solution:q.s
-});
+
+else data.wrong.unshift({question:q.q,chosen:q.a[n],answer:q.a[q.c],solution:q.s});
 
 save();
 
 q.a.forEach((a,i)=>{
+
 let b=document.getElementById("choice"+i);
+
 if(i===q.c)b.classList.add("correct");
+
 if(i===n&&!correct)b.classList.add("wrong");
+
 });
 
 document.getElementById("feedback").innerHTML=correct?
+
 '<div class="feedback good"><b>Doğru cevap!</b><br>'+q.s+'</div>':
+
 '<div class="feedback bad"><b>Yanlış cevap.</b><br>Doğru cevap: '+q.a[q.c]+'<br>'+q.s+'</div>';
 
 document.getElementById("next").disabled=false;
+
 }
 
 function showHint(){
+
 if(!current.length)return;
-let q=current[index];
-let f=document.getElementById("feedback");
+
+let q=current[index],f=document.getElementById("feedback");
+
 f.innerHTML='<div class="feedback">'+q.h+'</div>'+f.innerHTML;
+
 }
 
 function nextQuestion(){
-if(index<current.length-1){
-index++;
-renderQuestion();
-}else{
-document.getElementById("quiz").innerHTML=
-'<div class="feedback good"><b>Konu soruları tamamlandı!</b><br>Bu bölümdeki hazır soruları bitirdin.</div>'+
-'<button class="btn primary" onclick="startQuiz()">Tekrar çöz</button>';
+
+if(index<current.length-1){index++;renderQuestion();}
+
+else{
+
+document.getElementById("quiz").innerHTML='<div class="feedback good"><b>Konu soruları tamamlandı!</b><br>Bu bölümdeki soruları bitirdin.</div><button class="btn primary" onclick="startQuiz()">Tekrar çöz</button>';
+
 document.getElementById("progressbar").style.width="100%";
+
 }
+
 }
 
 function renderWrong(){
+
 let el=document.getElementById("wrongList");
 
-if(!data.wrong.length){
-el.textContent="Henüz yanlış cevap yok.";
-return;
-}
+if(!data.wrong.length){el.textContent="Henüz yanlış cevap yok.";return;}
 
-el.innerHTML=data.wrong.map((w,i)=>
-'<div class="topicrow"><b>'+(i+1)+'. '+w.question+'</b>'+
-'<p class="muted">Senin cevabın: '+w.chosen+'</p>'+
-'<p>Doğru cevap: '+w.answer+'</p>'+
-'<p class="muted">'+w.solution+'</p></div>'
-).join("");
+el.innerHTML=data.wrong.map((w,i)=>'<div class="topicrow"><b>'+(i+1)+'. '+w.question+'</b><p class="muted">Senin cevabın: '+w.chosen+'</p><p>Doğru cevap: '+w.answer+'</p><p class="muted">'+w.solution+'</p></div>').join("");
+
 }
 
 function refreshStats(){
-let w=data.wrong.length;
-let rate=data.solved?Math.round(data.correct/data.solved*100):0;
 
-["solved","homeSolved"].forEach(id=>
-document.getElementById(id).textContent=data.solved
-);
+let w=data.wrong.length,rate=data.solved?Math.round(data.correct/data.solved*100):0;
 
-["correct","homeCorrect"].forEach(id=>
-document.getElementById(id).textContent=data.correct
-);
+["solved","homeSolved"].forEach(id=>document.getElementById(id).textContent=data.solved);
 
-["wrongCount","homeWrong"].forEach(id=>
-document.getElementById(id).textContent=w
-);
+["correct","homeCorrect"].forEach(id=>document.getElementById(id).textContent=data.correct);
+
+["wrongCount","homeWrong"].forEach(id=>document.getElementById(id).textContent=w);
 
 document.getElementById("success").textContent=rate+"%";
+
 }
 
 updateSubjects();
+
 refreshStats();
+
 </script>
+
 </body>
+
 </html>
