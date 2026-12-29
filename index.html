@@ -876,13 +876,15 @@ f.innerHTML='<div class="feedback">'+q.h+'</div>'+f.innerHTML;
 
 function nextQuestion(){
 
-if(index<current.length-1){index++;renderQuestion();}
+    if(index<current.length-1){
+        index++;
+        renderQuestion();
+    } else {
+        document.getElementById("quiz").innerHTML =
+        '<div class="feedback good"><b>Konu soruları tamamlandı!</b><br>Bu bölümdeki soruları bitirdin.</div><button class="btn primary" onclick="startQuiz()">Tekrar çöz</button>';
 
-else{
-
-document.getElementById("quiz").innerHTML='<div class="feedback good"><b>Konu soruları tamamlandı!</b><br>Bu bölümdeki soruları bitirdin.</div><button class="btn primary" onclick="startQuiz()">Tekrar çöz</button>';
-
-document.getElementById("progressbar").style.width="100%";
+        document.getElementById("progressbar").style.width="100%";
+    }
 
 }
 
