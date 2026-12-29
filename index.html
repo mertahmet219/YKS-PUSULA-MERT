@@ -886,7 +886,6 @@ document.getElementById("progressbar").style.width="100%";
 
 }
 
-}
 
 function renderWrong(){
 
@@ -900,15 +899,31 @@ el.innerHTML=data.wrong.map((w,i)=>'<div class="topicrow"><b>'+(i+1)+'. '+w.ques
 
 function refreshStats(){
 
-let w=data.wrong.length,rate=data.solved?Math.round(data.correct/data.solved*100):0;
+let solved = Number(data.solved) || 0;
+let correct = Number(data.correct) || 0;
+let w = Array.isArray(data.wrong) ? data.wrong.length : 0;
 
-["solved","homeSolved"].forEach(id=>document.getElementById(id).textContent=data.solved);
+let rate = solved > 0
+    ? Math.round((correct / solved) * 100)
+    : 0;
 
-["correct","homeCorrect"].forEach(id=>document.getElementById(id).textContent=data.correct);
+["solved","homeSolved"].forEach(id=>{
+    let el = document.getElementById(id);
+    if(el) el.textContent = solved;
+});
 
-["wrongCount","homeWrong"].forEach(id=>document.getElementById(id).textContent=w);
+["correct","homeCorrect"].forEach(id=>{
+    let el = document.getElementById(id);
+    if(el) el.textContent = correct;
+});
 
-document.getElementById("success").textContent=rate+"%";
+["wrongCount","homeWrong"].forEach(id=>{
+    let el = document.getElementById(id);
+    if(el) el.textContent = w;
+});
+
+let successEl = document.getElementById("success");
+if(successEl) successEl.textContent = rate + "%";
 
 }
 
