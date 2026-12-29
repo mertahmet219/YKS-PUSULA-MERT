@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YKS Mimarlık 2027</title>
+
+<style>
+
+:root {
+
+  --bg:#0b1020;
+
+  --panel:#151d31;
+
+  --panel2:#1c2740;
+
+  --text:#f1f5f9;
+
+  --muted:#94a3b8;
+
+  --blue:#6366f1;
+
+  --green:#22c55e;
+
+  --red:#ef4444;
+
+  --border:#2c3852;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  font-family:Arial,sans-serif;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+}
+
+header{
+
+  padding:20px;
+
+  background:linear-gradient(135deg,#312e81,#0b1020);
+
+  border-bottom:1px solid var(--border);
+
+}
+
+header h1{margin:0 0 8px;font-size:25px}
+
+header p{margin:0;color:#cbd5e1}
+
+.container{
+
+  max-width:1200px;
+
+  margin:auto;
+
+  padding:18px;
+
+}
+
+.nav{
+
+  display:flex;
+
+  gap:8px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:20px;
+
+}
+
+button,select{
+
+  padding:11px 14px;
+
+  border-radius:9px;
+
+  border:1px solid var(--border);
+
+  background:var(--panel2);
+
+  color:white;
+
+  cursor:pointer;
+
+  font-size:14px;
+
+}
+
+button:hover{filter:brightness(1.15)}
+
+button.active{background:var(--blue)}
+
+button.primary{background:var(--blue)}
+
+button.success{background:#15803d}
+
+button.danger{background:#991b1b}
+
+input{
+
+  padding:12px;
+
+  border-radius:8px;
+
+  background:var(--bg);
+
+  color:white;
+
+  border:1px solid var(--border);
+
+}
+
+.card{
+
+  background:var(--panel);
+
+  border:1px solid var(--border);
+
+  border-radius:14px;
+
+  padding:18px;
+
+  margin-bottom:15px;
+
+}
+
+.grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+
+  gap:15px;
+
+}
+
+.stat{
+
+  font-size:28px;
+
+  font-weight:bold;
+
+  margin-top:10px;
+
+}
+
+.muted{color:var(--muted)}
+
+.hidden{display:none!important}
+
+.progress{
+
+  background:#273149;
+
+  border-radius:20px;
+
+  height:9px;
+
+  overflow:hidden;
+
+  margin-top:12px;
+
+}
+
+.progress div{
+
+  background:var(--green);
+
+  height:100%;
+
+  width:0%;
+
+}
+
+.question{
+
+  font-size:19px;
+
+  line-height:1.7;
+
+  margin:20px 0;
+
+}
+
+.option{
+
+  display:block;
+
+  width:100%;
+
+  text-align:left;
+
+  margin:10px 0;
+
+  padding:14px;
+
+  background:var(--panel2);
+
+}
+
+.option.selected{border-color:var(--blue)}
+
+.option.correct{background:#14532d;border-color:var(--green)}
+
+.option.wrong{background:#7f1d1d;border-color:var(--red)}
+
+.result{
+
+  padding:15px;
+
+  border-radius:10px;
+
+  margin-top:15px;
+
+  line-height:1.7;
+
+}
+
+.result.good{background:#14532d}
+
+.result.bad{background:#7f1d1d}
+
+.subject{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+}
+
+.subject button{margin-top:8px}
+
+footer{
+
+  text-align:center;
+
+  padding:25px;
+
+  color:var(--muted);
+
+}
+
+@media(max-width:600px){
+
+  header h1{font-size:21px}
+
+  .container{padding:10px}
+
+  .question{font-size:17px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>🎓 YKS Mimarlık 2027</h1>
+
+  <p>TYT temelden AYT'ye • Kişisel çalışma ve soru çözme sistemi</p>
+
+</header>
+
+<div class="container">
+
+<div class="nav">
+
+  <button class="active" onclick="showPage('home',this)">🏠 Ana Sayfa</button>
+
+  <button onclick="showPage('study',this)">📚 Dersler</button>
+
+  <button onclick="showPage('quiz',this)">📝 Soru Çöz</button>
+
+  <button onclick="showPage('exam',this)">⏱️ Mini Deneme</button>
+
+  <button onclick="showPage('wrong',this)">❌ Yanlış Defteri</button>
+
+  <button onclick="showPage('stats',this)">📊 İstatistik</button>
+
+</div>
+
+<!-- ANA SAYFA -->
+
+<section id="home">
+
+<div class="grid">
+
+<div class="card">
+
+  <div class="muted">Toplam çözülen soru</div>
+
+  <div class="stat" id="totalQuestions">0</div>
+
+</div>
+
+<div class="card">
+
+  <div class="muted">Doğru cevap</div>
+
+  <div class="stat" id="totalCorrect">0</div>
+
+</div>
+
+<div class="card">
+
+  <div class="muted">Başarı yüzdesi</div>
+
+  <div class="stat" id="successRate">%0</div>
+
+</div>
+
+<div class="card">
+
+  <div class="muted">Yanlış defteri</div>
+
+  <div class="stat" id="wrongCount">0</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+  <h2>🎯 Hedefin</h2>
+
+  <p>Mimarlık • 2027 YKS</p>
+
+  <p class="muted">Öncelik: TYT matematik temeli → TYT tamamlanması → AYT sayısal.</p>
+
+</div>
+
+<div class="card">
+
+  <h2>📅 Günlük çalışma</h2>
+
+  <p>Bugünkü çözdüğün soru: <b id="todayQuestions">0</b></p>
+
+  <div class="progress"><div id="dailyBar"></div></div>
+
+  <p class="muted">Günlük hedef: 30 soru</p>
+
+</div>
+
+<div class="card">
+
+  <h2>🔥 Günlük hedef</h2>
+
+  <button class="primary" onclick="startDaily()">30 Soruluk Günlük Çalışmayı Başlat</button>
+
+</div>
+
+</section>
+
+<!-- DERSLER -->
+
+<section id="study" class="hidden">
+
+<div class="card">
+
+  <h2>📚 Ders seçimi</h2>
+
+  <p class="muted">Bir ders seçerek soru çözmeye başlayabilirsin.</p>
+
+</div>
+
+<div id="subjectList" class="grid"></div>
+
+</section>
+
+<!-- SORU ÇÖZ -->
+
+<section id="quiz" class="hidden">
+
+<div class="card">
+
+<h2>📝 Soru Çözme Merkezi</h2>
+
+<div class="grid">
+
+<div>
+
+<label>Ders</label><br><br>
+
+<select id="subjectSelect" onchange="loadQuestion()">
+
+<option value="Matematik">TYT Matematik</option>
+
+<option value="Türkçe">TYT Türkçe</option>
+
+<option value="Fizik">Fizik</option>
+
+<option value="Kimya">Kimya</option>
+
+<option value="Biyoloji">Biyoloji</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Seviye</label><br><br>
+
+<select id="levelSelect" onchange="loadQuestion()">
+
+<option value="Kolay">Kolay</option>
+
+<option value="Orta">Orta</option>
+
+<option value="Zor">Zor</option>
+
+<option value="Karışık">Karışık</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Sınav</label><br><br>
+
+<select id="examSelect" onchange="loadQuestion()">
+
+<option value="TYT">TYT</option>
+
+<option value="AYT">AYT</option>
+
+</select>
+
+</div>
+
+</div>
+
+<hr style="border-color:var(--border);margin:20px 0">
+
+<div id="questionArea">
+
+<p class="muted">Soru hazırlanıyor...</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MİNİ DENEME -->
+
+<section id="exam" class="hidden">
+
+<div class="card">
+
+<h2>⏱️ Mini Deneme</h2>
+
+<p>10 soruluk mini deneme. Süre: 20 dakika.</p>
+
+<button class="primary" onclick="startExam()">Denemeyi Başlat</button>
+
+<div id="examArea"></div>
+
+</div>
+
+</section>
+
+<!-- YANLIŞ DEFTERİ -->
+
+<section id="wrong" class="hidden">
+
+<div class="card">
+
+<h2>❌ Yanlış Defterim</h2>
+
+<p class="muted">Yanlış yaptığın sorular burada saklanır.</p>
+
+<div id="wrongArea"></div>
+
+</div>
+
+</section>
+
+<!-- İSTATİSTİK -->
+
+<section id="stats" class="hidden">
+
+<div class="card">
+
+<h2>📊 İstatistikler</h2>
+
+<div class="grid">
+
+<div>
+
+<p class="muted">Toplam soru</p>
+
+<div class="stat" id="statTotal">0</div>
+
+</div>
+
+<div>
+
+<p class="muted">Doğru</p>
+
+<div class="stat" id="statCorrect">0</div>
+
+</div>
+
+<div>
+
+<p class="muted">Yanlış</p>
+
+<div class="stat" id="statWrong">0</div>
+
+</div>
+
+<div>
+
+<p class="muted">Başarı</p>
+
+<div class="stat" id="statPercent">%0</div>
+
+</div>
+
+</div>
+
+<h3>Ders bazlı başarı</h3>
+
+<div id="subjectStats"></div>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+YKS Mimarlık 2027 • Kişisel eğitim platformun
+
+</footer>
+
+<script>
+
+/* ==========================
+
+   VERİLER
+
+========================== */
+
+const subjects = [
+
+"Matematik",
+
+"Türkçe",
+
+"Fizik",
+
+"Kimya",
+
+"Biyoloji"
+
+];
+
+const database = {
+
+Matematik:[
+
+{
+
+level:"Kolay",
+
+topic:"Rasyonel Sayılar",
+
+q:"3/4 + 1/4 işleminin sonucu kaçtır?",
+
+options:["1","2","1/2","3/4","4"],
+
+answer:0,
+
+hint:"Paydalar aynıysa payları toplayabilirsin.",
+
+solution:"3/4 + 1/4 = 4/4 = 1."
+
+},
+
+{
+
+level:"Kolay",
+
+topic:"Temel İşlemler",
+
+q:"8 + 4 × 2 işleminin sonucu kaçtır?",
+
+options:["24","16","20","12","18"],
+
+answer:1,
+
+hint:"İşlem önceliğine dikkat et.",
+
+solution:"Önce çarpma yapılır: 4 × 2 = 8. Sonra 8 + 8 = 16."
+
+},
+
+{
+
+level:"Orta",
+
+topic:"Denklemler",
+
+q:"2x + 6 = 14 olduğuna göre x kaçtır?",
+
+options:["2","3","4","5","6"],
+
+answer:2,
+
+hint:"Önce 6'yı karşı tarafa geçir.",
+
+solution:"2x = 14 - 6 = 8. x = 8/2 = 4."
+
+},
+
+{
+
+level:"Zor",
+
+topic:"Problemler",
+
+q:"Bir sayının 3 katının 5 fazlası 26 ise sayı kaçtır?",
+
+options:["5","6","7","8","9"],
+
+answer:2,
+
+hint:"Bilinmeyen sayıya x diyebilirsin.",
+
+solution:"3x + 5 = 26. 3x = 21. x = 7."
+
+}
+
+],
+
+Türkçe:[
+
+{
+
+level:"Kolay",
+
+topic:"Sözcükte Anlam",
+
+q:"'Konuşmak' sözcüğünün eş anlamlısı hangisidir?",
+
+options:["Susmak","Söyleşmek","Dinlemek","Bakmak","Yazmak"],
+
+answer:1,
+
+hint:"İletişim kurmakla ilgili bir sözcük.",
+
+solution:"Söyleşmek, konuşmak anlamında kullanılabilir."
+
+},
+
+{
+
+level:"Orta",
+
+topic:"Cümlede Anlam",
+
+q:"'Çok çalışmasına rağmen başarılı olamadı.' cümlesinde hangi anlam vardır?",
+
+options:["Amaç","Koşul","Karşıtlık","Neden","Öneri"],
+
+answer:2,
+
+hint:"Çalışmak ile başarı arasındaki beklenmeyen duruma bak.",
+
+solution:"'Rağmen' sözcüğü karşıtlık anlamı oluşturur."
+
+},
+
+{
+
+level:"Zor",
+
+topic:"Paragraf",
+
+q:"Bir paragrafta ana düşünce nedir?",
+
+options:["En uzun cümle","Yazarın temel mesajı","Örnekler","Başlık","Yardımcı düşünce"],
+
+answer:1,
+
+hint:"Yazarın okuyucuya vermek istediği mesajı düşün.",
+
+solution:"Ana düşünce, paragrafın temel mesajıdır."
+
+}
+
+],
+
+Fizik:[
+
+{
+
+level:"Kolay",
+
+topic:"Hareket",
+
+q:"Bir cisim 100 metreyi 20 saniyede alıyorsa sürati kaç m/s'dir?",
+
+options:["2","4","5","10","20"],
+
+answer:2,
+
+hint:"Sürat = Yol / Zaman.",
+
+solution:"100 / 20 = 5 m/s."
+
+},
+
+{
+
+level:"Orta",
+
+topic:"Kuvvet",
+
+q:"Bir cisme etki eden net kuvvet sıfırsa cisim için hangisi doğrudur?",
+
+options:["Kesin hızlanır","Kesin durur","Dengelenmiş kuvvetler vardır","Kesin yön değiştirir","Kütlesi azalır"],
+
+answer:2,
+
+hint:"Net kuvvet sıfır olduğunda dengelenme söz konusudur.",
+
+solution:"Net kuvvet sıfırsa cisim dengelenmiş kuvvetlerin etkisindedir."
+
+},
+
+{
+
+level:"Zor",
+
+topic:"Enerji",
+
+q:"Kütlesi 2 kg olan cismin hızı 3 m/s ise kinetik enerjisi kaç joule'dür?",
+
+options:["3","6","9","12","18"],
+
+answer:2,
+
+hint:"Ek = 1/2 × m × v².",
+
+solution:"Ek = 1/2 × 2 × 9 = 9 J."
+
+}
+
+],
+
+Kimya:[
+
+{
+
+level:"Kolay",
+
+topic:"Atom",
+
+q:"Atomun çekirdeğinde hangi parçacıklar bulunur?",
+
+options:["Elektron ve proton","Proton ve nötron","Elektron ve nötron","Yalnız elektron","Yalnız nötron"],
+
+answer:1,
+
+hint:"Çekirdeğin pozitif yükü ve kütlesini düşün.",
+
+solution:"Atom çekirdeğinde proton ve nötron bulunur."
+
+},
+
+{
+
+level:"Orta",
+
+topic:"Periyodik Sistem",
+
+q:"Atom numarası neyi ifade eder?",
+
+options:["Nötron sayısı","Elektron katmanı","Proton sayısı","Kütle numarası","Molekül sayısı"],
+
+answer:2,
+
+hint:"Elementi tanımlayan temel sayıdır.",
+
+solution:"Atom numarası proton sayısına eşittir."
+
+},
+
+{
+
+level:"Zor",
+
+topic:"Mol",
+
+q:"1 mol madde yaklaşık kaç tane tanecik içerir?",
+
+options:["6,02 × 10²³","3 × 10⁸","1 × 10³","9,8","6,02 × 10²"],
+
+answer:0,
+
+hint:"Avogadro sayısını hatırla.",
+
+solution:"1 mol yaklaşık 6,02 × 10²³ tanecik içerir."
+
+}
+
+],
+
+Biyoloji:[
+
+{
+
+level:"Kolay",
+
+topic:"Hücre",
+
+q:"Hücrenin yönetim merkezi hangisidir?",
+
+options:["Ribozom","Mitokondri","Çekirdek","Golgi","Lizozom"],
+
+answer:2,
+
+hint:"DNA'nın bulunduğu yapıyı düşün.",
+
+solution:"Ökaryot hücrelerde çekirdek yönetim merkezidir."
+
+},
+
+{
+
+level:"Orta",
+
+topic:"Organeller",
+
+q:"Hücrede ATP üretiminin önemli bir bölümü hangi organelde gerçekleşir?",
+
+options:["Golgi","Mitokondri","Lizozom","Koful","Çekirdek"],
+
+answer:1,
+
+hint:"Enerji üretiminden sorumlu organel.",
+
+solution:"Mitokondri hücresel solunumla ATP üretir."
+
+},
+
+{
+
+level:"Zor",
+
+topic:"Fotosentez",
+
+q:"Fotosentez sırasında bitkiler hangi gazı kullanır?",
+
+options:["Oksijen","Azot","Karbondioksit","Hidrojen","Helyum"],
+
+answer:2,
+
+hint:"Atmosferden alınan gazı düşün.",
+
+solution:"Fotosentezde karbondioksit kullanılır."
+
+}
+
+]
+
+};
+
+/* ==========================
+
+   KAYIT SİSTEMİ
+
+========================== */
+
+let state = JSON.parse(localStorage.getItem("yks2027_state") || "{}");
+
+if(!state.total) state.total=0;
+
+if(!state.correct) state.correct=0;
+
+if(!state.wrong) state.wrong=0;
+
+if(!state.wrongList) state.wrongList=[];
+
+if(!state.subjectStats) state.subjectStats={};
+
+if(!state.daily) state.daily={};
+
+function save(){
+
+localStorage.setItem("yks2027_state",JSON.stringify(state));
+
+updateStats();
+
+}
+
+function today(){
+
+return new Date().toISOString().slice(0,10);
+
+}
+
+/* ==========================
+
+   SAYFA GEÇİŞİ
+
+========================== */
+
+function showPage(page,button){
+
+document.querySelectorAll("section").forEach(s=>{
+
+s.classList.add("hidden");
+
+});
+
+document.getElementById(page).classList.remove("hidden");
+
+document.querySelectorAll(".nav button").forEach(b=>{
+
+b.classList.remove("active");
+
+});
+
+if(button) button.classList.add("active");
+
+if(page==="study") renderSubjects();
+
+if(page==="wrong") renderWrong();
+
+if(page==="stats") renderSubjectStats();
+
+if(page==="quiz") loadQuestion();
+
+}
+
+/* ==========================
+
+   DERS LİSTESİ
+
+========================== */
+
+function renderSubjects(){
+
+let html="";
+
+subjects.forEach(subject=>{
+
+html+=`
+
+<div class="card">
+
+<div class="subject">
+
+<div>
+
+<h3>${subject}</h3>
+
+<p class="muted">Özgün başlangıç soru havuzu</p>
+
+</div>
+
+<button class="primary" onclick="chooseSubject('${subject}')">Başla</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("subjectList").innerHTML=html;
+
+}
+
+function chooseSubject(subject){
+
+document.getElementById("subjectSelect").value=subject;
+
+showPage("quiz");
+
+}
+
+/* ==========================
+
+   SORU MOTORU
+
+========================== */
+
+let currentQuestion=null;
+
+let answered=false;
+
+let dailyTarget=30;
+
+function loadQuestion(){
+
+answered=false;
+
+let subject=document.getElementById("subjectSelect").value;
+
+let level=document.getElementById("levelSelect").value;
+
+let list=database[subject] || [];
+
+if(level!=="Karışık"){
+
+list=list.filter(q=>q.level===level);
+
+}
+
+if(list.length===0){
+
+list=database[subject];
+
+}
+
+currentQuestion=list[Math.floor(Math.random()*list.length)];
+
+renderQuestion();
+
+}
+
+function renderQuestion(){
+
+if(!currentQuestion)return;
+
+let q=currentQuestion;
+
+let html=`
+
+<p class="muted">
+
+${q.topic} • ${q.level}
+
+</p>
+
+<div class="question">
+
+${q.q}
+
+</div>
+
+<div id="options">
+
+`;
+
+q.options.forEach((option,index)=>{
+
+html+=`
+
+<button class="option" onclick="answerQuestion(${index})">
+
+${String.fromCharCode(65+index)}) ${option}
+
+</button>
+
+`;
+
+});
+
+html+=`
+
+</div>
+
+<div style="margin-top:15px">
+
+<button onclick="showHint()">💡 İpucu</button>
+
+<button class="primary" onclick="showSolution()">📖 Çözümü Göster</button>
+
+</div>
+
+<div id="hintArea"></div>
+
+<div id="resultArea"></div>
+
+<div style="margin-top:15px">
+
+<button class="success" onclick="loadQuestion()">➡️ Sonraki Soru</button>
+
+</div>
+
+`;
+
+document.getElementById("questionArea").innerHTML=html;
+
+}
+
+function answerQuestion(index){
+
+if(answered)return;
+
+answered=true;
+
+let correct=index===currentQuestion.answer;
+
+state.total++;
+
+if(correct){
+
+state.correct++;
+
+}else{
+
+state.wrong++;
+
+state.wrongList.push({
+
+subject:document.getElementById("subjectSelect").value,
+
+question:currentQuestion.q,
+
+options:currentQuestion.options,
+
+answer:currentQuestion.answer,
+
+solution:currentQuestion.solution,
+
+topic:currentQuestion.topic,
+
+level:currentQuestion.level
+
+});
+
+}
+
+let subject=document.getElementById("subjectSelect").value;
+
+if(!state.subjectStats[subject]){
+
+state.subjectStats[subject]={total:0,correct:0};
+
+}
+
+state.subjectStats[subject].total++;
+
+if(correct){
+
+state.subjectStats[subject].correct++;
+
+}
+
+let day=today();
+
+if(!state.daily[day]){
+
+state.daily[day]=0;
+
+}
+
+state.daily[day]++;
+
+save();
+
+let buttons=document.querySelectorAll(".option");
+
+buttons[index].classList.add(correct?"correct":"wrong");
+
+if(!correct){
+
+buttons[currentQuestion.answer].classList.add("correct");
+
+}
+
+document.getElementById("resultArea").innerHTML=`
+
+<div class="result ${correct?"good":"bad"}">
+
+<strong>${correct?"✅ Doğru Cevap!":"❌ Yanlış Cevap!"}</strong>
+
+<p>Doğru cevap: ${String.fromCharCode(65+currentQuestion.answer)}</p>
+
+<p>${currentQuestion.solution}</p>
+
+</div>
+
+`;
+
+}
+
+function showHint(){
+
+document.getElementById("hintArea").innerHTML=`
+
+<div class="result" style="background:#312e81">
+
+💡 <b>İpucu:</b>
+
+<p>${currentQuestion.hint}</p>
+
+</div>
+
+`;
+
+}
+
+function showSolution(){
+
+document.getElementById("resultArea").innerHTML=`
+
+<div class="result" style="background:#1e3a5f">
+
+📖 <b>Adım Adım Çözüm</b>
+
+<p>${currentQuestion.solution}</p>
+
+</div>
+
+`;
+
+}
+
+/* ==========================
+
+   YANLIŞ DEFTERİ
+
+========================== */
+
+function renderWrong(){
+
+let html="";
+
+if(state.wrongList.length===0){
+
+html="<p>Henüz yanlış yaptığın soru yok.</p>";
+
+}else{
+
+state.wrongList.forEach((q,index)=>{
+
+html+=`
+
+<div class="card">
+
+<h3>${q.subject} • ${q.topic}</h3>
+
+<p>${q.question}</p>
+
+<p class="muted">Seviye: ${q.level}</p>
+
+<p>Doğru cevap: ${String.fromCharCode(65+q.answer)}</p>
+
+<p>${q.solution}</p>
+
+<button onclick="retryWrong(${index})">🔁 Tekrar Çöz</button>
+
+<button class="danger" onclick="removeWrong(${index})">Sil</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+document.getElementById("wrongArea").innerHTML=html;
+
+}
+
+function retryWrong(index){
+
+let q=state.wrongList[index];
+
+document.getElementById("subjectSelect").value=q.subject;
+
+currentQuestion=q;
+
+answered=false;
+
+showPage("quiz");
+
+renderQuestion();
+
+}
+
+function removeWrong(index){
+
+state.wrongList.splice(index,1);
+
+save();
+
+renderWrong();
+
+}
+
+/* ==========================
+
+   MİNİ DENEME
+
+========================== */
+
+let examQuestions=[];
+
+let examIndex=0;
+
+let examCorrect=0;
+
+let examTimer=null;
+
+let examSeconds=1200;
+
+function startExam(){
+
+clearInterval(examTimer);
+
+examQuestions=[];
+
+subjects.forEach(subject=>{
+
+database[subject].forEach(q=>{
+
+examQuestions.push({...q,subject});
+
+});
+
+});
+
+examQuestions.sort(()=>Math.random()-0.5);
+
+examQuestions=examQuestions.slice(0,10);
+
+examIndex=0;
+
+examCorrect=0;
+
+examSeconds=1200;
+
+renderExamQuestion();
+
+examTimer=setInterval(()=>{
+
+examSeconds--;
+
+if(examSeconds<=0){
+
+clearInterval(examTimer);
+
+finishExam();
+
+}
+
+},1000);
+
+}
+
+function renderExamQuestion(){
+
+if(examIndex>=examQuestions.length){
+
+finishExam();
+
+return;
+
+}
+
+let q=examQuestions[examIndex];
+
+let html=`
+
+<h3>${examIndex+1}/10 • ${q.subject}</h3>
+
+<p>${q.q}</p>
+
+`;
+
+q.options.forEach((option,index)=>{
+
+html+=`
+
+<button class="option" onclick="examAnswer(${index})">
+
+${String.fromCharCode(65+index)}) ${option}
+
+</button>
+
+`;
+
+});
+
+document.getElementById("examArea").innerHTML=html;
+
+}
+
+function examAnswer(index){
+
+let q=examQuestions[examIndex];
+
+if(index===q.answer){
+
+examCorrect++;
+
+}
+
+examIndex++;
+
+renderExamQuestion();
+
+}
+
+function finishExam(){
+
+clearInterval(examTimer);
+
+document.getElementById("examArea").innerHTML=`
+
+<div class="result good">
+
+<h2>Deneme Tamamlandı!</h2>
+
+<p>Doğru sayısı: ${examCorrect}/10</p>
+
+<p>Başarı: %${examCorrect*10}</p>
+
+<button onclick="startExam()">Yeni Deneme</button>
+
+</div>
+
+`;
+
+}
+
+/* ==========================
+
+   GÜNLÜK HEDEF
+
+========================== */
+
+function startDaily(){
+
+dailyTarget=30;
+
+showPage("quiz");
+
+loadQuestion();
+
+}
+
+/* ==========================
+
+   İSTATİSTİK
+
+========================== */
+
+function updateStats(){
+
+let total=state.total;
+
+let correct=state.correct;
+
+let wrong=state.wrong;
+
+let percent=total>0?Math.round(correct/total*100):0;
+
+document.getElementById("totalQuestions").textContent=total;
+
+document.getElementById("totalCorrect").textContent=correct;
+
+document.getElementById("successRate").textContent="%"+percent;
+
+document.getElementById("wrongCount").textContent=state.wrongList.length;
+
+document.getElementById("statTotal").textContent=total;
+
+document.getElementById("statCorrect").textContent=correct;
+
+document.getElementById("statWrong").textContent=wrong;
+
+document.getElementById("statPercent").textContent="%"+percent;
+
+let day=today();
+
+let todayCount=state.daily[day]||0;
+
+document.getElementById("todayQuestions").textContent=todayCount;
+
+document.getElementById("dailyBar").style.width=
+
+Math.min(todayCount/30*100,100)+"%";
+
+}
+
+function renderSubjectStats(){
+
+let html="";
+
+subjects.forEach(subject=>{
+
+let stats=state.subjectStats[subject]||{total:0,correct:0};
+
+let percent=stats.total?
+
+Math.round(stats.correct/stats.total*100):0;
+
+html+=`
+
+<div class="card">
+
+<h3>${subject}</h3>
+
+<p>Toplam: ${stats.total}</p>
+
+<p>Doğru: ${stats.correct}</p>
+
+<p>Başarı: %${percent}</p>
+
+<div class="progress">
+
+<div style="width:${percent}%"></div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("subjectStats").innerHTML=html;
+
+}
+
+/* ==========================
+
+   BAŞLANGIÇ
+
+========================== */
+
+updateStats();
+
+renderSubjects();
+
+loadQuestion();
+
+</script>
+
+</body>
+
+</html>
