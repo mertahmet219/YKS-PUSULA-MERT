@@ -20,9 +20,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-seri
 
 header{padding:22px 5%;background:#111a2d;border-bottom:1px solid var(--line)}
 
-.brand{font-size:26px;font-weight:800;letter-spacing:1px}
-
-.brand span{color:var(--blue)}
+.brand{font-size:26px;font-weight:800;letter-spacing:1px}.brand span{color:var(--blue)}
 
 header p{margin:7px 0 0;color:var(--muted)}
 
@@ -44,9 +42,7 @@ h1{font-size:28px}h2{font-size:20px}
 
 p{line-height:1.6}
 
-.muted,.small{color:var(--muted)}
-
-.small{font-size:12px}
+.muted,.small{color:var(--muted)}.small{font-size:12px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 
@@ -77,6 +73,8 @@ select,input{width:100%;background:var(--panel2);border:1px solid var(--line);co
 .tag{display:inline-block;background:#243653;padding:5px 9px;border-radius:7px;font-size:12px;color:#bcd5ff;margin:3px}
 
 footer{text-align:center;padding:30px;color:var(--muted)}
+
+.notice{border-left:3px solid var(--blue);padding:12px;background:#17243a;border-radius:7px;color:#cbd8ef}
 
 @media(max-width:600px){.brand{font-size:21px}nav button{flex:1;font-size:12px;padding:10px 5px}h1{font-size:24px}}
 
@@ -142,17 +140,15 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
   <h2>Çalışma sıralaman</h2>
 
-  <p>1. Konuyu öğren.</p>
+  <p>1. Konuyu öğren.</p><p>2. Kolay sorularla başla.</p>
 
-  <p>2. Kolay sorularla başla.</p>
-
-  <p>3. Yanlışlarını incele.</p>
-
-  <p>4. Aynı konuyu tekrar çöz.</p>
+  <p>3. Yanlışlarını incele.</p><p>4. Konuyu tekrar et.</p>
 
   <button class="primary" onclick="page('study')">Derslere başla</button>
 
  </div>
+
+ <div class="card notice">Soru bankasında yalnızca gerçekten eklenmiş sorular sayılır. Her konu için hedef 60 özgün sorudur; eksik sorular tamamlandıkça sayı artar.</div>
 
 </section>
 
@@ -164,31 +160,17 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
   <label>Sınav türü</label>
 
-  <select id="examType" onchange="loadSubjects()">
+  <select id="examType" onchange="loadSubjects()"><option>TYT</option><option>AYT</option></select>
 
-   <option>TYT</option><option>AYT</option>
+  <label>Ders</label><select id="subject" onchange="loadTopics()"></select>
 
-  </select>
-
-  <label>Ders</label>
-
-  <select id="subject" onchange="loadTopics()"></select>
-
-  <label>Konu</label>
-
-  <select id="topic"></select>
+  <label>Konu</label><select id="topic" onchange="showTopicInfo()"></select>
 
   <button class="primary" onclick="startTopic()">Konuya başla</button>
 
  </div>
 
- <div id="topicInfo" class="card">
-
-  <h2>Konu bilgisi</h2>
-
-  <p class="muted">Bir konu seçtiğinde mevcut soru sayısını burada göreceksin.</p>
-
- </div>
+ <div id="topicInfo" class="card"><h2>Konu bilgisi</h2><p class="muted">Bir konu seç.</p></div>
 
  <div id="subjectCards" class="grid"></div>
 
@@ -226,7 +208,11 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
  <div class="card">
 
-  <p>Mevcut soru havuzundaki sorulardan mini deneme oluşturulur.</p>
+  <p>Mini deneme, soru havuzunda bulunan sorulardan oluşturulur.</p>
+
+  <label>Sınav türü</label>
+
+  <select id="examFilter"><option value="ALL">TYT + AYT</option><option>TYT</option><option>AYT</option></select>
 
   <button class="primary" onclick="startExam()">Denemeyi başlat</button>
 
@@ -236,13 +222,7 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
 </section>
 
-<section id="wrong" class="page">
-
- <h1>Yanlışlar defterim</h1>
-
- <div id="wrongList"></div>
-
-</section>
+<section id="wrong" class="page"><h1>Yanlışlar defterim</h1><div id="wrongList"></div></section>
 
 <section id="stats" class="page">
 
@@ -258,15 +238,7 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
  </div>
 
- <div class="card">
-
-  <h2>Başarı oranı</h2>
-
-  <div class="stat" id="successRate">%0</div>
-
-  <div class="progress"><div id="successBar"></div></div>
-
- </div>
+ <div class="card"><h2>Başarı oranı</h2><div class="stat" id="successRate">%0</div><div class="progress"><div id="successBar"></div></div></div>
 
  <button onclick="resetData()">İstatistikleri sıfırla</button>
 
@@ -282,31 +254,37 @@ const curriculum={
 
 TYT:{
 
-"Matematik":["Temel Kavramlar","Sayı Basamakları","Bölme ve Bölünebilme","EBOB-EKOK","Rasyonel Sayılar","Basit Eşitsizlikler","Mutlak Değer","Üslü Sayılar","Köklü Sayılar","Çarpanlara Ayırma","Denklemler","Problemler","Kümeler","Fonksiyonlar","Permütasyon ve Kombinasyon","Olasılık","Veri ve İstatistik","Geometri Temelleri","Üçgenler","Dörtgenler","Çokgenler","Çember ve Daire"],
+"Matematik":["Temel Kavramlar","Sayı Basamakları","Bölme ve Bölünebilme","EBOB-EKOK","Rasyonel Sayılar","Basit Eşitsizlikler","Mutlak Değer","Üslü Sayılar","Köklü Sayılar","Çarpanlara Ayırma","Oran-Orantı","Denklemler","Problemler","Kümeler","Mantık","Fonksiyonlar","Permütasyon","Kombinasyon","Olasılık","Veri ve İstatistik"],
 
-"Türkçe":["Sözcükte Anlam","Cümlede Anlam","Paragraf","Ses Bilgisi","Yazım Kuralları","Noktalama İşaretleri","Sözcük Türleri","Fiiller","Cümlenin Ögeleri","Cümle Türleri","Anlatım Bozuklukları"],
+"Geometri":["Geometrik Kavramlar","Doğruda Açılar","Üçgende Açılar","Özel Üçgenler","Açıortay","Kenarortay","Üçgende Alan","Üçgende Eşlik ve Benzerlik","Üçgende Açı-Kenar Bağıntıları","Çokgenler","Dörtgenler","Paralelkenar","Eşkenar Dörtgen","Dikdörtgen","Kare","Yamuk","Deltoid","Çember ve Daire","Katı Cisimler","Analitik Geometri"],
 
-"Fizik":["Fizik Bilimine Giriş","Madde ve Özellikleri","Hareket ve Kuvvet","İş ve Enerji","Isı ve Sıcaklık","Basınç","Kaldırma Kuvveti","Elektrik","Dalgalar","Optik"],
+"Türkçe":["Sözcükte Anlam","Cümlede Anlam","Paragraf","Ses Bilgisi","Yazım Kuralları","Noktalama İşaretleri","Sözcükte Yapı","İsimler","Zamirler","Sıfatlar","Zarflar","Edat-Bağlaç-Ünlem","Fiiller","Fiilimsiler","Ekler","Sözcük Grupları","Cümlenin Ögeleri","Cümle Türleri","Anlatım Bozuklukları"],
 
-"Kimya":["Kimya Bilimi","Atom ve Periyodik Sistem","Kimyasal Türler Arası Etkileşimler","Maddenin Halleri","Doğa ve Kimya","Kimyanın Temel Kanunları","Mol Kavramı","Karışımlar","Asitler ve Bazlar"],
+"Fizik":["Fizik Bilimine Giriş","Madde ve Özellikleri","Hareket ve Kuvvet","Newton'un Hareket Yasaları","İş Güç ve Enerji","Isı ve Sıcaklık","Genleşme","Basınç","Kaldırma Kuvveti","Elektrostatik","Elektrik Akımı","Mıknatıslar","Dalgalar","Optik"],
 
-"Biyoloji":["Canlıların Ortak Özellikleri","Canlıların Temel Bileşenleri","Hücre","Hücre Zarından Madde Geçişi","Canlıların Sınıflandırılması","Hücre Bölünmeleri","Kalıtım","Ekosistem"]
+"Kimya":["Kimya Bilimi","Atom ve Periyodik Sistem","Kimyasal Türler Arası Etkileşimler","Maddenin Halleri","Doğa ve Kimya","Kimyanın Temel Kanunları","Mol Kavramı","Kimyasal Tepkimeler","Karışımlar","Asitler ve Bazlar","Kimya Her Yerde"],
+
+"Biyoloji":["Canlıların Ortak Özellikleri","Canlıların Temel Bileşenleri","Hücre","Hücre Zarından Madde Geçişi","Canlıların Sınıflandırılması","Hücre Bölünmeleri","Üreme","Kalıtım","Ekosistem Ekolojisi","Güncel Çevre Sorunları"]
 
 },
 
 AYT:{
 
-"Matematik":["Fonksiyonlar","Polinomlar","İkinci Dereceden Denklemler","Karmaşık Sayılar","Parabol","Eşitsizlikler","Trigonometri","Logaritma","Diziler","Limit","Türev","İntegral"],
+"Matematik":["Fonksiyonlar","Polinomlar","İkinci Dereceden Denklemler","Karmaşık Sayılar","İkinci Dereceden Eşitsizlikler","Parabol","Permütasyon","Kombinasyon","Binom","Olasılık","Trigonometri","Üstel Fonksiyon","Logaritma","Diziler","Limit","Süreklilik","Türev","Türev Uygulamaları","Belirsiz İntegral","Belirli İntegral","İntegral Uygulamaları"],
 
-"Fizik":["Vektörler","Bağıl Hareket","Newton'un Hareket Yasaları","İş Güç Enerji","Atışlar","İtme ve Momentum","Elektrik Alan","Manyetizma","Çembersel Hareket","Basit Harmonik Hareket","Dalga Mekaniği","Modern Fizik"],
+"Geometri":["Doğrunun Analitiği","Çemberin Analitiği","Dönüşüm Geometrisi","Çember ve Daire","Uzay Geometri","Katı Cisimler"],
 
-"Kimya":["Modern Atom Teorisi","Gazlar","Sıvı Çözeltiler","Kimyasal Tepkimelerde Enerji","Tepkime Hızı","Kimyasal Denge","Asit-Baz Dengesi","Çözünürlük Dengesi","Elektrokimya","Organik Kimya"],
+"Fizik":["Vektörler","Bağıl Hareket","Newton'un Hareket Yasaları","Bir Boyutta Hareket","İki Boyutta Hareket","Enerji ve Hareket","İtme ve Momentum","Elektriksel Kuvvet ve Elektrik Alan","Elektriksel Potansiyel","Düzgün Elektrik Alan","Manyetizma","Elektromanyetik İndüksiyon","Alternatif Akım","Çembersel Hareket","Dönme ve Yuvarlanma","Basit Harmonik Hareket","Dalga Mekaniği","Atom Fiziğine Giriş","Radyoaktivite","Modern Fizik","Modern Fiziğin Teknolojideki Uygulamaları"],
 
-"Biyoloji":["Sinir Sistemi","Endokrin Sistem","Duyu Organları","Destek ve Hareket","Sindirim","Dolaşım","Solunum","Boşaltım","Üreme ve Gelişme","Komünite ve Popülasyon Ekolojisi","Genden Proteine","Canlılarda Enerji Dönüşümleri"]
+"Kimya":["Modern Atom Teorisi","Gazlar","Sıvı Çözeltiler","Kimyasal Tepkimelerde Enerji","Tepkime Hızı","Kimyasal Denge","Asit-Baz Dengesi","Çözünürlük Dengesi","Kimya ve Elektrik","Elektrokimya","Karbon Kimyasına Giriş","Organik Bileşikler"],
+
+"Biyoloji":["Sinir Sistemi","Endokrin Sistem","Duyu Organları","Destek ve Hareket Sistemi","Sindirim Sistemi","Dolaşım Sistemi","Bağışıklık","Solunum Sistemi","Boşaltım Sistemi","Üreme ve Gelişme","Komünite Ekolojisi","Popülasyon Ekolojisi","Nükleik Asitler","Protein Sentezi","Fotosentez","Kemosentez","Hücresel Solunum","Bitki Biyolojisi","Canlılar ve Çevre"]
 
 }
 
 };
+
+// Soru havuzunda bulunan sorular. Yeni özgün sorular bu diziye eklenir.
 
 const questions=[
 
@@ -336,9 +314,19 @@ const questions=[
 
 ];
 
-let data=JSON.parse(localStorage.getItem("pusula2027")||'{"total":0,"correct":0,"wrong":0,"daily":0,"day":"","wrongList":[]}');
+let data;
 
-let current=[],index=0,answered=false,isExam=false,examScore=0;
+try{
+
+ data=JSON.parse(localStorage.getItem("pusula2027"))||{};
+
+}catch(e){data={};}
+
+data={total:0,correct:0,wrong:0,daily:0,day:"",wrongList:[],...data};
+
+if(!Array.isArray(data.wrongList))data.wrongList=[];
+
+let current=[],index=0,answered=false,isExam=false,examScore=0,examTotal=0;
 
 function save(){
 
@@ -366,23 +354,25 @@ function page(id,btn){
 
 function loadSubjects(){
 
- let type=document.getElementById("examType").value;
+ const type=document.getElementById("examType").value;
 
- let subjects=Object.keys(curriculum[type]);
+ const subjects=Object.keys(curriculum[type]);
 
  document.getElementById("subject").innerHTML=subjects.map(x=>`<option>${x}</option>`).join("");
 
  loadTopics();
 
+ renderSubjectCards();
+
 }
 
 function loadTopics(){
 
- let type=document.getElementById("examType").value;
+ const type=document.getElementById("examType").value;
 
- let subject=document.getElementById("subject").value;
+ const subject=document.getElementById("subject").value;
 
- let topics=curriculum[type][subject]||[];
+ const topics=curriculum[type][subject]||[];
 
  document.getElementById("topic").innerHTML=topics.map(x=>`<option>${x}</option>`).join("");
 
@@ -392,35 +382,61 @@ function loadTopics(){
 
 function showTopicInfo(){
 
- let type=document.getElementById("examType").value;
+ const type=document.getElementById("examType").value;
 
- let subject=document.getElementById("subject").value;
+ const subject=document.getElementById("subject").value;
 
- let topic=document.getElementById("topic").value;
+ const topic=document.getElementById("topic").value;
 
- let count=questions.filter(q=>q.exam===type&&q.subject===subject&&q.topic===topic).length;
+ const count=questions.filter(q=>q.exam===type&&q.subject===subject&&q.topic===topic).length;
 
  document.getElementById("topicInfo").innerHTML=
 
- `<h2>${topic}</h2><span class="tag">${type}</span><span class="tag">${subject}</span>
+ `<h2>${topic||"Konu seç"}</h2><span class="tag">${type}</span><span class="tag">${subject}</span>
 
- <p>Bu konu için sistemde şu anda <b>${count}</b> soru bulunuyor.</p>
+ <p>Bu konuda şu anda <b>${count}</b> özgün soru bulunuyor.</p>
 
- <p class="muted">Hedef: Konu başına 60 özgün soru. Eksik sorular tamamlandıkça buradaki sayı artacak.</p>`;
+ <p>Hedef: 60 soru. Kalan: <b>${Math.max(0,60-count)}</b></p>
+
+ <div class="progress"><div style="width:${Math.min(100,count/60*100)}%"></div></div>
+
+ <p class="muted">Soru sayısı yalnızca gerçekten eklenmiş soruları gösterir.</p>`;
+
+}
+
+function renderSubjectCards(){
+
+ const type=document.getElementById("examType").value;
+
+ const el=document.getElementById("subjectCards");
+
+ el.innerHTML=Object.entries(curriculum[type]).map(([subject,topics])=>{
+
+  const total=topics.reduce((n,t)=>n+questions.filter(q=>q.exam===type&&q.subject===subject&&q.topic===t).length,0);
+
+  return `<div class="card"><h2>${subject}</h2><p>${topics.length} konu başlığı</p><p class="muted">${total} soru bankada</p></div>`;
+
+ }).join("");
 
 }
 
 function startTopic(){
 
- let type=document.getElementById("examType").value;
+ const type=document.getElementById("examType").value;
 
- let subject=document.getElementById("subject").value;
+ const subject=document.getElementById("subject").value;
 
- let topic=document.getElementById("topic").value;
+ const topic=document.getElementById("topic").value;
 
  current=questions.filter(q=>q.exam===type&&q.subject===subject&&q.topic===topic);
 
- if(!current.length){alert("Bu konu için henüz soru eklenmedi. Bu konu soru bankasına eklenecek.");return}
+ if(!current.length){
+
+  alert("Bu konu için henüz soru eklenmedi. Konu listede hazır; soruları özgün şekilde ekleyeceğiz.");
+
+  return;
+
+ }
 
  index=0;isExam=false;
 
@@ -432,7 +448,7 @@ function startTopic(){
 
 function renderQuestion(){
 
- let q=current[index];if(!q)return;
+ const q=current[index];if(!q)return;
 
  answered=false;
 
@@ -458,7 +474,7 @@ function answer(i){
 
  answered=true;
 
- let q=current[index],buttons=document.querySelectorAll("#options button");
+ const q=current[index],buttons=document.querySelectorAll("#options button");
 
  buttons.forEach((b,j)=>{
 
@@ -468,7 +484,7 @@ function answer(i){
 
  });
 
- let good=i===q.a;
+ const good=i===q.a;
 
  if(!isExam){
 
@@ -480,13 +496,13 @@ function answer(i){
 
    data.wrong++;
 
-   data.wrongList.unshift({q:q.q,chosen:q.o[i],answer:q.o[q.a],solution:q.s});
+   data.wrongList.unshift({q:q.q,chosen:q.o[i],answer:q.o[q.a],solution:q.s,exam:q.exam,subject:q.subject,topic:q.topic});
 
   }
 
-  let today=new Date().toDateString();
+  const today=new Date().toDateString();
 
-  if(data.day!==today){data.day=today;data.daily=0}
+  if(data.day!==today){data.day=today;data.daily=0;}
 
   data.daily++;
 
@@ -494,15 +510,11 @@ function answer(i){
 
  }else if(good)examScore++;
 
- let f=document.getElementById("feedback");
+ const f=document.getElementById("feedback");
 
  f.className="feedback show";
 
- f.innerHTML=(good?
-
- "<b style='color:var(--green)'>Doğru cevap!</b>":
-
- "<b style='color:var(--red)'>Yanlış cevap.</b>")+
+ f.innerHTML=(good?"<b style='color:var(--green)'>Doğru cevap!</b>":"<b style='color:var(--red)'>Yanlış cevap.</b>")+
 
  `<p><b>Doğru cevap:</b> ${q.o[q.a]}</p><p><b>Çözüm:</b> ${q.s}</p>`;
 
@@ -510,9 +522,9 @@ function answer(i){
 
 function hint(){
 
- let q=current[index];if(!q)return;
+ const q=current[index];if(!q)return;
 
- let f=document.getElementById("feedback");
+ const f=document.getElementById("feedback");
 
  f.className="feedback show";
 
@@ -524,17 +536,25 @@ function next(){
 
  if(!current.length)return;
 
- if(!answered){alert("Önce soruyu cevapla.");return}
+ if(!answered){alert("Önce soruyu cevapla.");return;}
 
- if(index<current.length-1){index++;renderQuestion()}
+ if(index<current.length-1){index++;renderQuestion();}
 
  else{
 
-  document.getElementById("questionText").textContent="Bu konudaki mevcut sorular tamamlandı.";
+  document.getElementById("questionText").textContent="Bu bölümdeki mevcut sorular tamamlandı.";
 
   document.getElementById("options").innerHTML="";
 
   document.getElementById("feedback").className="feedback";
+
+  if(isExam){
+
+   document.getElementById("examResult").innerHTML=`<p><b>Deneme tamamlandı.</b> Doğru: ${examScore} / ${examTotal}</p>`;
+
+   isExam=false;
+
+  }
 
  }
 
@@ -542,11 +562,17 @@ function next(){
 
 function startExam(){
 
- if(!questions.length){alert("Henüz deneme oluşturacak soru yok.");return}
+ const filter=document.getElementById("examFilter").value;
 
- current=[...questions].sort(()=>Math.random()-.5).slice(0,Math.min(10,questions.length));
+ let pool=filter==="ALL"?[...questions]:questions.filter(q=>q.exam===filter);
 
- index=0;isExam=true;examScore=0;
+ if(!pool.length){alert("Bu sınav türünde henüz deneme oluşturacak soru yok.");return;}
+
+ current=pool.sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));
+
+ index=0;isExam=true;examScore=0;examTotal=current.length;
+
+ document.getElementById("examResult").innerHTML="";
 
  page("quiz",document.querySelectorAll("nav button")[2]);
 
@@ -556,31 +582,25 @@ function startExam(){
 
 function renderWrong(){
 
- let el=document.getElementById("wrongList");
+ const el=document.getElementById("wrongList");
 
- if(!data.wrongList.length){
-
-  el.innerHTML='<div class="card">Henüz yanlış kaydın yok.</div>';return;
-
- }
+ if(!data.wrongList.length){el.innerHTML='<div class="card">Henüz yanlış kaydın yok.</div>';return;}
 
  el.innerHTML=data.wrongList.map((x,i)=>
 
- `<div class="card"><b>${i+1}. ${x.q}</b>
+ `<div class="card"><span class="tag">${x.exam||""}</span><span class="tag">${x.subject||""}</span><span class="tag">${x.topic||""}</span>
 
- <p class="muted">Senin cevabın: ${x.chosen}</p>
+ <p><b>${i+1}. ${x.q}</b></p><p class="muted">Senin cevabın: ${x.chosen}</p>
 
- <p style="color:var(--green)">Doğru cevap: ${x.answer}</p>
-
- <p>Çözüm: ${x.solution}</p></div>`).join("");
+ <p style="color:var(--green)">Doğru cevap: ${x.answer}</p><p>Çözüm: ${x.solution}</p></div>`).join("");
 
 }
 
 function updateStats(){
 
- let today=new Date().toDateString();
+ const today=new Date().toDateString();
 
- if(data.day!==today){data.day=today;data.daily=0;localStorage.setItem("pusula2027",JSON.stringify(data))}
+ if(data.day!==today){data.day=today;data.daily=0;localStorage.setItem("pusula2027",JSON.stringify(data));}
 
  document.getElementById("homeTotal").textContent=data.total;
 
@@ -598,7 +618,7 @@ function updateStats(){
 
  document.getElementById("dailyBar").style.width=Math.min(100,data.daily/30*100)+"%";
 
- let rate=data.total?Math.round(data.correct/data.total*100):0;
+ const rate=data.total?Math.round(data.correct/data.total*100):0;
 
  document.getElementById("successRate").textContent="%"+rate;
 
