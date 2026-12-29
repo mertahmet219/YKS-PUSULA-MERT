@@ -6,7 +6,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>YKS PUSULA 2027</title>
 
@@ -18,17 +18,19 @@
 
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 
-header{padding:22px 5%;background:#111a2d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header{padding:22px 5%;background:#111a2d;border-bottom:1px solid var(--line)}
 
-.brand{font-size:25px;font-weight:800;letter-spacing:1px}
+.brand{font-size:26px;font-weight:800;letter-spacing:1px}
 
 .brand span{color:var(--blue)}
 
-header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+header p{margin:7px 0 0;color:var(--muted)}
 
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 5%;background:#10182a}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 5%;background:#10182a;position:sticky;top:0;z-index:10}
 
-button,select{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 14px;border-radius:9px;cursor:pointer;font-size:14px}
+button,select,input{font:inherit}
+
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 14px;border-radius:9px;cursor:pointer}
 
 button:hover{border-color:var(--blue)}
 
@@ -38,13 +40,13 @@ main{max-width:1100px;margin:25px auto;padding:0 18px}
 
 .page{display:none}.page.active{display:block}
 
-h1{font-size:28px;margin:12px 0}
-
-h2{font-size:20px}
+h1{font-size:28px}h2{font-size:20px}
 
 p{line-height:1.6}
 
-.muted{color:var(--muted)}
+.muted,.small{color:var(--muted)}
+
+.small{font-size:12px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 
@@ -52,15 +54,15 @@ p{line-height:1.6}
 
 .stat{font-size:30px;font-weight:bold;color:var(--blue);margin:8px 0}
 
-label{display:block;color:var(--muted);margin:12px 0 6px}
+label{display:block;color:var(--muted);margin:13px 0 6px}
 
-select{width:100%;max-width:100%;margin-bottom:10px}
+select,input{width:100%;background:var(--panel2);border:1px solid var(--line);color:white;padding:12px;border-radius:9px;margin-bottom:8px}
 
 .progress{height:9px;background:#26334b;border-radius:20px;overflow:hidden;margin:10px 0}
 
 .progress div{height:100%;background:var(--green);width:0}
 
-.question{font-size:18px;line-height:1.6;margin:18px 0}
+.question{font-size:19px;line-height:1.7;margin:20px 0}
 
 .option{display:block;width:100%;text-align:left;margin:9px 0;background:#1b2942}
 
@@ -68,13 +70,11 @@ select{width:100%;max-width:100%;margin-bottom:10px}
 
 .option.wrong{border-color:var(--red);background:#43252d}
 
-.feedback{padding:13px;border-radius:10px;margin-top:12px;display:none;line-height:1.6}
+.feedback{padding:14px;border-radius:10px;margin-top:12px;display:none;line-height:1.7;background:#1b2942}
 
-.feedback.show{display:block;background:#1b2942}
+.feedback.show{display:block}
 
-.small{font-size:12px;color:var(--muted)}
-
-input{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:white;padding:10px;width:100%}
+.tag{display:inline-block;background:#243653;padding:5px 9px;border-radius:7px;font-size:12px;color:#bcd5ff;margin:3px}
 
 footer{text-align:center;padding:30px;color:var(--muted)}
 
@@ -96,17 +96,17 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
 <nav>
 
- <button class="active" onclick="showPage('home',this)">Ana Sayfa</button>
+ <button class="active" onclick="page('home',this)">Ana Sayfa</button>
 
- <button onclick="showPage('study',this)">Dersler</button>
+ <button onclick="page('study',this)">Dersler</button>
 
- <button onclick="showPage('quiz',this)">Soru Çöz</button>
+ <button onclick="page('quiz',this)">Soru Çöz</button>
 
- <button onclick="showPage('exam',this)">Mini Deneme</button>
+ <button onclick="page('exam',this)">Deneme</button>
 
- <button onclick="showPage('wrong',this)">Yanlışlarım</button>
+ <button onclick="page('wrong',this)">Yanlışlarım</button>
 
- <button onclick="showPage('stats',this)">İstatistik</button>
+ <button onclick="page('stats',this)">İstatistik</button>
 
 </nav>
 
@@ -114,39 +114,43 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
 <section id="home" class="page active">
 
- <h1>Hoş geldin!</h1>
+ <h1>YKS PUSULA'ya hoş geldin!</h1>
 
  <p class="muted">2027 YKS mimarlık hedefin için bugün de bir adım ilerle.</p>
 
  <div class="grid">
 
-  <div class="card"><div class="muted">Çözülen soru</div><div class="stat" id="totalHome">0</div></div>
+  <div class="card"><div class="muted">Toplam çözülen</div><div class="stat" id="homeTotal">0</div></div>
 
-  <div class="card"><div class="muted">Doğru cevap</div><div class="stat" id="correctHome">0</div></div>
+  <div class="card"><div class="muted">Doğru</div><div class="stat" id="homeCorrect">0</div></div>
 
-  <div class="card"><div class="muted">Yanlış cevap</div><div class="stat" id="wrongHome">0</div></div>
+  <div class="card"><div class="muted">Yanlış</div><div class="stat" id="homeWrong">0</div></div>
 
  </div>
 
  <div class="card">
 
-  <h2>Günlük soru hedefin</h2>
+  <h2>Günlük hedef</h2>
 
-  <p><span id="dailyDone">0</span> / 30 soru</p>
+  <p><b id="dailyCount">0</b> / 30 soru</p>
 
   <div class="progress"><div id="dailyBar"></div></div>
 
-  <p class="small">Her gün düzenli ilerle. Hedefini zamanla artırabilirsin.</p>
-
  </div>
 
  <div class="card">
 
-  <h2>Çalışma önerisi</h2>
+  <h2>Çalışma sıralaman</h2>
 
-  <p>Önce TYT temel konularını öğren. Konu anlatımından sonra kolay sorular çöz; ardından orta ve yeni nesil sorulara geç.</p>
+  <p>1. Konuyu öğren.</p>
 
-  <button class="primary" onclick="showPage('study')">Derslere başla</button>
+  <p>2. Kolay sorularla başla.</p>
+
+  <p>3. Yanlışlarını incele.</p>
+
+  <p>4. Aynı konuyu tekrar çöz.</p>
+
+  <button class="primary" onclick="page('study')">Derslere başla</button>
 
  </div>
 
@@ -156,27 +160,37 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
  <h1>Dersler ve konular</h1>
 
- <p class="muted">Bir ders seç, ardından çalışmak istediğin konuyu belirle.</p>
-
  <div class="card">
 
   <label>Sınav türü</label>
 
-  <select id="examType" onchange="updateSubjects()">
+  <select id="examType" onchange="loadSubjects()">
 
-   <option value="TYT">TYT</option><option value="AYT">AYT</option>
+   <option>TYT</option><option>AYT</option>
 
   </select>
 
-  <label>Ders</label><select id="subject" onchange="updateTopics()"></select>
+  <label>Ders</label>
 
-  <label>Konu</label><select id="topic"></select>
+  <select id="subject" onchange="loadTopics()"></select>
 
-  <button class="primary" onclick="startSelected()">Bu konuda soru çöz</button>
+  <label>Konu</label>
+
+  <select id="topic"></select>
+
+  <button class="primary" onclick="startTopic()">Konuya başla</button>
 
  </div>
 
- <div class="grid" id="subjectCards"></div>
+ <div id="topicInfo" class="card">
+
+  <h2>Konu bilgisi</h2>
+
+  <p class="muted">Bir konu seçtiğinde mevcut soru sayısını burada göreceksin.</p>
+
+ </div>
+
+ <div id="subjectCards" class="grid"></div>
 
 </section>
 
@@ -186,9 +200,9 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
  <div class="card">
 
-  <div class="small" id="questionInfo">Bir konu seçerek başla.</div>
+  <div class="small" id="questionInfo">Henüz konu seçilmedi.</div>
 
-  <div class="question" id="questionText">Hazır olduğunda dersler bölümünden konu seç.</div>
+  <div class="question" id="questionText">Dersler bölümünden bir konu seçerek başlayabilirsin.</div>
 
   <div id="options"></div>
 
@@ -196,9 +210,9 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
 
-   <button onclick="showHint()">İpucu göster</button>
+   <button onclick="hint()">İpucu</button>
 
-   <button class="primary" onclick="nextQuestion()">Sonraki soru</button>
+   <button class="primary" onclick="next()">Sonraki soru</button>
 
   </div>
 
@@ -212,11 +226,11 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
  <div class="card">
 
-  <p>Mini deneme, mevcut soru havuzundaki sorulardan rastgele 10 soru seçer.</p>
+  <p>Mevcut soru havuzundaki sorulardan mini deneme oluşturulur.</p>
 
-  <button class="primary" onclick="startExam()">10 soruluk denemeyi başlat</button>
+  <button class="primary" onclick="startExam()">Denemeyi başlat</button>
 
-  <div id="examArea"></div>
+  <div id="examResult"></div>
 
  </div>
 
@@ -226,35 +240,41 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
  <h1>Yanlışlar defterim</h1>
 
- <p class="muted">Yanlış yaptığın sorular burada saklanır.</p>
-
  <div id="wrongList"></div>
 
 </section>
 
 <section id="stats" class="page">
 
- <h1>İlerleme istatistikleri</h1>
+ <h1>İstatistikler</h1>
 
  <div class="grid">
 
-  <div class="card"><div class="muted">Toplam soru</div><div class="stat" id="totalStat">0</div></div>
+  <div class="card"><div class="muted">Toplam soru</div><div class="stat" id="statTotal">0</div></div>
 
-  <div class="card"><div class="muted">Doğru</div><div class="stat" id="correctStat">0</div></div>
+  <div class="card"><div class="muted">Doğru</div><div class="stat" id="statCorrect">0</div></div>
 
-  <div class="card"><div class="muted">Yanlış</div><div class="stat" id="wrongStat">0</div></div>
+  <div class="card"><div class="muted">Yanlış</div><div class="stat" id="statWrong">0</div></div>
 
  </div>
 
- <div class="card"><h2>Başarı oranı</h2><div class="stat" id="rateStat">%0</div><div class="progress"><div id="rateBar"></div></div></div>
+ <div class="card">
 
- <button onclick="resetStats()">İstatistikleri sıfırla</button>
+  <h2>Başarı oranı</h2>
+
+  <div class="stat" id="successRate">%0</div>
+
+  <div class="progress"><div id="successBar"></div></div>
+
+ </div>
+
+ <button onclick="resetData()">İstatistikleri sıfırla</button>
 
 </section>
 
 </main>
 
-<footer>YKS PUSULA 2027 · Hedefine giden yol burada.</footer>
+<footer>YKS PUSULA 2027</footer>
 
 <script>
 
@@ -290,25 +310,25 @@ AYT:{
 
 const questions=[
 
-{exam:"TYT",subject:"Matematik",topic:"Temel Kavramlar",level:"Kolay",q:"12 + 8 × 2 işleminin sonucu kaçtır?",o:["40","28","32","24","20"],a:1,h:"İşlem önceliğinde çarpma, toplamadan önce yapılır.",s:"Önce 8 × 2 = 16. Ardından 12 + 16 = 28."},
+{exam:"TYT",subject:"Matematik",topic:"Temel Kavramlar",level:"Kolay",q:"12 + 8 × 2 işleminin sonucu kaçtır?",o:["40","28","32","24","20"],a:1,h:"İşlem önceliğinde çarpma önce yapılır.",s:"Önce 8 × 2 = 16. Sonra 12 + 16 = 28."},
 
 {exam:"TYT",subject:"Matematik",topic:"Temel Kavramlar",level:"Kolay",q:"En küçük pozitif tam sayı kaçtır?",o:["0","-1","1","2","10"],a:2,h:"Pozitif sayılar sıfırdan büyüktür.",s:"En küçük pozitif tam sayı 1'dir."},
 
-{exam:"TYT",subject:"Matematik",topic:"Rasyonel Sayılar",level:"Kolay",q:"1/2 + 1/4 işleminin sonucu kaçtır?",o:["1/6","2/6","3/4","1/4","2/4"],a:2,h:"Paydaları eşitle.",s:"1/2 = 2/4 olur. 2/4 + 1/4 = 3/4."},
+{exam:"TYT",subject:"Matematik",topic:"Rasyonel Sayılar",level:"Kolay",q:"1/2 + 1/4 işleminin sonucu kaçtır?",o:["1/6","2/6","3/4","1/4","2/4"],a:2,h:"Önce paydaları eşitle.",s:"1/2 = 2/4. 2/4 + 1/4 = 3/4."},
 
 {exam:"TYT",subject:"Matematik",topic:"Üslü Sayılar",level:"Kolay",q:"2³ işleminin sonucu kaçtır?",o:["6","8","9","12","16"],a:1,h:"2 sayısını kendisiyle üç kez çarp.",s:"2³ = 2 × 2 × 2 = 8."},
 
-{exam:"TYT",subject:"Matematik",topic:"Denklemler",level:"Kolay",q:"x + 5 = 12 ise x kaçtır?",o:["5","6","7","8","9"],a:2,h:"5'i eşitliğin diğer tarafına çıkarma olarak geçir.",s:"x = 12 - 5 = 7."},
+{exam:"TYT",subject:"Matematik",topic:"Denklemler",level:"Kolay",q:"x + 5 = 12 ise x kaçtır?",o:["5","6","7","8","9"],a:2,h:"5'i diğer tarafa çıkarma olarak geçir.",s:"x = 12 - 5 = 7."},
 
-{exam:"TYT",subject:"Türkçe",topic:"Sözcükte Anlam",level:"Kolay",q:"'Cömert' sözcüğünün zıt anlamlısı hangisidir?",o:["Cimri","Dürüst","Neşeli","Cesur","Nazik"],a:0,h:"Paylaşmayı sevmeyen kişiyi anlatan sözcüğü düşün.",s:"Cömert sözcüğünün zıt anlamlısı cimridir."},
+{exam:"TYT",subject:"Türkçe",topic:"Sözcükte Anlam",level:"Kolay",q:"Cömert sözcüğünün zıt anlamlısı hangisidir?",o:["Cimri","Dürüst","Neşeli","Cesur","Nazik"],a:0,h:"Paylaşmayı sevmeyen kişiyi anlatan sözcüğü düşün.",s:"Cömert sözcüğünün zıt anlamlısı cimridir."},
 
 {exam:"TYT",subject:"Türkçe",topic:"Cümlede Anlam",level:"Kolay",q:"'Çok çalıştığı için sınavı kazandı.' cümlesinde hangi anlam ilişkisi vardır?",o:["Amaç-sonuç","Neden-sonuç","Koşul","Karşılaştırma","Öneri"],a:1,h:"Sınavı kazanmasının sebebi belirtiliyor.",s:"Çok çalışmak neden, sınavı kazanmak sonuçtur."},
 
-{exam:"TYT",subject:"Fizik",topic:"Fizik Bilimine Giriş",level:"Kolay",q:"Uzunluğun SI birim sistemindeki birimi hangisidir?",o:["Kilogram","Saniye","Metre","Newton","Joule"],a:2,h:"Uzunluk ölçümünde kullanılan temel birimi düşün.",s:"SI sisteminde uzunluğun temel birimi metredir."},
+{exam:"TYT",subject:"Fizik",topic:"Fizik Bilimine Giriş",level:"Kolay",q:"Uzunluğun SI birimi hangisidir?",o:["Kilogram","Saniye","Metre","Newton","Joule"],a:2,h:"Uzunluk ölçümünde kullanılan temel birimi düşün.",s:"SI sisteminde uzunluğun temel birimi metredir."},
 
 {exam:"TYT",subject:"Kimya",topic:"Atom ve Periyodik Sistem",level:"Kolay",q:"Atomun çekirdeğinde hangi tanecikler bulunur?",o:["Elektron ve proton","Proton ve nötron","Yalnız elektron","Elektron ve nötron","Yalnız nötron"],a:1,h:"Elektronlar çekirdek çevresinde bulunur.",s:"Atom çekirdeğinde proton ve nötron bulunur."},
 
-{exam:"TYT",subject:"Biyoloji",topic:"Hücre",level:"Kolay",q:"Hücrenin yönetim merkezi olarak bilinen yapı hangisidir?",o:["Ribozom","Mitokondri","Çekirdek","Golgi","Lizozom"],a:2,h:"Kalıtsal bilgiyi taşıyan yapıyı düşün.",s:"Çekirdek, hücrenin yönetim merkezidir."},
+{exam:"TYT",subject:"Biyoloji",topic:"Hücre",level:"Kolay",q:"Hücrenin yönetim merkezi hangisidir?",o:["Ribozom","Mitokondri","Çekirdek","Golgi","Lizozom"],a:2,h:"Kalıtsal bilgiyi taşıyan yapıyı düşün.",s:"Çekirdek hücrenin yönetim merkezidir."},
 
 {exam:"AYT",subject:"Matematik",topic:"İkinci Dereceden Denklemler",level:"Kolay",q:"x² - 5x + 6 = 0 denkleminin kökleri hangileridir?",o:["1 ve 6","2 ve 3","-2 ve -3","1 ve 5","3 ve 4"],a:1,h:"Çarpımları 6, toplamları 5 olan iki sayı bul.",s:"(x - 2)(x - 3) = 0 olduğundan kökler 2 ve 3'tür."},
 
@@ -316,13 +336,19 @@ const questions=[
 
 ];
 
-let data=JSON.parse(localStorage.getItem("pusulaData")||'{"total":0,"correct":0,"wrong":0,"wrongList":[],"daily":0,"day":""}');
+let data=JSON.parse(localStorage.getItem("pusula2027")||'{"total":0,"correct":0,"wrong":0,"daily":0,"day":"","wrongList":[]}');
 
-let currentQuestions=[],currentIndex=0,answered=false,examMode=false,examScore=0,examIndex=0;
+let current=[],index=0,answered=false,isExam=false,examScore=0;
 
-function save(){localStorage.setItem("pusulaData",JSON.stringify(data));updateStats()}
+function save(){
 
-function showPage(id,btn){
+ localStorage.setItem("pusula2027",JSON.stringify(data));
+
+ updateStats();
+
+}
+
+function page(id,btn){
 
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
 
@@ -338,19 +364,19 @@ function showPage(id,btn){
 
 }
 
-function updateSubjects(){
+function loadSubjects(){
 
  let type=document.getElementById("examType").value;
 
- let s=document.getElementById("subject");
+ let subjects=Object.keys(curriculum[type]);
 
- s.innerHTML=Object.keys(curriculum[type]).map(x=>`<option>${x}</option>`).join("");
+ document.getElementById("subject").innerHTML=subjects.map(x=>`<option>${x}</option>`).join("");
 
- updateTopics();
+ loadTopics();
 
 }
 
-function updateTopics(){
+function loadTopics(){
 
  let type=document.getElementById("examType").value;
 
@@ -360,35 +386,59 @@ function updateTopics(){
 
  document.getElementById("topic").innerHTML=topics.map(x=>`<option>${x}</option>`).join("");
 
+ showTopicInfo();
+
 }
 
-function startSelected(){
+function showTopicInfo(){
 
- let exam=document.getElementById("examType").value;
+ let type=document.getElementById("examType").value;
 
  let subject=document.getElementById("subject").value;
 
  let topic=document.getElementById("topic").value;
 
- let found=questions.filter(x=>x.exam===exam&&x.subject===subject&&x.topic===topic);
+ let count=questions.filter(q=>q.exam===type&&q.subject===subject&&q.topic===topic).length;
 
- if(!found.length){alert("Bu konu için henüz soru eklenmedi. Soru havuzunu konu konu genişleteceğiz.");return}
+ document.getElementById("topicInfo").innerHTML=
 
- currentQuestions=found;currentIndex=0;examMode=false;
+ `<h2>${topic}</h2><span class="tag">${type}</span><span class="tag">${subject}</span>
 
- showPage("quiz",document.querySelectorAll("nav button")[2]);renderQuestion();
+ <p>Bu konu için sistemde şu anda <b>${count}</b> soru bulunuyor.</p>
+
+ <p class="muted">Hedef: Konu başına 60 özgün soru. Eksik sorular tamamlandıkça buradaki sayı artacak.</p>`;
+
+}
+
+function startTopic(){
+
+ let type=document.getElementById("examType").value;
+
+ let subject=document.getElementById("subject").value;
+
+ let topic=document.getElementById("topic").value;
+
+ current=questions.filter(q=>q.exam===type&&q.subject===subject&&q.topic===topic);
+
+ if(!current.length){alert("Bu konu için henüz soru eklenmedi. Bu konu soru bankasına eklenecek.");return}
+
+ index=0;isExam=false;
+
+ page("quiz",document.querySelectorAll("nav button")[2]);
+
+ renderQuestion();
 
 }
 
 function renderQuestion(){
 
- let q=currentQuestions[currentIndex];
-
- if(!q)return;
+ let q=current[index];if(!q)return;
 
  answered=false;
 
- document.getElementById("questionInfo").textContent=`${q.exam} • ${q.subject} • ${q.topic} • ${q.level} • ${currentIndex+1}/${currentQuestions.length}`;
+ document.getElementById("questionInfo").textContent=
+
+ `${q.exam} • ${q.subject} • ${q.topic} • ${q.level} • ${index+1}/${current.length}`;
 
  document.getElementById("questionText").textContent=q.q;
 
@@ -396,7 +446,9 @@ function renderQuestion(){
 
  document.getElementById("feedback").innerHTML="";
 
- document.getElementById("options").innerHTML=q.o.map((o,i)=>`<button class="option" onclick="answer(${i})">${"ABCDE"[i]}) ${o}</button>`).join("");
+ document.getElementById("options").innerHTML=q.o.map((o,i)=>
+
+ `<button class="option" onclick="answer(${i})">${"ABCDE"[i]}) ${o}</button>`).join("");
 
 }
 
@@ -406,19 +458,37 @@ function answer(i){
 
  answered=true;
 
- let q=currentQuestions[currentIndex];
+ let q=current[index],buttons=document.querySelectorAll("#options button");
 
- let buttons=document.querySelectorAll("#options button");
+ buttons.forEach((b,j)=>{
 
- buttons.forEach((b,j)=>{if(j===q.a)b.classList.add("correct");if(j===i&&i!==q.a)b.classList.add("wrong")});
+  if(j===q.a)b.classList.add("correct");
+
+  if(j===i&&i!==q.a)b.classList.add("wrong");
+
+ });
 
  let good=i===q.a;
 
- if(!examMode){
+ if(!isExam){
 
-  data.total++;if(good)data.correct++;else{data.wrong++;data.wrongList.unshift({q:q.q,answer:q.o[q.a],chosen:q.o[i],solution:q.s})}
+  data.total++;
 
-  let today=new Date().toDateString();if(data.day!==today){data.day=today;data.daily=0}data.daily++;
+  if(good)data.correct++;
+
+  else{
+
+   data.wrong++;
+
+   data.wrongList.unshift({q:q.q,chosen:q.o[i],answer:q.o[q.a],solution:q.s});
+
+  }
+
+  let today=new Date().toDateString();
+
+  if(data.day!==today){data.day=today;data.daily=0}
+
+  data.daily++;
 
   save();
 
@@ -428,27 +498,59 @@ function answer(i){
 
  f.className="feedback show";
 
- f.innerHTML=(good?"<b style='color:var(--green)'>Doğru cevap!</b>":"<b style='color:var(--red)'>Yanlış cevap.</b>")+`<p><b>Çözüm:</b> ${q.s}</p>`;
+ f.innerHTML=(good?
+
+ "<b style='color:var(--green)'>Doğru cevap!</b>":
+
+ "<b style='color:var(--red)'>Yanlış cevap.</b>")+
+
+ `<p><b>Doğru cevap:</b> ${q.o[q.a]}</p><p><b>Çözüm:</b> ${q.s}</p>`;
 
 }
 
-function showHint(){
+function hint(){
 
- let q=currentQuestions[currentIndex];if(!q)return;
+ let q=current[index];if(!q)return;
 
- let f=document.getElementById("feedback");f.className="feedback show";f.innerHTML="<b>İpucu:</b> "+q.h;
+ let f=document.getElementById("feedback");
+
+ f.className="feedback show";
+
+ f.innerHTML="<b>İpucu:</b> "+q.h;
 
 }
 
-function nextQuestion(){
+function next(){
 
- if(!currentQuestions.length)return;
+ if(!current.length)return;
 
- if(!answered){alert("Önce bir cevap seç.");return}
+ if(!answered){alert("Önce soruyu cevapla.");return}
 
- if(currentIndex<currentQuestions.length-1){currentIndex++;renderQuestion()}
+ if(index<current.length-1){index++;renderQuestion()}
 
- else{document.getElementById("questionText").textContent="Bu konudaki mevcut sorular tamamlandı!";document.getElementById("options").innerHTML="";document.getElementById("feedback").className="feedback"}
+ else{
+
+  document.getElementById("questionText").textContent="Bu konudaki mevcut sorular tamamlandı.";
+
+  document.getElementById("options").innerHTML="";
+
+  document.getElementById("feedback").className="feedback";
+
+ }
+
+}
+
+function startExam(){
+
+ if(!questions.length){alert("Henüz deneme oluşturacak soru yok.");return}
+
+ current=[...questions].sort(()=>Math.random()-.5).slice(0,Math.min(10,questions.length));
+
+ index=0;isExam=true;examScore=0;
+
+ page("quiz",document.querySelectorAll("nav button")[2]);
+
+ renderQuestion();
 
 }
 
@@ -456,55 +558,69 @@ function renderWrong(){
 
  let el=document.getElementById("wrongList");
 
- if(!data.wrongList.length){el.innerHTML='<div class="card">Henüz yanlış kaydın yok. Soru çözdükçe yanlışların burada birikecek.</div>';return}
+ if(!data.wrongList.length){
 
- el.innerHTML=data.wrongList.map((x,i)=>`<div class="card"><b>${i+1}. ${x.q}</b><p class="muted">Senin cevabın: ${x.chosen}</p><p style="color:var(--green)">Doğru cevap: ${x.answer}</p><p>Çözüm: ${x.solution}</p></div>`).join("");
+  el.innerHTML='<div class="card">Henüz yanlış kaydın yok.</div>';return;
 
-}
+ }
 
-function startExam(){
+ el.innerHTML=data.wrongList.map((x,i)=>
 
- let shuffled=[...questions].sort(()=>Math.random()-.5);
+ `<div class="card"><b>${i+1}. ${x.q}</b>
 
- currentQuestions=shuffled.slice(0,Math.min(10,shuffled.length));currentIndex=0;examMode=true;examScore=0;
+ <p class="muted">Senin cevabın: ${x.chosen}</p>
 
- showPage("quiz",document.querySelectorAll("nav button")[2]);renderQuestion();
+ <p style="color:var(--green)">Doğru cevap: ${x.answer}</p>
+
+ <p>Çözüm: ${x.solution}</p></div>`).join("");
 
 }
 
 function updateStats(){
 
- let today=new Date().toDateString();if(data.day!==today){data.day=today;data.daily=0;localStorage.setItem("pusulaData",JSON.stringify(data))}
+ let today=new Date().toDateString();
 
- ["totalHome","totalStat"].forEach(id=>document.getElementById(id).textContent=data.total);
+ if(data.day!==today){data.day=today;data.daily=0;localStorage.setItem("pusula2027",JSON.stringify(data))}
 
- ["correctHome","correctStat"].forEach(id=>document.getElementById(id).textContent=data.correct);
+ document.getElementById("homeTotal").textContent=data.total;
 
- ["wrongHome","wrongStat"].forEach(id=>document.getElementById(id).textContent=data.wrong);
+ document.getElementById("homeCorrect").textContent=data.correct;
 
- document.getElementById("dailyDone").textContent=data.daily;
+ document.getElementById("homeWrong").textContent=data.wrong;
+
+ document.getElementById("statTotal").textContent=data.total;
+
+ document.getElementById("statCorrect").textContent=data.correct;
+
+ document.getElementById("statWrong").textContent=data.wrong;
+
+ document.getElementById("dailyCount").textContent=data.daily;
 
  document.getElementById("dailyBar").style.width=Math.min(100,data.daily/30*100)+"%";
 
  let rate=data.total?Math.round(data.correct/data.total*100):0;
 
- document.getElementById("rateStat").textContent="%"+rate;
+ document.getElementById("successRate").textContent="%"+rate;
 
- document.getElementById("rateBar").style.width=rate+"%";
+ document.getElementById("successBar").style.width=rate+"%";
 
 }
 
-function resetStats(){
+function resetData(){
 
- if(confirm("Tüm soru istatistiklerini ve yanlışlar defterini silmek istiyor musun?")){
+ if(confirm("İstatistikler ve yanlışlar silinsin mi?")){
 
- data={total:0,correct:0,wrong:0,wrongList:[],daily:0,day:new Date().toDateString()};save();renderWrong();
+  data={total:0,correct:0,wrong:0,daily:0,day:new Date().toDateString(),wrongList:[]};
+
+  save();renderWrong();
 
  }
 
 }
 
-updateSubjects();updateStats();
+loadSubjects();
+
+updateStats();
 
 </script>
 
