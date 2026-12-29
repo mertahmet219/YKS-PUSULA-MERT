@@ -339,29 +339,46 @@ updateQuestionInfo();
 }
 
 function updateQuestionInfo(){
+    const e=document.getElementById("exam").value;
+    const s=document.getElementById("subject").value;
+    const t=document.getElementById("topic").value;
+    const l=document.getElementById("level").value;
 
-let e=exam.value,s=subject.value,t=topic.value,l=level.value;
+    const count=questions.filter(q=>
+        q.exam===e &&
+        q.subject===s &&
+        q.topic===t &&
+        (l==="all" || q.level===l)
+    ).length;
 
-let count=questions.filter(q=>q.exam===e&&q.subject===s&&q.topic===t&&(l==="all"||q.level===l)).length;
-
-questionInfo.textContent=count+" hazır soru bulundu. Bu konu için hedefimiz 60 özgün soru.";
-
+    document.getElementById("questionInfo").textContent=
+        count+" hazır soru bulundu. Bu konu için hedefimiz 60 özgün soru.";
 }
 
 function startQuiz(){
+    const e=document.getElementById("exam").value;
+    const s=document.getElementById("subject").value;
+    const t=document.getElementById("topic").value;
+    const l=document.getElementById("level").value;
 
-let e=exam.value,s=subject.value,t=topic.value,l=level.value;
+    current=questions.filter(q=>
+        q.exam===e &&
+        q.subject===s &&
+        q.topic===t &&
+        (l==="all" || q.level===l)
+    );
 
-current=questions.filter(q=>q.exam===e&&q.subject===s&&q.topic===t&&(l==="all"||q.level===l));
+    index=0;
+    answered=false;
 
-index=0;answered=false;
+    const quiz=document.getElementById("quiz");
 
-if(!current.length){
+    if(current.length===0){
+        quiz.innerHTML='<div class="feedback bad"><b>Bu konuda henüz soru bankası hazır değil.</b><br>Bu konu için sorular henüz eklenmedi.</div>';
+        return;
+    }
 
-quiz.innerHTML='<div class="feedback bad"><b>Bu konuda henüz soru bankası hazır değil.</b><br>Bu konu için sorular henüz eklenmedi. Boş veya tekrar eden sorular göstermek yerine bu bilgiyi açıkça belirtiyoruz.</div>';
-
-return;
-
+    renderQuestion();
 }
 
 renderQuestion();
