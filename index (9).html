@@ -8,269 +8,77 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>YKS Mimarlık 2027</title>
+<title>YKS PUSULA 2027</title>
 
 <style>
 
-:root {
-
-  --bg:#0b1020;
-
-  --panel:#151d31;
-
-  --panel2:#1c2740;
-
-  --text:#f1f5f9;
-
-  --muted:#94a3b8;
-
-  --blue:#6366f1;
-
-  --green:#22c55e;
-
-  --red:#ef4444;
-
-  --border:#2c3852;
-
-}
+:root{--bg:#0b1020;--panel:#141d32;--panel2:#1b2942;--text:#f3f6ff;--muted:#9ba9c3;--blue:#6ea8fe;--green:#45d49a;--red:#ff7373;--line:#293751}
 
 *{box-sizing:border-box}
 
-body{
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 
-  margin:0;
+header{padding:22px 5%;background:#111a2d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 
-  font-family:Arial,sans-serif;
+.brand{font-size:25px;font-weight:800;letter-spacing:1px}
 
-  background:var(--bg);
+.brand span{color:var(--blue)}
 
-  color:var(--text);
+header p{margin:6px 0 0;color:var(--muted);font-size:13px}
 
-}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 5%;background:#10182a}
 
-header{
+button,select{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 14px;border-radius:9px;cursor:pointer;font-size:14px}
 
-  padding:20px;
+button:hover{border-color:var(--blue)}
 
-  background:linear-gradient(135deg,#312e81,#0b1020);
+button.active,.primary{background:var(--blue);color:#071326;border-color:var(--blue);font-weight:bold}
 
-  border-bottom:1px solid var(--border);
+main{max-width:1100px;margin:25px auto;padding:0 18px}
 
-}
+.page{display:none}.page.active{display:block}
 
-header h1{margin:0 0 8px;font-size:25px}
+h1{font-size:28px;margin:12px 0}
 
-header p{margin:0;color:#cbd5e1}
+h2{font-size:20px}
 
-.container{
-
-  max-width:1200px;
-
-  margin:auto;
-
-  padding:18px;
-
-}
-
-.nav{
-
-  display:flex;
-
-  gap:8px;
-
-  flex-wrap:wrap;
-
-  margin-bottom:20px;
-
-}
-
-button,select{
-
-  padding:11px 14px;
-
-  border-radius:9px;
-
-  border:1px solid var(--border);
-
-  background:var(--panel2);
-
-  color:white;
-
-  cursor:pointer;
-
-  font-size:14px;
-
-}
-
-button:hover{filter:brightness(1.15)}
-
-button.active{background:var(--blue)}
-
-button.primary{background:var(--blue)}
-
-button.success{background:#15803d}
-
-button.danger{background:#991b1b}
-
-input{
-
-  padding:12px;
-
-  border-radius:8px;
-
-  background:var(--bg);
-
-  color:white;
-
-  border:1px solid var(--border);
-
-}
-
-.card{
-
-  background:var(--panel);
-
-  border:1px solid var(--border);
-
-  border-radius:14px;
-
-  padding:18px;
-
-  margin-bottom:15px;
-
-}
-
-.grid{
-
-  display:grid;
-
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-
-  gap:15px;
-
-}
-
-.stat{
-
-  font-size:28px;
-
-  font-weight:bold;
-
-  margin-top:10px;
-
-}
+p{line-height:1.6}
 
 .muted{color:var(--muted)}
 
-.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 
-.progress{
+.card{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:15px;margin-bottom:14px}
 
-  background:#273149;
+.stat{font-size:30px;font-weight:bold;color:var(--blue);margin:8px 0}
 
-  border-radius:20px;
+label{display:block;color:var(--muted);margin:12px 0 6px}
 
-  height:9px;
+select{width:100%;max-width:100%;margin-bottom:10px}
 
-  overflow:hidden;
+.progress{height:9px;background:#26334b;border-radius:20px;overflow:hidden;margin:10px 0}
 
-  margin-top:12px;
+.progress div{height:100%;background:var(--green);width:0}
 
-}
+.question{font-size:18px;line-height:1.6;margin:18px 0}
 
-.progress div{
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:#1b2942}
 
-  background:var(--green);
+.option.correct{border-color:var(--green);background:#173d37}
 
-  height:100%;
+.option.wrong{border-color:var(--red);background:#43252d}
 
-  width:0%;
+.feedback{padding:13px;border-radius:10px;margin-top:12px;display:none;line-height:1.6}
 
-}
+.feedback.show{display:block;background:#1b2942}
 
-.question{
+.small{font-size:12px;color:var(--muted)}
 
-  font-size:19px;
+input{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:white;padding:10px;width:100%}
 
-  line-height:1.7;
+footer{text-align:center;padding:30px;color:var(--muted)}
 
-  margin:20px 0;
-
-}
-
-.option{
-
-  display:block;
-
-  width:100%;
-
-  text-align:left;
-
-  margin:10px 0;
-
-  padding:14px;
-
-  background:var(--panel2);
-
-}
-
-.option.selected{border-color:var(--blue)}
-
-.option.correct{background:#14532d;border-color:var(--green)}
-
-.option.wrong{background:#7f1d1d;border-color:var(--red)}
-
-.result{
-
-  padding:15px;
-
-  border-radius:10px;
-
-  margin-top:15px;
-
-  line-height:1.7;
-
-}
-
-.result.good{background:#14532d}
-
-.result.bad{background:#7f1d1d}
-
-.subject{
-
-  display:flex;
-
-  justify-content:space-between;
-
-  align-items:center;
-
-  gap:10px;
-
-  flex-wrap:wrap;
-
-}
-
-.subject button{margin-top:8px}
-
-footer{
-
-  text-align:center;
-
-  padding:25px;
-
-  color:var(--muted);
-
-}
-
-@media(max-width:600px){
-
-  header h1{font-size:21px}
-
-  .container{padding:10px}
-
-  .question{font-size:17px}
-
-}
+@media(max-width:600px){.brand{font-size:21px}nav button{flex:1;font-size:12px;padding:10px 5px}h1{font-size:24px}}
 
 </style>
 
@@ -280,1289 +88,423 @@ footer{
 
 <header>
 
-  <h1>🎓 YKS Mimarlık 2027</h1>
+ <div class="brand">YKS <span>PUSULA</span> 2027</div>
 
-  <p>TYT temelden AYT'ye • Kişisel çalışma ve soru çözme sistemi</p>
+ <p>Hedefine giden yol burada. | Mimarlık hedefi</p>
 
 </header>
 
-<div class="container">
+<nav>
 
-<div class="nav">
+ <button class="active" onclick="showPage('home',this)">Ana Sayfa</button>
 
-  <button class="active" onclick="showPage('home',this)">🏠 Ana Sayfa</button>
+ <button onclick="showPage('study',this)">Dersler</button>
 
-  <button onclick="showPage('study',this)">📚 Dersler</button>
+ <button onclick="showPage('quiz',this)">Soru Çöz</button>
 
-  <button onclick="showPage('quiz',this)">📝 Soru Çöz</button>
+ <button onclick="showPage('exam',this)">Mini Deneme</button>
 
-  <button onclick="showPage('exam',this)">⏱️ Mini Deneme</button>
+ <button onclick="showPage('wrong',this)">Yanlışlarım</button>
 
-  <button onclick="showPage('wrong',this)">❌ Yanlış Defteri</button>
+ <button onclick="showPage('stats',this)">İstatistik</button>
 
-  <button onclick="showPage('stats',this)">📊 İstatistik</button>
+</nav>
 
-</div>
+<main>
 
-<!-- ANA SAYFA -->
+<section id="home" class="page active">
 
-<section id="home">
+ <h1>Hoş geldin!</h1>
 
-<div class="grid">
+ <p class="muted">2027 YKS mimarlık hedefin için bugün de bir adım ilerle.</p>
 
-<div class="card">
+ <div class="grid">
 
-  <div class="muted">Toplam çözülen soru</div>
+  <div class="card"><div class="muted">Çözülen soru</div><div class="stat" id="totalHome">0</div></div>
 
-  <div class="stat" id="totalQuestions">0</div>
+  <div class="card"><div class="muted">Doğru cevap</div><div class="stat" id="correctHome">0</div></div>
 
-</div>
+  <div class="card"><div class="muted">Yanlış cevap</div><div class="stat" id="wrongHome">0</div></div>
 
-<div class="card">
+ </div>
 
-  <div class="muted">Doğru cevap</div>
+ <div class="card">
 
-  <div class="stat" id="totalCorrect">0</div>
+  <h2>Günlük soru hedefin</h2>
 
-</div>
-
-<div class="card">
-
-  <div class="muted">Başarı yüzdesi</div>
-
-  <div class="stat" id="successRate">%0</div>
-
-</div>
-
-<div class="card">
-
-  <div class="muted">Yanlış defteri</div>
-
-  <div class="stat" id="wrongCount">0</div>
-
-</div>
-
-</div>
-
-<div class="card">
-
-  <h2>🎯 Hedefin</h2>
-
-  <p>Mimarlık • 2027 YKS</p>
-
-  <p class="muted">Öncelik: TYT matematik temeli → TYT tamamlanması → AYT sayısal.</p>
-
-</div>
-
-<div class="card">
-
-  <h2>📅 Günlük çalışma</h2>
-
-  <p>Bugünkü çözdüğün soru: <b id="todayQuestions">0</b></p>
+  <p><span id="dailyDone">0</span> / 30 soru</p>
 
   <div class="progress"><div id="dailyBar"></div></div>
 
-  <p class="muted">Günlük hedef: 30 soru</p>
+  <p class="small">Her gün düzenli ilerle. Hedefini zamanla artırabilirsin.</p>
 
-</div>
+ </div>
 
-<div class="card">
+ <div class="card">
 
-  <h2>🔥 Günlük hedef</h2>
+  <h2>Çalışma önerisi</h2>
 
-  <button class="primary" onclick="startDaily()">30 Soruluk Günlük Çalışmayı Başlat</button>
+  <p>Önce TYT temel konularını öğren. Konu anlatımından sonra kolay sorular çöz; ardından orta ve yeni nesil sorulara geç.</p>
 
-</div>
+  <button class="primary" onclick="showPage('study')">Derslere başla</button>
 
-</section>
-
-<!-- DERSLER -->
-
-<section id="study" class="hidden">
-
-<div class="card">
-
-  <h2>📚 Ders seçimi</h2>
-
-  <p class="muted">Bir ders seçerek soru çözmeye başlayabilirsin.</p>
-
-</div>
-
-<div id="subjectList" class="grid"></div>
+ </div>
 
 </section>
 
-<!-- SORU ÇÖZ -->
+<section id="study" class="page">
 
-<section id="quiz" class="hidden">
+ <h1>Dersler ve konular</h1>
 
-<div class="card">
+ <p class="muted">Bir ders seç, ardından çalışmak istediğin konuyu belirle.</p>
 
-<h2>📝 Soru Çözme Merkezi</h2>
+ <div class="card">
 
-<div class="grid">
+  <label>Sınav türü</label>
 
-<div>
+  <select id="examType" onchange="updateSubjects()">
 
-<label>Ders</label><br><br>
+   <option value="TYT">TYT</option><option value="AYT">AYT</option>
 
-<select id="subjectSelect" onchange="loadQuestion()">
+  </select>
 
-<option value="Matematik">TYT Matematik</option>
+  <label>Ders</label><select id="subject" onchange="updateTopics()"></select>
 
-<option value="Türkçe">TYT Türkçe</option>
+  <label>Konu</label><select id="topic"></select>
 
-<option value="Fizik">Fizik</option>
+  <button class="primary" onclick="startSelected()">Bu konuda soru çöz</button>
 
-<option value="Kimya">Kimya</option>
+ </div>
 
-<option value="Biyoloji">Biyoloji</option>
-
-</select>
-
-</div>
-
-<div>
-
-<label>Seviye</label><br><br>
-
-<select id="levelSelect" onchange="loadQuestion()">
-
-<option value="Kolay">Kolay</option>
-
-<option value="Orta">Orta</option>
-
-<option value="Zor">Zor</option>
-
-<option value="Karışık">Karışık</option>
-
-</select>
-
-</div>
-
-<div>
-
-<label>Sınav</label><br><br>
-
-<select id="examSelect" onchange="loadQuestion()">
-
-<option value="TYT">TYT</option>
-
-<option value="AYT">AYT</option>
-
-</select>
-
-</div>
-
-</div>
-
-<hr style="border-color:var(--border);margin:20px 0">
-
-<div id="questionArea">
-
-<p class="muted">Soru hazırlanıyor...</p>
-
-</div>
-
-</div>
+ <div class="grid" id="subjectCards"></div>
 
 </section>
 
-<!-- MİNİ DENEME -->
+<section id="quiz" class="page">
 
-<section id="exam" class="hidden">
+ <h1>Soru çözme alanı</h1>
 
-<div class="card">
+ <div class="card">
 
-<h2>⏱️ Mini Deneme</h2>
+  <div class="small" id="questionInfo">Bir konu seçerek başla.</div>
 
-<p>10 soruluk mini deneme. Süre: 20 dakika.</p>
+  <div class="question" id="questionText">Hazır olduğunda dersler bölümünden konu seç.</div>
 
-<button class="primary" onclick="startExam()">Denemeyi Başlat</button>
+  <div id="options"></div>
 
-<div id="examArea"></div>
+  <div class="feedback" id="feedback"></div>
 
-</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
 
-</section>
+   <button onclick="showHint()">İpucu göster</button>
 
-<!-- YANLIŞ DEFTERİ -->
+   <button class="primary" onclick="nextQuestion()">Sonraki soru</button>
 
-<section id="wrong" class="hidden">
+  </div>
 
-<div class="card">
-
-<h2>❌ Yanlış Defterim</h2>
-
-<p class="muted">Yanlış yaptığın sorular burada saklanır.</p>
-
-<div id="wrongArea"></div>
-
-</div>
+ </div>
 
 </section>
 
-<!-- İSTATİSTİK -->
+<section id="exam" class="page">
 
-<section id="stats" class="hidden">
+ <h1>Mini deneme</h1>
 
-<div class="card">
+ <div class="card">
 
-<h2>📊 İstatistikler</h2>
+  <p>Mini deneme, mevcut soru havuzundaki sorulardan rastgele 10 soru seçer.</p>
 
-<div class="grid">
+  <button class="primary" onclick="startExam()">10 soruluk denemeyi başlat</button>
 
-<div>
+  <div id="examArea"></div>
 
-<p class="muted">Toplam soru</p>
-
-<div class="stat" id="statTotal">0</div>
-
-</div>
-
-<div>
-
-<p class="muted">Doğru</p>
-
-<div class="stat" id="statCorrect">0</div>
-
-</div>
-
-<div>
-
-<p class="muted">Yanlış</p>
-
-<div class="stat" id="statWrong">0</div>
-
-</div>
-
-<div>
-
-<p class="muted">Başarı</p>
-
-<div class="stat" id="statPercent">%0</div>
-
-</div>
-
-</div>
-
-<h3>Ders bazlı başarı</h3>
-
-<div id="subjectStats"></div>
-
-</div>
+ </div>
 
 </section>
 
-</div>
+<section id="wrong" class="page">
 
-<footer>
+ <h1>Yanlışlar defterim</h1>
 
-YKS Mimarlık 2027 • Kişisel eğitim platformun
+ <p class="muted">Yanlış yaptığın sorular burada saklanır.</p>
 
-</footer>
+ <div id="wrongList"></div>
+
+</section>
+
+<section id="stats" class="page">
+
+ <h1>İlerleme istatistikleri</h1>
+
+ <div class="grid">
+
+  <div class="card"><div class="muted">Toplam soru</div><div class="stat" id="totalStat">0</div></div>
+
+  <div class="card"><div class="muted">Doğru</div><div class="stat" id="correctStat">0</div></div>
+
+  <div class="card"><div class="muted">Yanlış</div><div class="stat" id="wrongStat">0</div></div>
+
+ </div>
+
+ <div class="card"><h2>Başarı oranı</h2><div class="stat" id="rateStat">%0</div><div class="progress"><div id="rateBar"></div></div></div>
+
+ <button onclick="resetStats()">İstatistikleri sıfırla</button>
+
+</section>
+
+</main>
+
+<footer>YKS PUSULA 2027 · Hedefine giden yol burada.</footer>
 
 <script>
 
-/* ==========================
+const curriculum={
 
-   VERİLER
+TYT:{
 
-========================== */
+"Matematik":["Temel Kavramlar","Sayı Basamakları","Bölme ve Bölünebilme","EBOB-EKOK","Rasyonel Sayılar","Basit Eşitsizlikler","Mutlak Değer","Üslü Sayılar","Köklü Sayılar","Çarpanlara Ayırma","Denklemler","Problemler","Kümeler","Fonksiyonlar","Permütasyon ve Kombinasyon","Olasılık","Veri ve İstatistik","Geometri Temelleri","Üçgenler","Dörtgenler","Çokgenler","Çember ve Daire"],
 
-const subjects = [
+"Türkçe":["Sözcükte Anlam","Cümlede Anlam","Paragraf","Ses Bilgisi","Yazım Kuralları","Noktalama İşaretleri","Sözcük Türleri","Fiiller","Cümlenin Ögeleri","Cümle Türleri","Anlatım Bozuklukları"],
 
-"Matematik",
+"Fizik":["Fizik Bilimine Giriş","Madde ve Özellikleri","Hareket ve Kuvvet","İş ve Enerji","Isı ve Sıcaklık","Basınç","Kaldırma Kuvveti","Elektrik","Dalgalar","Optik"],
 
-"Türkçe",
+"Kimya":["Kimya Bilimi","Atom ve Periyodik Sistem","Kimyasal Türler Arası Etkileşimler","Maddenin Halleri","Doğa ve Kimya","Kimyanın Temel Kanunları","Mol Kavramı","Karışımlar","Asitler ve Bazlar"],
 
-"Fizik",
-
-"Kimya",
-
-"Biyoloji"
-
-];
-
-const database = {
-
-Matematik:[
-
-{
-
-level:"Kolay",
-
-topic:"Rasyonel Sayılar",
-
-q:"3/4 + 1/4 işleminin sonucu kaçtır?",
-
-options:["1","2","1/2","3/4","4"],
-
-answer:0,
-
-hint:"Paydalar aynıysa payları toplayabilirsin.",
-
-solution:"3/4 + 1/4 = 4/4 = 1."
+"Biyoloji":["Canlıların Ortak Özellikleri","Canlıların Temel Bileşenleri","Hücre","Hücre Zarından Madde Geçişi","Canlıların Sınıflandırılması","Hücre Bölünmeleri","Kalıtım","Ekosistem"]
 
 },
 
-{
+AYT:{
 
-level:"Kolay",
+"Matematik":["Fonksiyonlar","Polinomlar","İkinci Dereceden Denklemler","Karmaşık Sayılar","Parabol","Eşitsizlikler","Trigonometri","Logaritma","Diziler","Limit","Türev","İntegral"],
 
-topic:"Temel İşlemler",
+"Fizik":["Vektörler","Bağıl Hareket","Newton'un Hareket Yasaları","İş Güç Enerji","Atışlar","İtme ve Momentum","Elektrik Alan","Manyetizma","Çembersel Hareket","Basit Harmonik Hareket","Dalga Mekaniği","Modern Fizik"],
 
-q:"8 + 4 × 2 işleminin sonucu kaçtır?",
+"Kimya":["Modern Atom Teorisi","Gazlar","Sıvı Çözeltiler","Kimyasal Tepkimelerde Enerji","Tepkime Hızı","Kimyasal Denge","Asit-Baz Dengesi","Çözünürlük Dengesi","Elektrokimya","Organik Kimya"],
 
-options:["24","16","20","12","18"],
-
-answer:1,
-
-hint:"İşlem önceliğine dikkat et.",
-
-solution:"Önce çarpma yapılır: 4 × 2 = 8. Sonra 8 + 8 = 16."
-
-},
-
-{
-
-level:"Orta",
-
-topic:"Denklemler",
-
-q:"2x + 6 = 14 olduğuna göre x kaçtır?",
-
-options:["2","3","4","5","6"],
-
-answer:2,
-
-hint:"Önce 6'yı karşı tarafa geçir.",
-
-solution:"2x = 14 - 6 = 8. x = 8/2 = 4."
-
-},
-
-{
-
-level:"Zor",
-
-topic:"Problemler",
-
-q:"Bir sayının 3 katının 5 fazlası 26 ise sayı kaçtır?",
-
-options:["5","6","7","8","9"],
-
-answer:2,
-
-hint:"Bilinmeyen sayıya x diyebilirsin.",
-
-solution:"3x + 5 = 26. 3x = 21. x = 7."
+"Biyoloji":["Sinir Sistemi","Endokrin Sistem","Duyu Organları","Destek ve Hareket","Sindirim","Dolaşım","Solunum","Boşaltım","Üreme ve Gelişme","Komünite ve Popülasyon Ekolojisi","Genden Proteine","Canlılarda Enerji Dönüşümleri"]
 
 }
-
-],
-
-Türkçe:[
-
-{
-
-level:"Kolay",
-
-topic:"Sözcükte Anlam",
-
-q:"'Konuşmak' sözcüğünün eş anlamlısı hangisidir?",
-
-options:["Susmak","Söyleşmek","Dinlemek","Bakmak","Yazmak"],
-
-answer:1,
-
-hint:"İletişim kurmakla ilgili bir sözcük.",
-
-solution:"Söyleşmek, konuşmak anlamında kullanılabilir."
-
-},
-
-{
-
-level:"Orta",
-
-topic:"Cümlede Anlam",
-
-q:"'Çok çalışmasına rağmen başarılı olamadı.' cümlesinde hangi anlam vardır?",
-
-options:["Amaç","Koşul","Karşıtlık","Neden","Öneri"],
-
-answer:2,
-
-hint:"Çalışmak ile başarı arasındaki beklenmeyen duruma bak.",
-
-solution:"'Rağmen' sözcüğü karşıtlık anlamı oluşturur."
-
-},
-
-{
-
-level:"Zor",
-
-topic:"Paragraf",
-
-q:"Bir paragrafta ana düşünce nedir?",
-
-options:["En uzun cümle","Yazarın temel mesajı","Örnekler","Başlık","Yardımcı düşünce"],
-
-answer:1,
-
-hint:"Yazarın okuyucuya vermek istediği mesajı düşün.",
-
-solution:"Ana düşünce, paragrafın temel mesajıdır."
-
-}
-
-],
-
-Fizik:[
-
-{
-
-level:"Kolay",
-
-topic:"Hareket",
-
-q:"Bir cisim 100 metreyi 20 saniyede alıyorsa sürati kaç m/s'dir?",
-
-options:["2","4","5","10","20"],
-
-answer:2,
-
-hint:"Sürat = Yol / Zaman.",
-
-solution:"100 / 20 = 5 m/s."
-
-},
-
-{
-
-level:"Orta",
-
-topic:"Kuvvet",
-
-q:"Bir cisme etki eden net kuvvet sıfırsa cisim için hangisi doğrudur?",
-
-options:["Kesin hızlanır","Kesin durur","Dengelenmiş kuvvetler vardır","Kesin yön değiştirir","Kütlesi azalır"],
-
-answer:2,
-
-hint:"Net kuvvet sıfır olduğunda dengelenme söz konusudur.",
-
-solution:"Net kuvvet sıfırsa cisim dengelenmiş kuvvetlerin etkisindedir."
-
-},
-
-{
-
-level:"Zor",
-
-topic:"Enerji",
-
-q:"Kütlesi 2 kg olan cismin hızı 3 m/s ise kinetik enerjisi kaç joule'dür?",
-
-options:["3","6","9","12","18"],
-
-answer:2,
-
-hint:"Ek = 1/2 × m × v².",
-
-solution:"Ek = 1/2 × 2 × 9 = 9 J."
-
-}
-
-],
-
-Kimya:[
-
-{
-
-level:"Kolay",
-
-topic:"Atom",
-
-q:"Atomun çekirdeğinde hangi parçacıklar bulunur?",
-
-options:["Elektron ve proton","Proton ve nötron","Elektron ve nötron","Yalnız elektron","Yalnız nötron"],
-
-answer:1,
-
-hint:"Çekirdeğin pozitif yükü ve kütlesini düşün.",
-
-solution:"Atom çekirdeğinde proton ve nötron bulunur."
-
-},
-
-{
-
-level:"Orta",
-
-topic:"Periyodik Sistem",
-
-q:"Atom numarası neyi ifade eder?",
-
-options:["Nötron sayısı","Elektron katmanı","Proton sayısı","Kütle numarası","Molekül sayısı"],
-
-answer:2,
-
-hint:"Elementi tanımlayan temel sayıdır.",
-
-solution:"Atom numarası proton sayısına eşittir."
-
-},
-
-{
-
-level:"Zor",
-
-topic:"Mol",
-
-q:"1 mol madde yaklaşık kaç tane tanecik içerir?",
-
-options:["6,02 × 10²³","3 × 10⁸","1 × 10³","9,8","6,02 × 10²"],
-
-answer:0,
-
-hint:"Avogadro sayısını hatırla.",
-
-solution:"1 mol yaklaşık 6,02 × 10²³ tanecik içerir."
-
-}
-
-],
-
-Biyoloji:[
-
-{
-
-level:"Kolay",
-
-topic:"Hücre",
-
-q:"Hücrenin yönetim merkezi hangisidir?",
-
-options:["Ribozom","Mitokondri","Çekirdek","Golgi","Lizozom"],
-
-answer:2,
-
-hint:"DNA'nın bulunduğu yapıyı düşün.",
-
-solution:"Ökaryot hücrelerde çekirdek yönetim merkezidir."
-
-},
-
-{
-
-level:"Orta",
-
-topic:"Organeller",
-
-q:"Hücrede ATP üretiminin önemli bir bölümü hangi organelde gerçekleşir?",
-
-options:["Golgi","Mitokondri","Lizozom","Koful","Çekirdek"],
-
-answer:1,
-
-hint:"Enerji üretiminden sorumlu organel.",
-
-solution:"Mitokondri hücresel solunumla ATP üretir."
-
-},
-
-{
-
-level:"Zor",
-
-topic:"Fotosentez",
-
-q:"Fotosentez sırasında bitkiler hangi gazı kullanır?",
-
-options:["Oksijen","Azot","Karbondioksit","Hidrojen","Helyum"],
-
-answer:2,
-
-hint:"Atmosferden alınan gazı düşün.",
-
-solution:"Fotosentezde karbondioksit kullanılır."
-
-}
-
-]
 
 };
 
-/* ==========================
+const questions=[
 
-   KAYIT SİSTEMİ
+{exam:"TYT",subject:"Matematik",topic:"Temel Kavramlar",level:"Kolay",q:"12 + 8 × 2 işleminin sonucu kaçtır?",o:["40","28","32","24","20"],a:1,h:"İşlem önceliğinde çarpma, toplamadan önce yapılır.",s:"Önce 8 × 2 = 16. Ardından 12 + 16 = 28."},
 
-========================== */
+{exam:"TYT",subject:"Matematik",topic:"Temel Kavramlar",level:"Kolay",q:"En küçük pozitif tam sayı kaçtır?",o:["0","-1","1","2","10"],a:2,h:"Pozitif sayılar sıfırdan büyüktür.",s:"En küçük pozitif tam sayı 1'dir."},
 
-let state = JSON.parse(localStorage.getItem("yks2027_state") || "{}");
+{exam:"TYT",subject:"Matematik",topic:"Rasyonel Sayılar",level:"Kolay",q:"1/2 + 1/4 işleminin sonucu kaçtır?",o:["1/6","2/6","3/4","1/4","2/4"],a:2,h:"Paydaları eşitle.",s:"1/2 = 2/4 olur. 2/4 + 1/4 = 3/4."},
 
-if(!state.total) state.total=0;
+{exam:"TYT",subject:"Matematik",topic:"Üslü Sayılar",level:"Kolay",q:"2³ işleminin sonucu kaçtır?",o:["6","8","9","12","16"],a:1,h:"2 sayısını kendisiyle üç kez çarp.",s:"2³ = 2 × 2 × 2 = 8."},
 
-if(!state.correct) state.correct=0;
+{exam:"TYT",subject:"Matematik",topic:"Denklemler",level:"Kolay",q:"x + 5 = 12 ise x kaçtır?",o:["5","6","7","8","9"],a:2,h:"5'i eşitliğin diğer tarafına çıkarma olarak geçir.",s:"x = 12 - 5 = 7."},
 
-if(!state.wrong) state.wrong=0;
+{exam:"TYT",subject:"Türkçe",topic:"Sözcükte Anlam",level:"Kolay",q:"'Cömert' sözcüğünün zıt anlamlısı hangisidir?",o:["Cimri","Dürüst","Neşeli","Cesur","Nazik"],a:0,h:"Paylaşmayı sevmeyen kişiyi anlatan sözcüğü düşün.",s:"Cömert sözcüğünün zıt anlamlısı cimridir."},
 
-if(!state.wrongList) state.wrongList=[];
+{exam:"TYT",subject:"Türkçe",topic:"Cümlede Anlam",level:"Kolay",q:"'Çok çalıştığı için sınavı kazandı.' cümlesinde hangi anlam ilişkisi vardır?",o:["Amaç-sonuç","Neden-sonuç","Koşul","Karşılaştırma","Öneri"],a:1,h:"Sınavı kazanmasının sebebi belirtiliyor.",s:"Çok çalışmak neden, sınavı kazanmak sonuçtur."},
 
-if(!state.subjectStats) state.subjectStats={};
+{exam:"TYT",subject:"Fizik",topic:"Fizik Bilimine Giriş",level:"Kolay",q:"Uzunluğun SI birim sistemindeki birimi hangisidir?",o:["Kilogram","Saniye","Metre","Newton","Joule"],a:2,h:"Uzunluk ölçümünde kullanılan temel birimi düşün.",s:"SI sisteminde uzunluğun temel birimi metredir."},
 
-if(!state.daily) state.daily={};
+{exam:"TYT",subject:"Kimya",topic:"Atom ve Periyodik Sistem",level:"Kolay",q:"Atomun çekirdeğinde hangi tanecikler bulunur?",o:["Elektron ve proton","Proton ve nötron","Yalnız elektron","Elektron ve nötron","Yalnız nötron"],a:1,h:"Elektronlar çekirdek çevresinde bulunur.",s:"Atom çekirdeğinde proton ve nötron bulunur."},
 
-function save(){
+{exam:"TYT",subject:"Biyoloji",topic:"Hücre",level:"Kolay",q:"Hücrenin yönetim merkezi olarak bilinen yapı hangisidir?",o:["Ribozom","Mitokondri","Çekirdek","Golgi","Lizozom"],a:2,h:"Kalıtsal bilgiyi taşıyan yapıyı düşün.",s:"Çekirdek, hücrenin yönetim merkezidir."},
 
-localStorage.setItem("yks2027_state",JSON.stringify(state));
+{exam:"AYT",subject:"Matematik",topic:"İkinci Dereceden Denklemler",level:"Kolay",q:"x² - 5x + 6 = 0 denkleminin kökleri hangileridir?",o:["1 ve 6","2 ve 3","-2 ve -3","1 ve 5","3 ve 4"],a:1,h:"Çarpımları 6, toplamları 5 olan iki sayı bul.",s:"(x - 2)(x - 3) = 0 olduğundan kökler 2 ve 3'tür."},
 
-updateStats();
+{exam:"AYT",subject:"Matematik",topic:"Fonksiyonlar",level:"Kolay",q:"f(x)=2x+1 ise f(3) kaçtır?",o:["5","6","7","8","9"],a:2,h:"x yerine 3 yaz.",s:"f(3)=2×3+1=7."}
 
-}
+];
 
-function today(){
+let data=JSON.parse(localStorage.getItem("pusulaData")||'{"total":0,"correct":0,"wrong":0,"wrongList":[],"daily":0,"day":""}');
 
-return new Date().toISOString().slice(0,10);
+let currentQuestions=[],currentIndex=0,answered=false,examMode=false,examScore=0,examIndex=0;
 
-}
+function save(){localStorage.setItem("pusulaData",JSON.stringify(data));updateStats()}
 
-/* ==========================
+function showPage(id,btn){
 
-   SAYFA GEÇİŞİ
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
 
-========================== */
+ document.getElementById(id).classList.add("active");
 
-function showPage(page,button){
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
 
-document.querySelectorAll("section").forEach(s=>{
+ if(btn)btn.classList.add("active");
 
-s.classList.add("hidden");
+ if(id==="wrong")renderWrong();
 
-});
-
-document.getElementById(page).classList.remove("hidden");
-
-document.querySelectorAll(".nav button").forEach(b=>{
-
-b.classList.remove("active");
-
-});
-
-if(button) button.classList.add("active");
-
-if(page==="study") renderSubjects();
-
-if(page==="wrong") renderWrong();
-
-if(page==="stats") renderSubjectStats();
-
-if(page==="quiz") loadQuestion();
+ updateStats();
 
 }
 
-/* ==========================
+function updateSubjects(){
 
-   DERS LİSTESİ
+ let type=document.getElementById("examType").value;
 
-========================== */
+ let s=document.getElementById("subject");
 
-function renderSubjects(){
+ s.innerHTML=Object.keys(curriculum[type]).map(x=>`<option>${x}</option>`).join("");
 
-let html="";
-
-subjects.forEach(subject=>{
-
-html+=`
-
-<div class="card">
-
-<div class="subject">
-
-<div>
-
-<h3>${subject}</h3>
-
-<p class="muted">Özgün başlangıç soru havuzu</p>
-
-</div>
-
-<button class="primary" onclick="chooseSubject('${subject}')">Başla</button>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-document.getElementById("subjectList").innerHTML=html;
+ updateTopics();
 
 }
 
-function chooseSubject(subject){
+function updateTopics(){
 
-document.getElementById("subjectSelect").value=subject;
+ let type=document.getElementById("examType").value;
 
-showPage("quiz");
+ let subject=document.getElementById("subject").value;
 
-}
+ let topics=curriculum[type][subject]||[];
 
-/* ==========================
-
-   SORU MOTORU
-
-========================== */
-
-let currentQuestion=null;
-
-let answered=false;
-
-let dailyTarget=30;
-
-function loadQuestion(){
-
-answered=false;
-
-let subject=document.getElementById("subjectSelect").value;
-
-let level=document.getElementById("levelSelect").value;
-
-let list=database[subject] || [];
-
-if(level!=="Karışık"){
-
-list=list.filter(q=>q.level===level);
+ document.getElementById("topic").innerHTML=topics.map(x=>`<option>${x}</option>`).join("");
 
 }
 
-if(list.length===0){
+function startSelected(){
 
-list=database[subject];
+ let exam=document.getElementById("examType").value;
 
-}
+ let subject=document.getElementById("subject").value;
 
-currentQuestion=list[Math.floor(Math.random()*list.length)];
+ let topic=document.getElementById("topic").value;
 
-renderQuestion();
+ let found=questions.filter(x=>x.exam===exam&&x.subject===subject&&x.topic===topic);
+
+ if(!found.length){alert("Bu konu için henüz soru eklenmedi. Soru havuzunu konu konu genişleteceğiz.");return}
+
+ currentQuestions=found;currentIndex=0;examMode=false;
+
+ showPage("quiz",document.querySelectorAll("nav button")[2]);renderQuestion();
 
 }
 
 function renderQuestion(){
 
-if(!currentQuestion)return;
+ let q=currentQuestions[currentIndex];
 
-let q=currentQuestion;
+ if(!q)return;
 
-let html=`
+ answered=false;
 
-<p class="muted">
+ document.getElementById("questionInfo").textContent=`${q.exam} • ${q.subject} • ${q.topic} • ${q.level} • ${currentIndex+1}/${currentQuestions.length}`;
 
-${q.topic} • ${q.level}
+ document.getElementById("questionText").textContent=q.q;
 
-</p>
+ document.getElementById("feedback").className="feedback";
 
-<div class="question">
+ document.getElementById("feedback").innerHTML="";
 
-${q.q}
-
-</div>
-
-<div id="options">
-
-`;
-
-q.options.forEach((option,index)=>{
-
-html+=`
-
-<button class="option" onclick="answerQuestion(${index})">
-
-${String.fromCharCode(65+index)}) ${option}
-
-</button>
-
-`;
-
-});
-
-html+=`
-
-</div>
-
-<div style="margin-top:15px">
-
-<button onclick="showHint()">💡 İpucu</button>
-
-<button class="primary" onclick="showSolution()">📖 Çözümü Göster</button>
-
-</div>
-
-<div id="hintArea"></div>
-
-<div id="resultArea"></div>
-
-<div style="margin-top:15px">
-
-<button class="success" onclick="loadQuestion()">➡️ Sonraki Soru</button>
-
-</div>
-
-`;
-
-document.getElementById("questionArea").innerHTML=html;
+ document.getElementById("options").innerHTML=q.o.map((o,i)=>`<button class="option" onclick="answer(${i})">${"ABCDE"[i]}) ${o}</button>`).join("");
 
 }
 
-function answerQuestion(index){
+function answer(i){
 
-if(answered)return;
+ if(answered)return;
 
-answered=true;
+ answered=true;
 
-let correct=index===currentQuestion.answer;
+ let q=currentQuestions[currentIndex];
 
-state.total++;
+ let buttons=document.querySelectorAll("#options button");
 
-if(correct){
+ buttons.forEach((b,j)=>{if(j===q.a)b.classList.add("correct");if(j===i&&i!==q.a)b.classList.add("wrong")});
 
-state.correct++;
+ let good=i===q.a;
 
-}else{
+ if(!examMode){
 
-state.wrong++;
+  data.total++;if(good)data.correct++;else{data.wrong++;data.wrongList.unshift({q:q.q,answer:q.o[q.a],chosen:q.o[i],solution:q.s})}
 
-state.wrongList.push({
+  let today=new Date().toDateString();if(data.day!==today){data.day=today;data.daily=0}data.daily++;
 
-subject:document.getElementById("subjectSelect").value,
+  save();
 
-question:currentQuestion.q,
+ }else if(good)examScore++;
 
-options:currentQuestion.options,
+ let f=document.getElementById("feedback");
 
-answer:currentQuestion.answer,
+ f.className="feedback show";
 
-solution:currentQuestion.solution,
-
-topic:currentQuestion.topic,
-
-level:currentQuestion.level
-
-});
-
-}
-
-let subject=document.getElementById("subjectSelect").value;
-
-if(!state.subjectStats[subject]){
-
-state.subjectStats[subject]={total:0,correct:0};
-
-}
-
-state.subjectStats[subject].total++;
-
-if(correct){
-
-state.subjectStats[subject].correct++;
-
-}
-
-let day=today();
-
-if(!state.daily[day]){
-
-state.daily[day]=0;
-
-}
-
-state.daily[day]++;
-
-save();
-
-let buttons=document.querySelectorAll(".option");
-
-buttons[index].classList.add(correct?"correct":"wrong");
-
-if(!correct){
-
-buttons[currentQuestion.answer].classList.add("correct");
-
-}
-
-document.getElementById("resultArea").innerHTML=`
-
-<div class="result ${correct?"good":"bad"}">
-
-<strong>${correct?"✅ Doğru Cevap!":"❌ Yanlış Cevap!"}</strong>
-
-<p>Doğru cevap: ${String.fromCharCode(65+currentQuestion.answer)}</p>
-
-<p>${currentQuestion.solution}</p>
-
-</div>
-
-`;
+ f.innerHTML=(good?"<b style='color:var(--green)'>Doğru cevap!</b>":"<b style='color:var(--red)'>Yanlış cevap.</b>")+`<p><b>Çözüm:</b> ${q.s}</p>`;
 
 }
 
 function showHint(){
 
-document.getElementById("hintArea").innerHTML=`
+ let q=currentQuestions[currentIndex];if(!q)return;
 
-<div class="result" style="background:#312e81">
-
-💡 <b>İpucu:</b>
-
-<p>${currentQuestion.hint}</p>
-
-</div>
-
-`;
+ let f=document.getElementById("feedback");f.className="feedback show";f.innerHTML="<b>İpucu:</b> "+q.h;
 
 }
 
-function showSolution(){
+function nextQuestion(){
 
-document.getElementById("resultArea").innerHTML=`
+ if(!currentQuestions.length)return;
 
-<div class="result" style="background:#1e3a5f">
+ if(!answered){alert("Önce bir cevap seç.");return}
 
-📖 <b>Adım Adım Çözüm</b>
+ if(currentIndex<currentQuestions.length-1){currentIndex++;renderQuestion()}
 
-<p>${currentQuestion.solution}</p>
-
-</div>
-
-`;
+ else{document.getElementById("questionText").textContent="Bu konudaki mevcut sorular tamamlandı!";document.getElementById("options").innerHTML="";document.getElementById("feedback").className="feedback"}
 
 }
-
-/* ==========================
-
-   YANLIŞ DEFTERİ
-
-========================== */
 
 function renderWrong(){
 
-let html="";
+ let el=document.getElementById("wrongList");
 
-if(state.wrongList.length===0){
+ if(!data.wrongList.length){el.innerHTML='<div class="card">Henüz yanlış kaydın yok. Soru çözdükçe yanlışların burada birikecek.</div>';return}
 
-html="<p>Henüz yanlış yaptığın soru yok.</p>";
-
-}else{
-
-state.wrongList.forEach((q,index)=>{
-
-html+=`
-
-<div class="card">
-
-<h3>${q.subject} • ${q.topic}</h3>
-
-<p>${q.question}</p>
-
-<p class="muted">Seviye: ${q.level}</p>
-
-<p>Doğru cevap: ${String.fromCharCode(65+q.answer)}</p>
-
-<p>${q.solution}</p>
-
-<button onclick="retryWrong(${index})">🔁 Tekrar Çöz</button>
-
-<button class="danger" onclick="removeWrong(${index})">Sil</button>
-
-</div>
-
-`;
-
-});
+ el.innerHTML=data.wrongList.map((x,i)=>`<div class="card"><b>${i+1}. ${x.q}</b><p class="muted">Senin cevabın: ${x.chosen}</p><p style="color:var(--green)">Doğru cevap: ${x.answer}</p><p>Çözüm: ${x.solution}</p></div>`).join("");
 
 }
-
-document.getElementById("wrongArea").innerHTML=html;
-
-}
-
-function retryWrong(index){
-
-let q=state.wrongList[index];
-
-document.getElementById("subjectSelect").value=q.subject;
-
-currentQuestion=q;
-
-answered=false;
-
-showPage("quiz");
-
-renderQuestion();
-
-}
-
-function removeWrong(index){
-
-state.wrongList.splice(index,1);
-
-save();
-
-renderWrong();
-
-}
-
-/* ==========================
-
-   MİNİ DENEME
-
-========================== */
-
-let examQuestions=[];
-
-let examIndex=0;
-
-let examCorrect=0;
-
-let examTimer=null;
-
-let examSeconds=1200;
 
 function startExam(){
 
-clearInterval(examTimer);
+ let shuffled=[...questions].sort(()=>Math.random()-.5);
 
-examQuestions=[];
+ currentQuestions=shuffled.slice(0,Math.min(10,shuffled.length));currentIndex=0;examMode=true;examScore=0;
 
-subjects.forEach(subject=>{
-
-database[subject].forEach(q=>{
-
-examQuestions.push({...q,subject});
-
-});
-
-});
-
-examQuestions.sort(()=>Math.random()-0.5);
-
-examQuestions=examQuestions.slice(0,10);
-
-examIndex=0;
-
-examCorrect=0;
-
-examSeconds=1200;
-
-renderExamQuestion();
-
-examTimer=setInterval(()=>{
-
-examSeconds--;
-
-if(examSeconds<=0){
-
-clearInterval(examTimer);
-
-finishExam();
+ showPage("quiz",document.querySelectorAll("nav button")[2]);renderQuestion();
 
 }
-
-},1000);
-
-}
-
-function renderExamQuestion(){
-
-if(examIndex>=examQuestions.length){
-
-finishExam();
-
-return;
-
-}
-
-let q=examQuestions[examIndex];
-
-let html=`
-
-<h3>${examIndex+1}/10 • ${q.subject}</h3>
-
-<p>${q.q}</p>
-
-`;
-
-q.options.forEach((option,index)=>{
-
-html+=`
-
-<button class="option" onclick="examAnswer(${index})">
-
-${String.fromCharCode(65+index)}) ${option}
-
-</button>
-
-`;
-
-});
-
-document.getElementById("examArea").innerHTML=html;
-
-}
-
-function examAnswer(index){
-
-let q=examQuestions[examIndex];
-
-if(index===q.answer){
-
-examCorrect++;
-
-}
-
-examIndex++;
-
-renderExamQuestion();
-
-}
-
-function finishExam(){
-
-clearInterval(examTimer);
-
-document.getElementById("examArea").innerHTML=`
-
-<div class="result good">
-
-<h2>Deneme Tamamlandı!</h2>
-
-<p>Doğru sayısı: ${examCorrect}/10</p>
-
-<p>Başarı: %${examCorrect*10}</p>
-
-<button onclick="startExam()">Yeni Deneme</button>
-
-</div>
-
-`;
-
-}
-
-/* ==========================
-
-   GÜNLÜK HEDEF
-
-========================== */
-
-function startDaily(){
-
-dailyTarget=30;
-
-showPage("quiz");
-
-loadQuestion();
-
-}
-
-/* ==========================
-
-   İSTATİSTİK
-
-========================== */
 
 function updateStats(){
 
-let total=state.total;
+ let today=new Date().toDateString();if(data.day!==today){data.day=today;data.daily=0;localStorage.setItem("pusulaData",JSON.stringify(data))}
 
-let correct=state.correct;
+ ["totalHome","totalStat"].forEach(id=>document.getElementById(id).textContent=data.total);
 
-let wrong=state.wrong;
+ ["correctHome","correctStat"].forEach(id=>document.getElementById(id).textContent=data.correct);
 
-let percent=total>0?Math.round(correct/total*100):0;
+ ["wrongHome","wrongStat"].forEach(id=>document.getElementById(id).textContent=data.wrong);
 
-document.getElementById("totalQuestions").textContent=total;
+ document.getElementById("dailyDone").textContent=data.daily;
 
-document.getElementById("totalCorrect").textContent=correct;
+ document.getElementById("dailyBar").style.width=Math.min(100,data.daily/30*100)+"%";
 
-document.getElementById("successRate").textContent="%"+percent;
+ let rate=data.total?Math.round(data.correct/data.total*100):0;
 
-document.getElementById("wrongCount").textContent=state.wrongList.length;
+ document.getElementById("rateStat").textContent="%"+rate;
 
-document.getElementById("statTotal").textContent=total;
-
-document.getElementById("statCorrect").textContent=correct;
-
-document.getElementById("statWrong").textContent=wrong;
-
-document.getElementById("statPercent").textContent="%"+percent;
-
-let day=today();
-
-let todayCount=state.daily[day]||0;
-
-document.getElementById("todayQuestions").textContent=todayCount;
-
-document.getElementById("dailyBar").style.width=
-
-Math.min(todayCount/30*100,100)+"%";
+ document.getElementById("rateBar").style.width=rate+"%";
 
 }
 
-function renderSubjectStats(){
+function resetStats(){
 
-let html="";
+ if(confirm("Tüm soru istatistiklerini ve yanlışlar defterini silmek istiyor musun?")){
 
-subjects.forEach(subject=>{
+ data={total:0,correct:0,wrong:0,wrongList:[],daily:0,day:new Date().toDateString()};save();renderWrong();
 
-let stats=state.subjectStats[subject]||{total:0,correct:0};
-
-let percent=stats.total?
-
-Math.round(stats.correct/stats.total*100):0;
-
-html+=`
-
-<div class="card">
-
-<h3>${subject}</h3>
-
-<p>Toplam: ${stats.total}</p>
-
-<p>Doğru: ${stats.correct}</p>
-
-<p>Başarı: %${percent}</p>
-
-<div class="progress">
-
-<div style="width:${percent}%"></div>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-document.getElementById("subjectStats").innerHTML=html;
+ }
 
 }
 
-/* ==========================
-
-   BAŞLANGIÇ
-
-========================== */
-
-updateStats();
-
-renderSubjects();
-
-loadQuestion();
+updateSubjects();updateStats();
 
 </script>
 
