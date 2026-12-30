@@ -47,7 +47,7 @@ label{display:block;color:var(--muted);font-size:14px;margin:10px 0 5px}select,i
 <section id="wrong" class="page hidden"><div class="panel"><h2>Yanlışlarım</h2><button class="btn" onclick="clearWrong()">Yanlış listesini temizle</button><div id="wrongList" class="muted"></div></div></section>
 <section id="stats" class="page hidden"><div class="panel"><h2>İstatistikler</h2><div class="grid"><div class="stat">Çözülen<strong id="solved">0</strong></div><div class="stat">Doğru<strong id="correct">0</strong></div><div class="stat">Yanlış<strong id="wrongN">0</strong></div><div class="stat">Başarı<strong id="rate">0%</strong></div></div><h3>Ders bazında</h3><div id="subjectStats"></div><h3>Konu bazında</h3><div id="topicStats"></div></div></section>
 <section id="plan" class="page hidden"><div class="panel"><h2>Çalışma programı</h2><div class="grid"><div><label>Tarih</label><input type="date" id="taskDate"></div><div><label>Ders / görev</label><input id="taskName" placeholder="Örn. Matematik - Rasyonel sayılar"></div><div><label>Süre (dakika)</label><input type="number" id="taskMinutes" min="1" value="45"></div></div><button class="btn primary" onclick="addTask()">Görev ekle</button><h3>Program listesi</h3><div id="taskList"></div></div></section>
-<section id="timer" class="page hidden"><div class="panel"><h2>Çalışma Kronometresi</h2><p class="muted">Çalışma süreni takip et ve günlük hedefini belirle.</p><div class="grid"><div class="stat">Bugün çalışılan<strong id="todayMinutes">0 dk</strong></div><div class="stat">Günlük hedef<strong id="goalLabel">120 dk</strong></div><div class="stat">Hedef ilerlemesi<strong id="goalProgress">0%</strong></div></div><div class="grid"><div><label>Günlük hedef (dakika)</label><input type="number" id="dailyGoal" min="1" value="120" onchange="setGoal()"></div><div><label>Çalışma konusu</label><input id="timerTopic" placeholder="Örn. Rasyonel sayılar"></div></div><h3 id="clockDisplay">25:00</h3><div class="inline"><button class="btn primary" onclick="startStudyTimer()">Başlat</button><button class="btn" onclick="pauseStudyTimer()">Duraklat</button><button class="btn" onclick="resetStudyTimer()">Sıfırla</button><button class="btn" onclick="finishStudySession()">Oturumu kaydet</button></div><p class="muted">Pomodoro: 25 dakika çalışma. Oturumu kaydettiğinde günlük toplamına eklenir.</p></div></section><section id="exam" class="page hidden"><div class="panel"><h2>Mini deneme</h2><p class="muted">Mevcut soru bankasından 10 soru seçilir. Deneme süresi 20 dakikadır.</p><div class="inline"><span class="pill" id="timer">20:00</span><button class="btn primary" onclick="startExam()">Mini denemeyi başlat</button><button class="btn" onclick="finishExam()">Denemeyi bitir</button></div><div class="progress"><div class="progressbar" id="examBar"></div></div><div id="examQuiz"></div><div id="examResult"></div></div></section>
+<section id="timer" class="page hidden"><div class="panel"><h2>Çalışma Kronometresi</h2><p class="muted">Çalışma süreni takip et ve günlük hedefini belirle.</p><div class="grid"><div class="stat">Bugün çalışılan<strong id="todayMinutes">0 dk</strong></div><div class="stat">Günlük hedef<strong id="goalLabel">120 dk</strong></div><div class="stat">Hedef ilerlemesi<strong id="goalProgress">0%</strong></div></div><div class="grid"><div><label>Günlük hedef (dakika)</label><input type="number" id="dailyGoal" min="1" value="120" onchange="setGoal()"></div><div><label>Çalışma konusu</label><input id="timerTopic" placeholder="Örn. Rasyonel sayılar"></div></div><h3 id="clockDisplay">25:00</h3><div class="inline"><button class="btn primary" onclick="startStudyTimer()">Başlat</button><button class="btn" onclick="pauseStudyTimer()">Duraklat</button><button class="btn" onclick="resetStudyTimer()">Sıfırla</button><button class="btn" onclick="finishStudySession()">Oturumu kaydet</button></div><p class="muted">Pomodoro: 25 dakika çalışma. Oturumu kaydettiğinde günlük toplamına eklenir.</p></div></section><section id="exam" class="page hidden"><div class="panel"><h2>Mini deneme</h2><p class="muted">Mevcut soru bankasından 10 soru seçilir. Deneme süresi 20 dakikadır.</p><div class="inline"><span class="pill" id="examClock">20:00</span><button class="btn primary" onclick="startExam()">Mini denemeyi başlat</button><button class="btn" onclick="finishExam()">Denemeyi bitir</button></div><div class="progress"><div class="progressbar" id="examBar"></div></div><div id="examQuiz"></div><div id="examResult"></div></div></section>
 </main><footer>YKS PUSULA 2027 · Düzenli çalış, adım adım ilerle.</footer>
 <script>
 const curriculum={TYT:{
@@ -134,11 +134,90 @@ function makePhysics(topic,i){
  let item=templates[i%templates.length];addQuestion("Fizik",topic,level,item[0],item[1],item[2],item[3],item[4]);
 }
 Object.entries(curriculum.TYT).forEach(([sub,topics])=>topics.forEach(topic=>{for(let i=0;i<60;i++){if(sub==="Matematik")makeMath(topic,i);else if(sub==="Türkçe")makeTurkish(topic,i);else if(sub==="Fizik")makePhysics(topic,i);else if(sub==="Kimya")makeChemistry(topic,i);else if(sub==="Biyoloji")makeBiology(topic,i)}}));
-let store;try{let current=localStorage.getItem("pusula2027v2");let legacy=localStorage.getItem("pusula2027");store=JSON.parse(current||legacy||"{}")||{};if(!current&&legacy)localStorage.setItem("pusula2027v2",legacy);}catch(e){store={};}
+const STORAGE_KEY = "pusula2027v2";
+const BACKUP_KEY = "pusula2027v2_backup";
+const RECOVERY_KEY = "pusula2027v2_recovery";
+
+function validStore(data) {
+    return data &&
+        typeof data === "object" &&
+        !Array.isArray(data) &&
+        typeof data.solved === "number" &&
+        typeof data.correct === "number" &&
+        data.correct <= data.solved &&
+        data.solved >= 0 &&
+        Array.isArray(data.wrong);
+}
+
+function readStore(key) {
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        return validStore(data) ? data : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+let store = readStore(STORAGE_KEY);
+
+if (!store) {
+    store = readStore(BACKUP_KEY);
+}
+
+if (!store) {
+    store = readStore("pusula2027");
+}
+
+if (!store) {
+    store = {
+        solved: 0,
+        correct: 0,
+        wrong: [],
+        results: {},
+        tasks: [],
+        adaptiveAdded: {},
+        studyLog: {},
+        dailyGoal: 120
+    };
+}
 store.solved=store.solved||0;store.correct=store.correct||0;store.wrong=store.wrong||[];store.results=store.results||{};store.tasks=store.tasks||[];store.adaptiveAdded=store.adaptiveAdded||{};
 // Önceden kazanılmış ek soru haklarını sayfa açıldığında tekrar bankaya yükle.
 Object.entries(store.adaptiveAdded).forEach(([key,count])=>{let [sub,topic]=key.split("|");for(let i=0;i<count;i++){let ix=60+i;if(sub==="Kimya")makeChemistry(topic,ix);else if(sub==="Biyoloji")makeBiology(topic,ix);else if(sub==="Fizik")makePhysics(topic,ix);else if(sub==="Matematik")makeMath(topic,ix);}});
-function save(){localStorage.setItem("pusula2027v2",JSON.stringify(store));refresh();}
+function save() {
+    try {
+        if (!validStore(store)) {
+            alert("Kayıt güvenlik kontrolünden geçmedi. Eski kayıt korunuyor.");
+            return false;
+        }
+
+        const data = JSON.stringify(store);
+
+        // Önce mevcut sağlam kaydı yedekle.
+        const oldData = readStore(STORAGE_KEY);
+
+        if (oldData) {
+            localStorage.setItem(
+                BACKUP_KEY,
+                JSON.stringify(oldData)
+            );
+        }
+
+        // Yeni ana kaydı kaydet.
+        localStorage.setItem(STORAGE_KEY, data);
+
+        // Yeni kaydın ikinci kopyasını da oluştur.
+        localStorage.setItem(BACKUP_KEY, data);
+
+        refresh();
+        return true;
+
+    } catch (e) {
+        alert("Kayıt yapılamadı! Tarayıcı depolama alanını kontrol et.");
+        return false;
+    }
+}
 function page(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");if(id==="wrong")renderWrong();if(id==="plan")renderTasks();if(id==="stats")renderStats();refresh();}
 const YKS_TYT_DATE=new Date(2027,5,19,10,15,0); // Türkiye yerel saatiyle TYT başlangıcı
 function updateYKSCountdown(){let daysEl=document.getElementById("yksDays"),hoursEl=document.getElementById("yksHours"),msg=document.getElementById("yksCountdownMessage");if(!daysEl||!hoursEl||!msg)return;let diff=YKS_TYT_DATE.getTime()-Date.now();if(diff<=0){daysEl.textContent="0";hoursEl.textContent="0";msg.textContent="TYT sınav günü geldi!";return;}let days=Math.floor(diff/86400000),hours=Math.floor((diff%86400000)/3600000);daysEl.textContent=days;hoursEl.textContent=hours;msg.textContent="Her gün düzenli çalış, hedefin için ilerle!";}
