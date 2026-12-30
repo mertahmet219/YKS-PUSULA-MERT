@@ -289,6 +289,74 @@ function startStudyTimer(){if(studyInterval)return;studyInterval=setInterval(()=
 function pauseStudyTimer(){clearInterval(studyInterval);studyInterval=null;}
 function resetStudyTimer(){pauseStudyTimer();studySeconds=1500;studyElapsed=0;renderStudyTimer();}
 function finishStudySession(){pauseStudyTimer();let mins=Math.floor(studyElapsed/60);if(mins<1){alert("Kaydetmek için en az 1 dakika çalış.");return;}let key=dateKey();store.studyLog[key]=(store.studyLog[key]||0)+mins;let topic=document.getElementById("timerTopic").value.trim();if(topic)store.studyLog[key+"|"+topic]=(store.studyLog[key+"|"+topic]||0)+mins;save();resetStudyTimer();renderStudyTimer();alert(mins+" dakika çalışma kaydedildi.");}
-fillSubjects();refresh();renderStudyTimer();
+function exportBackup() {
+    try {
+        const backup = {
+            app: "YKS PUSULA 2027",
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            data: store
+        };
+
+        const blob = new Blob(
+            [JSON.stringify(backup, null, 2)],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+
+        a.href = url;
+        a.download = "YKS_PUSULA_2027_YEDEK.json";
+
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        URL.revokeObjectURL(url);
+        alert("Yedek dosyan indirildi.");
+    } catch (error) {
+        alert("Yedek oluşturulamadı: " + error.message);
+    }
+}
+
+function importBackup() {
+    const input = document.getElementById("backupFile");
+    const file = input.files[0];
+
+    if (!file) {
+        alert("Önce yedek dosyasını seç.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+        try {
+            const backup = JSON.parse(reader.result);
+            const imported = backup.data || backup;
+
+            if (!validStore(imported)) {
+                alert("Bu dosya geçerli bir YKS PUSULA yedeği değil.");
+                return;
+            }
+
+            if (!confirm("Mevcut kayıtların seçtiğin yedekle değiştirilecek. Devam edilsin mi?")) {
+                return;
+            }
+
+            store = imported;
+
+            if (save()) {
+                alert("Yedek başarıyla geri yüklendi.");
+                location.reload();
+            }
+        } catch (error) {
+            alert("Dosya okunamadı veya bozuk.");
+        }
+    };
+
+    reader.readAsText(file);
+}fillSubjects();refresh();renderStudyTimer();
 </script>  
 </body></html>
