@@ -14,7 +14,7 @@ label{display:block;color:var(--muted);font-size:14px;margin:10px 0 5px}select,i
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}.stat{background:var(--panel2);padding:14px;border-radius:10px}.stat strong{display:block;font-size:24px;margin-top:6px}.muted{color:var(--muted)}.hidden{display:none!important}
 .question{font-size:19px;line-height:1.55;margin:18px 0}.choice{display:block;width:100%;text-align:left;background:#1b2842;color:white;border:1px solid var(--line);border-radius:9px;padding:12px;margin:8px 0;cursor:pointer}.choice.correct{border-color:var(--green);background:#123c32}.choice.wrong{border-color:var(--red);background:#46232c}
 .feedback{padding:12px;border-radius:9px;margin:12px 0;line-height:1.5}.good{background:#123c32}.bad{background:#46232c}.progress{height:9px;background:#0d1729;border-radius:9px;overflow:hidden;margin:14px 0}.progressbar{height:100%;width:0;background:var(--green);transition:.2s}.topicrow{padding:12px;border-bottom:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inline>*{flex:1}.pill{display:inline-block;padding:4px 8px;background:#1b2842;border-radius:20px;color:var(--muted);font-size:12px}
-footer{text-align:center;padding:24px;color:var(--muted)}@media(max-width:600px){header h1{font-size:22px}main{padding:9px}.panel{padding:13px}.question{font-size:17px}}
+ .countdown{background:linear-gradient(120deg,#17396b,#17213a);border:1px solid #3c67a6}.count-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:420px}.count-unit{background:#0d1729;border:1px solid #35527d;border-radius:12px;padding:14px;text-align:center}.count-unit strong{display:block;font-size:clamp(28px,5vw,42px);color:#8bbaff}.count-unit span{color:var(--muted);font-size:13px}footer{text-align:center;padding:24px;color:var(--muted)}@media(max-width:600px){header h1{font-size:22px}main{padding:9px}.panel{padding:13px}.question{font-size:17px}}
 </style>
 </head>
 <body>
@@ -29,6 +29,7 @@ footer{text-align:center;padding:24px;color:var(--muted)}@media(max-width:600px)
 </nav>
 <main>
 <section id="home" class="page">
+<div class="panel countdown"><h2>🎯 2027 YKS’ye Kalan Süre</h2><p class="muted">TYT · 19 Haziran 2027</p><div class="count-grid"><div class="count-unit"><strong id="yksDays">—</strong><span>GÜN</span></div><div class="count-unit"><strong id="yksHours">—</strong><span>SAAT</span></div></div><p id="yksCountdownMessage" class="muted">Sınava hazırlık süren hesaplanıyor.</p></div>
 <div class="panel"><h2>Hoş geldin!</h2><p class="muted">Konularını çalış, sorularını çöz ve gelişimini takip et.</p>
 <div class="grid"><div class="stat">Çözülen<strong id="homeSolved">0</strong></div><div class="stat">Doğru<strong id="homeCorrect">0</strong></div><div class="stat">Yanlış<strong id="homeWrong">0</strong></div><div class="stat">Başarı<strong id="homeRate">0%</strong></div></div></div>
 <div class="panel"><h2>Bugünkü program</h2><div id="todayTasks" class="muted">Bugün için görev yok. Çalışma Programı bölümünden ekleyebilirsin.</div></div>
@@ -40,7 +41,7 @@ footer{text-align:center;padding:24px;color:var(--muted)}@media(max-width:600px)
 <div><label>Ders</label><select id="subject" onchange="fillTopics()"></select></div>
 <div><label>Konu</label><select id="topic" onchange="info()"></select></div>
 <div><label>Zorluk</label><select id="level" onchange="info()"><option value="all">Tümü</option><option>Kolay</option><option>Orta</option><option>Zor</option><option>Yeni Nesil</option></select></div>
-</div><p id="questionInfo" class="muted"></p><button class="btn primary" onclick="startQuiz()">Soruları Getir</button></div>
+</div><p id="questionInfo" class="muted"></p><p class="muted">TYT Matematik, Türkçe ve Fizik soru havuzları bu dosyada bulunur. Her konu için 60 alıştırma oluşturulur.</p><button class="btn primary" onclick="startQuiz()">Soruları Getir</button></div>
 <div class="panel"><h2>Soru alanı</h2><div class="progress"><div class="progressbar" id="bar"></div></div><div id="quiz"><p class="muted">Ders ve konu seçip soruları getir.</p></div></div>
 </section>
 <section id="wrong" class="page hidden"><div class="panel"><h2>Yanlışlarım</h2><button class="btn" onclick="clearWrong()">Yanlış listesini temizle</button><div id="wrongList" class="muted"></div></div></section>
@@ -88,7 +89,7 @@ function makeTurkish(topic,i){
 }
 function makePhysics(topic,i){
  const level=levels[Math.floor(i/15)],n=2+i%12,templates=[
- [`${n} m yol ${n*2} saniyede alınırsa ortalama sürat kaç m/s olur?`,[String(n/2),String(n),String(n*2),String(n+2),String(0)],0,"Sürat=yol/zaman.","Sürat = "+(n*2)+"/"+(n*2)+" = 1 m/s."],
+ [`Bir araç ${2*n} m yolu ${n} saniyede alırsa ortalama sürati kaç m/s olur?`,["1","2",String(n),String(n*2),"0"],1,"Sürat = yol / zaman.","Sürat = "+(2*n)+"/"+n+" = 2 m/s."],
  [`Kütlesi ${n} kg olan cisme ${n*2} N kuvvet uygulanır. İvmesi kaç m/s² olur?`,["1","2",String(n),String(n*2),"0"],1,"Newton: F=m·a.","a=F/m=2 m/s²."],
  [`${n} kg kütleli cismin ağırlığı (g=10 m/s²) kaç N'dur?`,[String(n),String(n*5),String(n*10),String(n*20),"10"],2,"Ağırlık=m·g.","G="+n+"×10="+n*10+" N."],
  [`Bir enerji dönüşümüne örnek hangisidir?`,["Elektrik enerjisinin ışığa dönüşmesi","Kütlenin yok olması","Zamanın durması","Sıcaklığın ölçülmemesi","Hacmin sıfırlanması"],0,"Lambayı düşün.","Lambada elektrik enerjisi ışık enerjisine dönüşür."],
@@ -98,10 +99,13 @@ function makePhysics(topic,i){
  let item=templates[i%templates.length];addQuestion("Fizik",topic,level,item[0],item[1],item[2],item[3],item[4]);
 }
 Object.entries(curriculum.TYT).forEach(([sub,topics])=>topics.forEach(topic=>{for(let i=0;i<60;i++){if(sub==="Matematik")makeMath(topic,i);else if(sub==="Türkçe")makeTurkish(topic,i);else makePhysics(topic,i)}}));
-let store;try{store=JSON.parse(localStorage.getItem("pusula2027v2"))||{};}catch(e){store={};}
+let store;try{let current=localStorage.getItem("pusula2027v2");let legacy=localStorage.getItem("pusula2027");store=JSON.parse(current||legacy||"{}")||{};if(!current&&legacy)localStorage.setItem("pusula2027v2",legacy);}catch(e){store={};}
 store.solved=store.solved||0;store.correct=store.correct||0;store.wrong=store.wrong||[];store.results=store.results||{};store.tasks=store.tasks||[];
 function save(){localStorage.setItem("pusula2027v2",JSON.stringify(store));refresh();}
 function page(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");if(id==="wrong")renderWrong();if(id==="plan")renderTasks();if(id==="stats")renderStats();refresh();}
+const YKS_TYT_DATE=new Date(2027,5,19,10,15,0); // Türkiye yerel saatiyle TYT başlangıcı
+function updateYKSCountdown(){let daysEl=document.getElementById("yksDays"),hoursEl=document.getElementById("yksHours"),msg=document.getElementById("yksCountdownMessage");if(!daysEl||!hoursEl||!msg)return;let diff=YKS_TYT_DATE.getTime()-Date.now();if(diff<=0){daysEl.textContent="0";hoursEl.textContent="0";msg.textContent="TYT sınav günü geldi!";return;}let days=Math.floor(diff/86400000),hours=Math.floor((diff%86400000)/3600000);daysEl.textContent=days;hoursEl.textContent=hours;msg.textContent="Her gün düzenli çalış, hedefin için ilerle!";}
+updateYKSCountdown();setInterval(updateYKSCountdown,60000);
 function fillSubjects(){let s=document.getElementById("subject");s.innerHTML="";Object.keys(curriculum.TYT).forEach(x=>s.add(new Option(x,x)));fillTopics();}
 function fillTopics(){let s=document.getElementById("subject").value,t=document.getElementById("topic");t.innerHTML="";curriculum.TYT[s].forEach(x=>t.add(new Option(x,x)));info();}
 function info(){let s=document.getElementById("subject").value,t=document.getElementById("topic").value,l=document.getElementById("level").value;document.getElementById("questionInfo").textContent=bank.filter(q=>q.subject===s&&q.topic===t&&(l==="all"||q.level===l)).length+" hazır soru bulundu.";}
