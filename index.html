@@ -45,7 +45,27 @@ label{display:block;color:var(--muted);font-size:14px;margin:10px 0 5px}select,i
 <div class="panel"><h2>Soru alanı</h2><div class="progress"><div class="progressbar" id="bar"></div></div><div id="quiz"><p class="muted">Ders ve konu seçip soruları getir.</p></div></div>
 </section>
 <section id="wrong" class="page hidden"><div class="panel"><h2>Yanlışlarım</h2><button class="btn" onclick="clearWrong()">Yanlış listesini temizle</button><div id="wrongList" class="muted"></div></div></section>
-<section id="stats" class="page hidden"><div class="panel"><h2>İstatistikler</h2><div class="grid"><div class="stat">Çözülen<strong id="solved">0</strong></div><div class="stat">Doğru<strong id="correct">0</strong></div><div class="stat">Yanlış<strong id="wrongN">0</strong></div><div class="stat">Başarı<strong id="rate">0%</strong></div></div><h3>Ders bazında</h3><div id="subjectStats"></div><h3>Konu bazında</h3><div id="topicStats"></div></div></section>
+<section id="stats" class="page hidden"><div class="panel"><h2>İstatistikler</h2><div class="grid"><div class="stat">Çözülen<strong id="solved">0</strong></div><div class="stat">Doğru<strong id="correct">0</strong></div><div class="stat">Yanlış<strong id="wrongN">0</strong></div><div class="stat">Başarı<strong id="rate">0%</strong></div></div><div class="panel">
+
+    <h3>Kayıt güvenliği</h3>
+
+    <button class="btn primary" onclick="exportBackup()">
+
+        Yedeği indir
+
+    </button>
+
+    <label>Yedek dosyasından geri yükle</label>
+
+    <input type="file" id="backupFile" accept=".json">
+
+    <button class="btn" onclick="importBackup()">
+
+        Yedeği geri yükle
+
+    </button>
+
+</div><h3>Ders bazında</h3><div id="subjectStats"></div><h3>Konu bazında</h3><div id="topicStats"></div></div></section>
 <section id="plan" class="page hidden"><div class="panel"><h2>Çalışma programı</h2><div class="grid"><div><label>Tarih</label><input type="date" id="taskDate"></div><div><label>Ders / görev</label><input id="taskName" placeholder="Örn. Matematik - Rasyonel sayılar"></div><div><label>Süre (dakika)</label><input type="number" id="taskMinutes" min="1" value="45"></div></div><button class="btn primary" onclick="addTask()">Görev ekle</button><h3>Program listesi</h3><div id="taskList"></div></div></section>
 <section id="timer" class="page hidden"><div class="panel"><h2>Çalışma Kronometresi</h2><p class="muted">Çalışma süreni takip et ve günlük hedefini belirle.</p><div class="grid"><div class="stat">Bugün çalışılan<strong id="todayMinutes">0 dk</strong></div><div class="stat">Günlük hedef<strong id="goalLabel">120 dk</strong></div><div class="stat">Hedef ilerlemesi<strong id="goalProgress">0%</strong></div></div><div class="grid"><div><label>Günlük hedef (dakika)</label><input type="number" id="dailyGoal" min="1" value="120" onchange="setGoal()"></div><div><label>Çalışma konusu</label><input id="timerTopic" placeholder="Örn. Rasyonel sayılar"></div></div><h3 id="clockDisplay">25:00</h3><div class="inline"><button class="btn primary" onclick="startStudyTimer()">Başlat</button><button class="btn" onclick="pauseStudyTimer()">Duraklat</button><button class="btn" onclick="resetStudyTimer()">Sıfırla</button><button class="btn" onclick="finishStudySession()">Oturumu kaydet</button></div><p class="muted">Pomodoro: 25 dakika çalışma. Oturumu kaydettiğinde günlük toplamına eklenir.</p></div></section><section id="exam" class="page hidden"><div class="panel"><h2>Mini deneme</h2><p class="muted">Mevcut soru bankasından 10 soru seçilir. Deneme süresi 20 dakikadır.</p><div class="inline"><span class="pill" id="examClock">20:00</span><button class="btn primary" onclick="startExam()">Mini denemeyi başlat</button><button class="btn" onclick="finishExam()">Denemeyi bitir</button></div><div class="progress"><div class="progressbar" id="examBar"></div></div><div id="examQuiz"></div><div id="examResult"></div></div></section>
 </main><footer>YKS PUSULA 2027 · Düzenli çalış, adım adım ilerle.</footer>
