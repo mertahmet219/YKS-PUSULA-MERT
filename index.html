@@ -290,5 +290,26 @@ function pauseStudyTimer(){clearInterval(studyInterval);studyInterval=null;}
 function resetStudyTimer(){pauseStudyTimer();studySeconds=1500;studyElapsed=0;renderStudyTimer();}
 function finishStudySession(){pauseStudyTimer();let mins=Math.floor(studyElapsed/60);if(mins<1){alert("Kaydetmek için en az 1 dakika çalış.");return;}let key=dateKey();store.studyLog[key]=(store.studyLog[key]||0)+mins;let topic=document.getElementById("timerTopic").value.trim();if(topic)store.studyLog[key+"|"+topic]=(store.studyLog[key+"|"+topic]||0)+mins;save();resetStudyTimer();renderStudyTimer();alert(mins+" dakika çalışma kaydedildi.");}
 fillSubjects();refresh();renderStudyTimer();
-</script>
+ <div class="panel">
+
+    <h3>Kayıt güvenliği</h3>
+
+    <button class="btn primary" onclick="exportBackup()">
+
+        Yedeği indir
+
+    </button>
+
+    <label>Yedek dosyasından geri yükle</label>
+
+    <input type="file" id="backupFile" accept=".json">
+
+    <button class="btn" onclick="importBackup()">
+
+        Yedeği geri yükle
+
+    </button>
+
+</div>
+</script>  
 </body></html>
