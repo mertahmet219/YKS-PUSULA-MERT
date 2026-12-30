@@ -41,7 +41,7 @@ label{display:block;color:var(--muted);font-size:14px;margin:10px 0 5px}select,i
 <div><label>Ders</label><select id="subject" onchange="fillTopics()"></select></div>
 <div><label>Konu</label><select id="topic" onchange="info()"></select></div>
 <div><label>Zorluk</label><select id="level" onchange="info()"><option value="all">Tümü</option><option>Kolay</option><option>Orta</option><option>Zor</option><option>Yeni Nesil</option></select></div>
-</div><p id="questionInfo" class="muted"></p><p class="muted">TYT Matematik, Türkçe, Fizik, Kimya ve Biyoloji soru havuzları bulunur. Her konuda başlangıçta 60 soru vardır; yanlışlarına göre ek sorular açılır.</p><button class="btn primary" onclick="startQuiz()">Soruları Getir</button></div>
+</div><p id="questionInfo" class="muted"></p><p class="muted">TYT Matematik, Türkçe, Fizik, Kimya ve Biyoloji soru havuzları bulunur. Her konuda 60 soruluk başlangıç havuzu bulunur; yanlışlarına göre ek tekrar soruları açılır.</p><button class="btn primary" onclick="startQuiz()">Soruları Getir</button></div>
 <div class="panel"><h2>Soru alanı</h2><div class="progress"><div class="progressbar" id="bar"></div></div><div id="quiz"><p class="muted">Ders ve konu seçip soruları getir.</p></div></div>
 </section>
 <section id="wrong" class="page hidden"><div class="panel"><h2>Yanlışlarım</h2><button class="btn" onclick="clearWrong()">Yanlış listesini temizle</button><div id="wrongList" class="muted"></div></div></section>
@@ -80,34 +80,318 @@ const curriculum={TYT:{
 const levels=["Kolay","Orta","Zor","Yeni Nesil"];
 let bank=[];
 function addQuestion(subject,topic,level,q,opts,correct,hint,solution){bank.push({exam:"TYT",subject,topic,level,q,a:opts,c:correct,h:hint,s:solution});}
+
+function addShuffledQuestion(subject,topic,level,item,i){
+  const opts=item[1].slice(), correct=item[2];
+  const shift=(i*3+Math.floor(i/6))%opts.length;
+  const rotated=opts.slice(shift).concat(opts.slice(0,shift));
+  const newCorrect=(correct-shift+opts.length)%opts.length;
+  const variants=[""," Bir konu tekrarında bu bilgiye göre doğru seçenek hangisidir?"," Bu bilgiyi ölçen soruda doğru cevap hangisidir?"," TYT düzeyindeki bu örnekte doğru ifade hangisidir?"," Konu bilgisini kullanarak doğru seçeneği belirleyiniz."];
+  const q=item[0]+variants[Math.floor(i/6)%variants.length];
+  addQuestion(subject,topic,level,q,rotated,newCorrect,item[3],item[4]);
+}
+function numericQuestion(subject,topic,level,q,ans,hint,solution,i){
+  let opts=[ans,ans+2,ans-1,ans+3,ans-3], clean=[];
+  opts.forEach(v=>{if(!clean.includes(String(v)))clean.push(String(v));});
+  let d=1;while(clean.length<5){if(!clean.includes(String(ans+d)))clean.push(String(ans+d));d++;}
+  const shift=(i*2+1)%5;clean=clean.slice(shift).concat(clean.slice(0,shift));
+  addQuestion(subject,topic,level,q,clean,clean.indexOf(String(ans)),hint,solution);
+}
 function makeMath(topic,i){
- let n=2+(i%17),m=3+((i*3)%11),t=i%6,level=levels[Math.floor((i%60)/15)];
- let q,ans,sol,hint;
- if(topic==="Temel Kavramlar"){let cases=[()=>{q=`${n} ve ${n+1} ardışık doğal sayılarının toplamı kaçtır?`;ans=2*n+1;sol=`${n}+${n+1}=${ans}`;hint="Ardışık sayıları topla."},()=>{q=`${n} sayısının 3 katının 2 fazlası kaçtır?`;ans=3*n+2;sol=`3×${n}+2=${ans}`;hint="Önce üçle çarp, sonra 2 ekle."},()=>{q=`|-${n}| değeri kaçtır?`;ans=n;sol=`Mutlak değer ${n} olur.`;hint="Mutlak değer sıfıra uzaklıktır."},()=>{q=`${n+4}-${n} işlemi kaçtır?`;ans=4;sol=`${n+4}-${n}=4`;hint="Çıkarma yap."},()=>{q=`${n} çift sayısının bir sonraki çift sayısı kaçtır?`;ans=n+2;sol=`Bir sonraki çift sayı ${n+2}.`;hint="2 ekle."},()=>{q=`${n} sayısının yarısı kaçtır?`;ans=n/2;sol=`${n}/2=${ans}`;hint="2'ye böl."}][t]();}
- else if(topic==="Sayı Basamakları"){let a=1+i%9,b=(i*7)%10;let cases=[()=>{q=`Onlar basamağı ${a}, birler basamağı ${b} olan sayı kaçtır?`;ans=10*a+b;sol=`10×${a}+${b}=${ans}`;hint="Onlar basamağını 10 ile çarp."},()=>{q=`${a}${b} sayısının rakamları toplamı kaçtır?`;ans=a+b;sol=`${a}+${b}=${ans}`;hint="Rakamları topla."},()=>{q=`${a}${b} sayısının birler basamağı kaçtır?`;ans=b;sol=`Birler basamağı ${b}.`;hint="En sağdaki rakam."},()=>{q=`${a}${b} sayısının 10 ile çarpımı kaçtır?`;ans=10*(10*a+b);sol=`${10*a+b}×10=${ans}`;hint="Sonuna sıfır ekle."},()=>{q=`${a}${b} sayısının onlar basamağının basamak değeri kaçtır?`;ans=10*a;sol=`${a}×10=${ans}`;hint="Rakamı 10 ile çarp."},()=>{q=`${a}${b} sayısının 1 fazlası kaçtır?`;ans=10*a+b+1;sol=`${10*a+b}+1=${ans}`;hint="Bir ekle."}][t]();}
- else if(topic==="Bölme ve Bölünebilme"){let cases=[()=>{q=`${n*4} sayısı ${n} ile bölünürse bölüm kaç olur?`;ans=4;sol=`${n*4}/${n}=4`;hint="Bölme işlemi."},()=>{q=`${n*5} sayısının 5 ile bölümünden kalan kaçtır?`;ans=0;sol="5'in katı olduğundan kalan 0.";hint="5'in katı."},()=>{q=`${n*3} sayısının 3 ile bölümünden kalan kaçtır?`;ans=0;sol="3'ün katı olduğundan kalan 0.";hint="3'ün katı."},()=>{q=`${n*2+1} sayısının 2 ile bölümünden kalan kaçtır?`;ans=1;sol="Tek sayı olduğundan kalan 1.";hint="Tek sayılar 2 ile bölünürken kalan 1."},()=>{q=`${n*10} sayısı 10 ile bölünürse bölüm kaçtır?`;ans=n;sol=`${n*10}/10=${n}`;hint="10'a böl."},()=>{q=`${n+1} sayısının 1 ile bölümünden kalan kaçtır?`;ans=0;sol="1 ile bölmede kalan 0.";hint="Her tam sayı 1'e tam bölünür."}][t]();}
- else if(topic==="EBOB-EKOK"){let a=n,b=m;let gcd=(x,y)=>y?gcd(y,x%y):x;let cases=[()=>{q=`${a} ve ${b} sayılarının EBOB'u kaçtır?`;ans=gcd(a,b);sol=`EBOB=${ans}`;hint="Ortak bölenlerin en büyüğü."},()=>{q=`${a} ve ${b} sayılarının EKOK'u kaçtır?`;ans=a*b/gcd(a,b);sol=`EKOK=${ans}`;hint="Ortak katların en küçüğü."},()=>{q=`${a} ve ${b} sayılarının çarpımı kaçtır?`;ans=a*b;sol=`${a}×${b}=${ans}`;hint="Çarp."},()=>{q=`${a} sayısının ${b} katı kaçtır?`;ans=a*b;sol=`${a}×${b}=${ans}`;hint="Çarpma işlemi."},()=>{q=`${a} sayısının pozitif bölenlerinden biri ${a} ise bu sayı kaçtır?`;ans=a;sol=`Sayı ${a}.`;hint="Soru sayının kendisini veriyor."},()=>{q=`${a} ve ${a*2} sayılarının EBOB'u kaçtır?`;ans=a;sol=`EBOB=${a}`;hint="Küçük sayı büyük sayıyı böler."}][t]();}
- else if(topic==="Rasyonel Sayılar"){let a=1+i%7,b=2+i%6,c=1+(i*2)%5,d=2+(i*3)%6;let gcd=(x,y)=>y?gcd(y,x%y):x;let simp=(x,y)=>{let g=gcd(Math.abs(x),Math.abs(y));x/=g;y/=g;return y===1?String(x):`${x}/${y}`};let cases=[()=>{q=`${a}/${b} + ${c}/${d} işleminin sonucu kaçtır?`;ans=simp(a*d+c*b,b*d);sol=`Paydaları eşitleyip toplarız: ${ans}.`;hint="Paydaları eşitle."},()=>{q=`${a}/${b} × ${c}/${d} işleminin sonucu kaçtır?`;ans=simp(a*c,b*d);sol=`Payları ve paydaları çarp: ${ans}.`;hint="Payları çarp, paydaları çarp."},()=>{q=`${a}/${b} ÷ ${c}/${d} işleminin sonucu kaçtır?`;ans=simp(a*d,b*c);sol=`İkinci kesri ters çevirip çarp: ${ans}.`;hint="Bölen kesri ters çevir."},()=>{q=`${a}/${b} kesrinin payı kaçtır?`;ans=a;sol=`Pay üstteki ${a}.`;hint="Üstteki sayı paydır."},()=>{q=`${a}/${b} kesrinin paydası kaçtır?`;ans=b;sol=`Payda alttaki ${b}.`;hint="Alttaki sayı paydadır."},()=>{q=`${a}/${b} kesrinin ${c} ile çarpımı kaçtır?`;ans=simp(a*c,b);sol=`${a}/${b}×${c}=${ans}`;hint="Payı sayı ile çarp."}][t]();}
- else {q=`${n} ve ${m} sayılarıyla ilgili ${topic} konusunun temel işlemi için sonuç kaçtır?`;ans=n+m;sol=`${n}+${m}=${ans}`;hint="İşlem basamaklarını dikkatle uygula."}
- let numeric=typeof ans==="number"?ans:Number(String(ans).split("/")[0]);let choices=[String(ans)];
- let candidates=typeof ans==="number"?[ans+1,ans-1,ans+2,ans-2,ans+3]:[`${numeric+1}`,`${numeric-1}`,`${numeric+2}`,`${numeric-2}`,`${numeric+3}`];
- candidates.forEach(x=>{if(!choices.includes(String(x))&&choices.length<5)choices.push(String(x));});
- while(choices.length<5)choices.push(String(choices.length+numeric+7));
- choices=choices.slice(0,5);let correct=choices.indexOf(String(ans));if(correct<0){choices[0]=String(ans);correct=0}
- // Keep answer key aligned, shuffle deterministic
- let shift=(i*7)%5;choices=choices.slice(shift).concat(choices.slice(0,shift));correct=choices.indexOf(String(ans));
- addQuestion("Matematik",topic,level,q,choices,correct,hint,sol);
+ const level=levels[Math.floor((i%60)/15)], a=2+(i%9), b=2+((i*3)%8), c=3+((i*5)%7), t=i%6;
+ let q="",ans=0,hint="",sol="";
+ if(topic==="Temel Kavramlar"){
+  const cases=[
+   [`${a} ve ${a+1} ardışık doğal sayılarının toplamı kaçtır?`,2*a+1,"Ardışık sayıları topla.",`${a}+${a+1}=${2*a+1}.`],
+   [`${a} sayısının 3 katının 2 fazlası kaçtır?`,3*a+2,"Önce 3 ile çarp, sonra 2 ekle.",`3×${a}+2=${3*a+2}.`],
+   [`-${a} sayısının mutlak değeri kaçtır?`,a,"Mutlak değer sıfıra uzaklıktır.",`|-${a}|=${a}.`],
+   [`${a+4}-${a} işlemi kaçtır?`,4,"Çıkarma işlemini yap.",`${a+4}-${a}=4.`],
+   [`${a} çift sayısından sonraki çift sayı kaçtır?`,a%2===0?a+2:a+1,"Bir sonraki çift sayıyı bul.","Çift sayılar ikişer artar."],
+   [`${a*2} sayısının yarısı kaçtır?`,a,"2'ye böl.",`${a*2}/2=${a}.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Sayı Basamakları"){
+  let x=1+i%9,y=(i*7)%10,num=10*x+y;
+  const cases=[
+   [`Onlar basamağı ${x}, birler basamağı ${y} olan sayı kaçtır?`,num,"Onlar basamağını 10 ile çarp.",`10×${x}+${y}=${num}.`],
+   [`${num} sayısının rakamları toplamı kaçtır?`,x+y,"Rakamları topla.",`${x}+${y}=${x+y}.`],
+   [`${num} sayısının onlar basamağının basamak değeri kaçtır?`,10*x,"Rakamı 10 ile çarp.",`${x}×10=${10*x}.`],
+   [`${num} sayısının 10 katı kaçtır?`,num*10,"10 ile çarp.",`${num}×10=${num*10}.`],
+   [`${num} sayısının birler basamağı kaçtır?`,y,"En sağdaki rakama bak.",`Birler basamağı ${y}.`],
+   [`${num} sayısının 1 fazlası kaçtır?`,num+1,"Bir ekle.",`${num}+1=${num+1}.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Bölme ve Bölünebilme"){
+  const cases=[
+   [`${a*4} sayısı ${a} ile bölünürse bölüm kaçtır?`,4,"Bölme işlemi yap.",`${a*4}/${a}=4.`],
+   [`${a*5} sayısının 5 ile bölümünden kalan kaçtır?`,0,"Sayı 5'in katıdır.","5'in katlarında kalan 0'dır."],
+   [`${a*3} sayısının 3 ile bölümünden kalan kaçtır?`,0,"Sayı 3'ün katıdır.","3'ün katlarında kalan 0'dır."],
+   [`${a*2+1} sayısının 2 ile bölümünden kalan kaçtır?`,1,"Tek sayıları hatırla.","Tek sayının 2 ile bölümünden kalan 1'dir."],
+   [`${a*10} sayısı 10'a bölünürse bölüm kaçtır?`,a,"10'a böl.",`${a*10}/10=${a}.`],
+   [`${a+1} sayısının 1 ile bölümünden kalan kaçtır?`,0,"Her tam sayı 1'e tam bölünür.","Kalan 0'dır."]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="EBOB-EKOK"){
+  let x=a,y=b,g=(u,v)=>v?g(v,u%v):u;
+  const cases=[
+   [`${x} ve ${y} sayılarının EBOB'u kaçtır?`,g(x,y),"Ortak bölenlerin en büyüğünü bul.",`EBOB(${x},${y})=${g(x,y)}.`],
+   [`${x} ve ${y} sayılarının EKOK'u kaçtır?`,x*y/g(x,y),"EKOK×EBOB= sayıların çarpımı.",`EKOK=${x*y/g(x,y)}.`],
+   [`${x} ve ${x*2} sayılarının EBOB'u kaçtır?`,x,"Küçük sayı büyük sayıyı böler.",`EBOB=${x}.`],
+   [`${x} ve ${x*3} sayılarının EKOK'u kaçtır?`,x*3,"Büyük sayı küçük sayının katıdır.",`EKOK=${x*3}.`],
+   [`${x} ve ${y} aralarında asal ise EBOB'ları kaçtır?`,1,"Ortak pozitif bölen yalnızca 1'dir.","Aralarında asal sayıların EBOB'u 1'dir."],
+   [`EBOB(${x},${x*2}) ile EKOK(${x},${x*2}) toplamı kaçtır?`,x+x*2,"Önce EBOB ve EKOK'u bul.",`EBOB=${x}, EKOK=${x*2}; toplam=${x*3}.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Rasyonel Sayılar"){
+  let x=1+i%7,y=2+i%6,u=1+(i*2)%5,v=2+(i*3)%6;
+  const gcd=(m,n)=>n?gcd(n,m%n):m, simp=(m,n)=>{let g=gcd(Math.abs(m),Math.abs(n));m/=g;n/=g;return n===1?m:m/n;};
+  const cases=[
+   [`${x}/${y} + ${u}/${v} işleminin sonucu kaçtır?`,simp(x*v+u*y,y*v),"Paydaları eşitle.",`Paydaları eşitleyip toplarız: ${simp(x*v+u*y,y*v)}.`],
+   [`${x}/${y} × ${u}/${v} işleminin sonucu kaçtır?`,simp(x*u,y*v),"Payları ve paydaları çarp.",`Sonuç ${simp(x*u,y*v)}.`],
+   [`${x}/${y} ÷ ${u}/${v} işleminin sonucu kaçtır?`,simp(x*v,y*u),"İkinci kesri ters çevirip çarp.",`Sonuç ${simp(x*v,y*u)}.`],
+   [`${x}/${y} kesrinin payı kaçtır?`,x,"Pay üstteki sayıdır.",`Pay ${x}.`],
+   [`${x}/${y} kesrinin paydası kaçtır?`,y,"Payda alttaki sayıdır.",`Payda ${y}.`],
+   [`${x}/${y} kesrinin ${u} katı kaçtır?`,simp(x*u,y),"Kesri sayı ile çarp.",`Sonuç ${simp(x*u,y)}.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Basit Eşitsizlikler"){
+  const cases=[
+   [`x + ${a} > ${a+b} eşitsizliğini sağlayan en küçük tam sayı kaçtır?`,b+1,"Her iki taraftan aynı sayıyı çıkar.",`x>${b}; en küçük tam sayı ${b+1}.`],
+   [`x - ${a} < ${a+b} eşitsizliğinde x için alabileceği en büyük tam sayı kaçtır?`,2*a+b-1,"Her iki tarafa a ekle.",`x<${2*a+b}.`],
+   [`${a}x > ${a*3} eşitsizliğinde x için sınır kaçtır?`,3,"Pozitif sayıya bölerken yön değişmez.",`x>3.`],
+   [`-${a}x < ${a*b} eşitsizliğinde x için sınır kaçtır?`,-b,"Negatif sayıya bölerken yön değişir.",`x>-${b}.`],
+   [`x/ ${a} ≥ ${b} ise x'in alabileceği en küçük tam sayı kaçtır?`,a*b,"Her iki tarafı a ile çarp.",`x≥${a*b}.`],
+   [`2x + ${a} ≤ ${a+10} ise x'in alabileceği en büyük tam sayı kaçtır?`,5,"Önce a'yı çıkar, sonra 2'ye böl.","2x≤10, x≤5."]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Mutlak Değer"){
+  const cases=[
+   [`|x|=${a} denkleminin kaç farklı gerçek çözümü vardır?`,2,"x pozitif veya negatif olabilir.",`x=${a} veya x=-${a}; iki çözüm.`],
+   [`|-${a}| işleminin sonucu kaçtır?`,a,"Mutlak değer negatif olmaz.",`|-${a}|=${a}.`],
+   [`|x-${a}|=0 ise x kaçtır?`,a,"Mutlak değer yalnız içi sıfırken 0 olur.",`x-${a}=0, x=${a}.`],
+   [`|x|<${a} eşitsizliğini sağlayan tam sayıların sayısı kaçtır?`,2*a-1,"-${a}<x<${a} aralığındaki tam sayıları say.",`-${a} ile ${a} hariç toplam ${2*a-1} tam sayı.`],
+   [`|x|=${a} için çözümlerin toplamı kaçtır?`,0,"Çözümler birbirinin zıttıdır.",`${a}+(-${a})=0.`],
+   [`|${a}-${a*3}| kaçtır?`,2*a,"Önce çıkar, sonra mutlak değer al.",`|${-2*a}|=${2*a}.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Üslü Sayılar"){
+  const cases=[
+   [`${a}² işleminin sonucu kaçtır?`,a*a,"Sayıyı kendisiyle çarp.",`${a}×${a}=${a*a}.`],
+   [`2³ × 2² işleminin sonucu kaçtır?`,32,"Aynı tabanlı çarpmada üsler toplanır.",`2⁵=32.`],
+   [`3⁴ / 3² işleminin sonucu kaçtır?`,9,"Aynı tabanlı bölmede üsler çıkarılır.","3²=9."],
+   [`(${a})⁰ işleminin sonucu kaçtır?`,1,"Sıfırdan farklı sayının sıfırıncı kuvveti.",`${a}⁰=1.`],
+   [`10 üzeri ${a%3+1} kaçtır?`,10**(a%3+1),"10'un kuvvetlerinde sıfırları say.",`10^${a%3+1}=${10**(a%3+1)}.`],
+   [`2 üzeri ${a%4+1} kaçtır?`,2**(a%4+1),"İkiyi kendisiyle üs kadar çarp.",`2^${a%4+1}=${2**(a%4+1)}.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Köklü Sayılar"){
+  const k=a+1, square=k*k;
+  const cases=[
+   [`√${square} işleminin sonucu kaçtır?`,k,"Karesi verilen sayıyı bul.",`√${square}=${k}.`],
+   [`√${a*a*4} işleminin sonucu kaçtır?`,2*a,"Tam kare çarpanını kullan.",`√${a*a*4}=2×${a}=${2*a}.`],
+   [`√${b*b} + ${a} işleminin sonucu kaçtır?`,b+a,"Önce karekökü al.",`${b}+${a}=${a+b}.`],
+   [`√${a*a*9} işleminin sonucu kaçtır?`,3*a,"√9=3 olduğunu kullan.",`3×${a}=${3*a}.`],
+   [`√${square*4} işleminin sonucu kaçtır?`,2*k,"Tam kare çarpanına ayır.",`2×${k}=${2*k}.`],
+   [`√${a*a} × 2 işleminin sonucu kaçtır?`,2*a,"Önce karekökü hesapla.",`${a}×2=${2*a}.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Çarpanlara Ayırma"){
+  const cases=[
+   [`${a}x + ${a*b} ifadesinin ortak çarpan parantezine alınmış hâli hangisidir?`,0,"Ortak çarpanı dışarı al.","a(x+b) biçiminde yazılır."],
+   [`x² - ${a*a} ifadesinin çarpanlara ayrılmış hâli hangisidir?`,0,"İki kare farkını kullan.",`(x-${a})(x+${a}).`],
+   [`x² + ${2*a}x + ${a*a} ifadesi nasıl çarpanlara ayrılır?`,0,"Tam kare özdeşliğini hatırla.",`(x+${a})².`],
+   [`${a}x² + ${a*b}x ifadesinin ortak çarpanı hangisidir?`,a,"Her iki terimde bulunan çarpanı bul.",`Ortak çarpan ${a}x.`],
+   [`x² - ${b*b} ifadesinin çarpanlarından biri hangisidir?`,0,"Kareler farkı.",`(x-${b})(x+${b}).`],
+   [`(x+${a})(x-${a}) açılımı hangisidir?`,0,"İki kare farkı.",`x²-${a*a}.`]
+  ];
+  const qs=[
+   `${a}x + ${a*b} ifadesinin çarpanlara ayrılmış hâli hangisidir?`,
+   `x² - ${a*a} ifadesinin çarpanlara ayrılmış hâli hangisidir?`,
+   `x² + ${2*a}x + ${a*a} ifadesinin çarpanlara ayrılmış hâli hangisidir?`,
+   `${a}x² + ${a*b}x ifadesinin çarpanlara ayrılmış hâli hangisidir?`,
+   `x² - ${b*b} ifadesinin çarpanlarından biri hangisidir?`,
+   `(x+${a})(x-${a}) ifadesinin açılımı hangisidir?`
+  ];
+  q=qs[t];
+  sol=[
+   `${a} ortak çarpan alınır: ${a}(x+${b}).`,
+   `İki kare farkı: (x-${a})(x+${a}).`,
+   `Tam kare özdeşliği: (x+${a})².`,
+   `${a}x ortak çarpan alınır: ${a}x(x+${b}).`,
+   `İki kare farkı: (x-${b})(x+${b}).`,
+   `Çarpım açılımı x²-${a*a} olur.`
+  ][t];
+  let correctText=[""+a+"(x+"+b+")","(x-"+a+")(x+"+a+")","(x+"+a+")²",a+"x(x+"+b+")","(x-"+b+")(x+"+b+")","x²-"+a*a][t];
+  let wrong=[correctText+" + 1",correctText.replace(/[()]/g,""),"x²+"+(a+b),"x+"+(a*b),"2x+"+a];
+  let ch=[correctText,...wrong].slice(0,5),sh=(i*2)%5;ch=ch.slice(sh).concat(ch.slice(0,sh));addQuestion("Matematik",topic,level,q,ch,ch.indexOf(correctText), "Özdeşliği veya ortak çarpanı belirle.",sol);return;
+ }else if(topic==="Oran Orantı"){
+  const cases=[
+   [`${a}/${b} = x/${b*2} ise x kaçtır?`,a*2,"İçler-dışlar çarpımı yap.",`${a}/${b} = x/${b*2}; x=${a*2}.`],
+   [`3 kalem ${a*3} TL ise 1 kalem kaç TL'dir?`,a,"Toplam fiyatı kalem sayısına böl.",`${a*3}/3=${a} TL.`],
+   [`${a} işçi bir işi ${b} günde bitirirse aynı hızla ${a*2} işçi kaç günde bitirir?`,b/2,"İşçi sayısı artarsa süre azalır.","Ters orantı kurulur."],
+   [`Bir haritada 1 cm ${a*5} km ise 3 cm kaç km'dir?`,a*15,"Doğru orantı kur.",`3×${a*5}=${a*15} km.`],
+   [`${a} sayısının ${b} sayısına oranı hangi kesirdir?`,a/b,"İlk sayıyı ikinci sayıya böl.",`${a}/${b}.`],
+   [`4 ürün ${a*4} TL ise 7 ürün kaç TL'dir?`,a*7,"Önce bir ürünün fiyatını bul.",`Bir ürün ${a} TL; 7 ürün ${a*7} TL.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Denklemler"){
+  const cases=[
+   [`x + ${a} = ${a+b} denkleminde x kaçtır?`,b,"Sabit terimi karşıya geçir.",`x=${a+b}-${a}=${b}.`],
+   [`${a}x = ${a*b} denkleminde x kaçtır?`,b,"Her iki tarafı a'ya böl.",`x=${b}.`],
+   [`2x + ${a} = ${a+10} denkleminde x kaçtır?`,5,"Önce a'yı çıkar, sonra 2'ye böl.","2x=10, x=5."],
+   [`3x - ${a} = ${b*3-a} denkleminde x kaçtır?`,b,"Önce a ekle, sonra 3'e böl.",`3x=${b*3}; x=${b}.`],
+   [`x/ ${a} = ${b} ise x kaçtır?`,a*b,"Her iki tarafı a ile çarp.",`x=${a*b}.`],
+   [`${a}x + ${b} = ${a*4+b} denkleminde x kaçtır?`,4,"Önce b'yi çıkar.",`x=4.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Problemler"){
+  const cases=[
+   [`Bir ürün ${a*10} TL iken ${b*5} TL indirim yapılıyor. Yeni fiyat kaç TL'dir?`,a*10-b*5,"İndirim miktarını fiyattan çıkar.",`${a*10}-${b*5}=${a*10-b*5} TL.`],
+   [`Bir araç saatte ${a*10} km hızla ${b} saat giderse kaç km yol alır?`,a*10*b,"Yol=hız×zaman.",`${a*10}×${b}=${a*10*b} km.`],
+   [`Bir sınıfta ${a} kız ve ${b} erkek öğrenci vardır. Toplam kaç öğrenci vardır?`,a+b,"Kız ve erkek sayılarını topla.",`${a}+${b}=${a+b}.`],
+   [`Yaşı ${a} olan birinin ${b} yıl sonraki yaşı kaç olur?`,a+b,"Yıl sayısını ekle.",`${a}+${b}=${a+b}.`],
+   [`Bir defter ${a*4} TL ise ${b} defter kaç TL'dir?`,a*4*b,"Birim fiyatı adetle çarp.",`${a*4}×${b}=${a*4*b} TL.`],
+   [`Bir depoda ${a*10} litre suyun ${b*2} litresi kullanılıyor. Kaç litre kalır?`,a*10-b*2,"Kullanılan miktarı çıkar.",`${a*10}-${b*2}=${a*10-b*2} litre.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Kümeler"){
+  const cases=[
+   [`A kümesinde ${a} eleman, B kümesinde ${b} eleman vardır. Kümeler ayrık ise birleşimlerinin eleman sayısı kaçtır?`,a+b,"Ayrık kümelerde ortak eleman yoktur.",`${a}+${b}=${a+b}.`],
+   [`A={1,2,3,4} kümesinin eleman sayısı kaçtır?`,4,"Farklı elemanları say.","Dört farklı eleman vardır."],
+   [`A={1,2,3}, B={3,4,5} ise A∩B kaç elemanlıdır?`,1,"Ortak elemanları bul.","Ortak eleman yalnızca 3'tür."],
+   [`A={1,2,3}, B={3,4,5} ise A∪B kaç elemanlıdır?`,5,"Tekrarlanan elemanı bir kez say.","Birleşim {1,2,3,4,5} olur."],
+   [`8 elemanlı bir kümenin kaç alt kümesi vardır?`,256,"Alt küme sayısı 2 üzeri n'dir.","2⁸=256."],
+   [`3 elemanlı bir kümenin kaç öz alt kümesi vardır?`,7,"Toplam alt kümeden kendisini çıkar.",`2³-1=7.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Fonksiyonlar"){
+  const cases=[
+   [`f(x)=2x+${a} ise f(3) kaçtır?`,6+a,"x yerine 3 yaz.",`f(3)=6+${a}=${6+a}.`],
+   [`f(x)=x² ise f(${a}) kaçtır?`,a*a,"x yerine a yaz.",`${a}²=${a*a}.`],
+   [`f(x)=3x-${a} ise f(2) kaçtır?`,6-a,"x yerine 2 yaz.",`6-${a}=${6-a}.`],
+   [`f(x)=x+${b} ise f(0) kaçtır?`,b,"x yerine 0 yaz.",`f(0)=${b}.`],
+   [`f(x)=2x ise f(${a}) kaçtır?`,2*a,"Girdi değerini 2 ile çarp.",`2×${a}=${2*a}.`],
+   [`f(x)=x-4 ise f(${a+4}) kaçtır?`,a,"x yerine verilen değeri yaz.",`${a+4}-4=${a}.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Permütasyon ve Kombinasyon"){
+  const cases=[
+   [`3 farklı kitap bir rafa kaç farklı şekilde dizilir?`,6,"Permütasyon: 3! hesapla.","3!=3×2×1=6."],
+   [`4 farklı kişiden başkan ve başkan yardımcısı kaç farklı şekilde seçilir?`,12,"Görevler farklı, sıralama önemlidir.","4×3=12."],
+   [`5 kişiden 2 kişilik ekip kaç farklı şekilde seçilir?`,10,"Sıralama önemli değil; kombinasyon kullan.","C(5,2)=10."],
+   [`4 farklı nesne kaç farklı şekilde sıralanır?`,24,"4! hesapla.","4!=24."],
+   [`6 kişiden 1 temsilci kaç farklı şekilde seçilir?`,6,"Altı kişiden biri seçilir.","6 farklı seçim."],
+   [`5 kişiden 2 kişi yan yana iki koltuğa kaç şekilde oturur?`,20,"Önce iki kişi seçilir ve sıralanır.","5×4=20."]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="Olasılık"){
+  const cases=[
+   [`Adil bir zar atıldığında 2 gelme olasılığı kaçtır?`,1/6,"İstenen durum / tüm eş olasılıklı durumlar.","1/6."],
+   [`Bir torbada 3 kırmızı, 2 mavi bilye vardır. Kırmızı çekme olasılığı yüzde kaçtır?`,60,"3/5 kesrini yüzdeye çevir.","3/5=%60."],
+   [`Adil bir madeni para atıldığında tura gelme olasılığı kaçtır?`,0.5,"İki eş olasılıklı sonuç vardır.","1/2."],
+   [`1'den 5'e kadar numaralı kartlardan çift sayı çekme olasılığı kaçtır?`,0.4,"Çift sayılar 2 ve 4'tür.","2/5."],
+   [`Bir zar atıldığında 7 gelme olasılığı kaçtır?`,0,"Zarda 7 yüzü yoktur.","İmkânsız olayın olasılığı 0'dır."],
+   [`Bir zar atıldığında 1'den 6'ya kadar bir sayı gelme olasılığı kaçtır?`,1,"Tüm olası sonuçlar isteniyor.","Kesin olayın olasılığı 1'dir."]
+  ];[q,ans,hint,sol]=cases[t];
+ }else if(topic==="İstatistik"){
+  const vals=[a,b,c,a+b];
+  const sorted=vals.slice().sort((x,y)=>x-y);
+  const cases=[
+   [`${a}, ${b}, ${c} sayılarının aritmetik ortalaması kaçtır?`,(a+b+c)/3,"Sayıları topla ve adetlerine böl.",`(${a}+${b}+${c})/3=${(a+b+c)/3}.`],
+   [`${a}, ${b}, ${c} sayılarının toplamı kaçtır?`,a+b+c,"Üç sayıyı topla.",`${a}+${b}+${c}=${a+b+c}.`],
+   [`${a}, ${b}, ${c} sayılarının en büyüğü kaçtır?`,Math.max(a,b,c),"Sayıları karşılaştır.",`En büyük değer ${Math.max(a,b,c)}.`],
+   [`${a}, ${b}, ${c} sayılarının en küçüğü kaçtır?`,Math.min(a,b,c),"Sayıları karşılaştır.",`En küçük değer ${Math.min(a,b,c)}.`],
+   [`${a}, ${b}, ${c} sayılarının ortancası kaçtır?`,sorted[1],"Sayıları küçükten büyüğe sırala.",`Sıralı dizide ortadaki değer ${sorted[1]}.`],
+   [`${a} ve ${b} sayılarının aritmetik ortalaması kaçtır?`,(a+b)/2,"Toplamı ikiye böl.",`(${a}+${b})/2=${(a+b)/2}.`]
+  ];[q,ans,hint,sol]=cases[t];
+ }
+ if(typeof ans==="number" && Number.isFinite(ans)){
+   if(topic==="Olasılık" && ans<1){let opts=["0","1/6","2/5","1/2","1"];let answerMap={"0":0,"1/6":1/6,"2/5":.4,"1/2":.5,"1":1};let correct=opts.findIndex(x=>answerMap[x]===ans);if(correct<0){opts[0]=String(ans);correct=0;}let sh=(i*2)%5;opts=opts.slice(sh).concat(opts.slice(0,sh));addQuestion("Matematik",topic,level,q,opts,opts.findIndex(x=>answerMap[x]===ans),hint,sol);}
+   else numericQuestion("Matematik",topic,level,q,ans,hint,sol,i);
+ }else{
+   const choices=[String(ans),String(ans+1),String(ans-1),String(ans+2),String(ans+3)];
+   addQuestion("Matematik",topic,level,q,choices,0,hint,sol);
+ }
 }
 function makeTurkish(topic,i){
- const level=levels[Math.floor(i/15)],templates=[
- [`“${["Özenli","Tutarlı","Yalın","Kapsamlı","Özgün"][i%5]}” sözcüğüne yakın anlamlı seçenek hangisidir?`,["Dikkatli","Dağınık","Geçici","Eksik","Belirsiz"],0,"Yakın anlamı düşün.","Özenli, dikkatli anlamına gelir."],
- ["“Kitap okumak düşünce dünyasını geliştirir.” cümlesinin ana düşüncesi nedir?",["Okumanın düşünceyi geliştirdiği","Kitapların pahalı olduğu","Yazmanın zor olduğu","Her kitabın aynı olduğu","Düşünmenin gereksiz olduğu"],0,"Cümlenin verdiği temel mesajı bul.","Ana düşünce okumanın düşünceyi geliştirmesidir."],
- ["Aşağıdaki cümlelerin hangisinde neden-sonuç ilişkisi vardır?",["Yağmur yağdığı için maç ertelendi.","Yarın erkenden kalkacağım.","Kitabı masaya bıraktı.","Keşke gelebilseydin.","Bu soru oldukça kolay."],0,"“-dığı için” ifadesine dikkat et.","Maçın ertelenme nedeni yağmurdur."],
- ["“Bu işi başarabilirsin.” cümlesinin anlamı hangisidir?",["Güven ve olasılık bildirme","Pişmanlık","Şikâyet","Kesin yasak","Küçümseme"],0,"Konuşanın yaklaşımını belirle.","Cümle güven ve olasılık bildirir."],
- ["Aşağıdaki sözcüklerden hangisi zıt anlamlıdır: “hızlı”?",["Yavaş","Çabuk","Süratli","Atik","Seri"],0,"Karşıt anlamı seç.","Hızlı sözcüğünün zıttı yavaştır."],
- ["“Damlaya damlaya göl olur.” atasözünün anlamı nedir?",["Küçük birikimler zamanla büyür","Su her zaman göl olur","Çalışmak faydasızdır","Acele etmek gerekir","Göl kuruyabilir"],0,"Azların birikmesini anlatır.","Küçük birikimler zamanla büyük sonuç oluşturur."]
- ];
- let item=templates[i%templates.length];addQuestion("Türkçe",topic,level,item[0],item[1],item[2],item[3],item[4]);
+ const level=levels[Math.floor((i%60)/15)], t=i%6;
+ const sets={
+ "Sözcükte Anlam":[
+  ["“Özenli” sözcüğünün yakın anlamlısı hangisidir?",["Dikkatli","Dağınık","Geçici","Eksik","Belirsiz"],0,"Yakın anlamı düşün.","Özenli, dikkatli anlamına gelir."],
+  ["“Cömert” sözcüğünün zıt anlamlısı hangisidir?",["Cimri","Eli açık","Yardımsever","Paylaşımcı","Bonkör"],0,"Karşıt anlamı bul.","Cömert sözcüğünün zıttı cimridir."],
+  ["“Bu olay beni derinden etkiledi.” cümlesinde “etkiledi” sözcüğünün anlamı hangisidir?",["Duygulandırdı","Unutturdu","Şaşırttı","Güldürdü","Kızdırdı"],0,"Etkilemek sözcüğünün bağlamdaki anlamını düşün.","Burada etkilemek, duygusal iz bırakmak anlamındadır."],
+  ["“İnce” sözcüğü hangi cümlede mecaz anlamda kullanılmıştır?",["İnce bir davranış sergiledi.","İnce ip koptu.","İnce kumaş seçti.","İnce dal kırıldı.","İnce çizgi çizdi."],0,"Gerçek ölçü anlamı dışında kullanımını bul.","İnce davranış, nazik ve düşünceli davranış demektir."],
+  ["“Kulak vermek” deyiminin anlamı hangisidir?",["Dikkatle dinlemek","Görmezden gelmek","Yüksek sesle konuşmak","Bir şeyi unutmak","Karar değiştirmek"],0,"Deyimin mecaz anlamını düşün.","Kulak vermek, dikkatle dinlemek demektir."],
+  ["“Başarıya ulaşmak için düzenli çalıştı.” cümlesinde amaç anlamı hangi bölümde vardır?",["Başarıya ulaşmak için","Düzenli","Çalıştı","Başarıya","Ulaşmak"],0,"Eylemin hangi amaçla yapıldığını sor.","Çalışmanın amacı başarıya ulaşmaktır."]
+ ],
+ "Cümlede Anlam":[
+  ["Aşağıdaki cümlelerin hangisinde neden-sonuç ilişkisi vardır?",["Yağmur yağdığı için maç ertelendi.","Yarın erkenden kalkacağım.","Kitabı masaya bıraktı.","Keşke gelebilseydin.","Bu soru oldukça kolay."],0,"“-dığı için” ifadesine dikkat et.","Maçın ertelenme nedeni yağmurdur."],
+  ["“Daha başarılı olmak için her gün tekrar yapıyor.” cümlesinde hangi anlam vardır?",["Amaç-sonuç","Neden-sonuç","Koşul-sonuç","Karşılaştırma","Öneri"],0,"Eylemin hangi amaçla yapıldığını bul.","Tekrar yapmanın amacı başarılı olmaktır."],
+  ["Aşağıdaki cümlelerin hangisi koşul anlamı taşır?",["Düzenli çalışırsan konuları bitirirsin.","Bugün erkenden uyandı.","Kitabı dün aldı.","Hava oldukça soğuktu.","Sınav yarın yapılacak."],0,"“-sa/-se” ekine dikkat et.","Konuları bitirmek düzenli çalışma koşuluna bağlanmıştır."],
+  ["“Bu yıl geçen yıldan daha verimli geçti.” cümlesinde hangi anlam vardır?",["Karşılaştırma","Pişmanlık","Olasılık","Yakınma","Varsayım"],0,"İki dönem kıyaslanıyor.","Geçen yıl ile bu yıl karşılaştırılmıştır."],
+  ["“Keşke daha önce başlasaydım.” cümlesinde hangi duygu vardır?",["Pişmanlık","Sevinç","Kesinlik","Şaşkınlık","Öneri"],0,"Gerçekleşmemiş geçmişe yönelik duygu.","Kişi geç başladığı için pişmanlık duyuyor."],
+  ["“Bu kitabı mutlaka okumalısın.” cümlesi hangi anlamı taşır?",["Öneri","Neden","Koşul","Varsayım","Küçümseme"],0,"Karşı tarafa yapılan yönlendirmeyi bul.","Cümlede kitap okuma önerisi vardır."]
+ ],
+ "Paragraf":[
+  ["Bir paragrafta asıl anlatılmak istenen düşünceye ne denir?",["Ana düşünce","Örnek","Başlık","Yardımcı düşünce","Benzetme"],0,"Paragrafın temel mesajını düşün.","Ana düşünce paragrafın vermek istediği temel iletidir."],
+  ["Paragrafta düşünceyi açıklamak için verilen ayrıntılar neyi oluşturur?",["Yardımcı düşünceler","Ana başlık","Sonuç cümlesi","Konu dışı ifade","Soru kökü"],0,"Ana düşünceyi destekleyen ayrıntıları bul.","Yardımcı düşünceler ana düşünceyi açıklar ve destekler."],
+  ["Bir paragrafın konusu nasıl bulunur?",["Paragrafın bütününde ne anlatıldığına bakılarak","Yalnız ilk kelimeye bakılarak","En uzun cümle seçilerek","Yazarın adına bakılarak","Noktalama sayılarak"],0,"Metnin genel olarak üzerinde durduğu şeyi belirle.","Konu, paragrafın bütününde ele alınan kavram veya olaydır."],
+  ["Paragrafta düşüncenin akışını bozan cümle için ne söylenir?",["Anlam bütünlüğünü bozar","Ana düşünceyi kesin güçlendirir","Başlık olur","Her zaman sonuçtur","Giriş cümlesidir"],0,"Diğer cümlelerle ilgisini kontrol et.","Akışı bozan cümle paragrafın konu ve düşünce bütünlüğüne uymaz."],
+  ["Paragrafın giriş cümlesiyle ilgili hangisi doğrudur?",["Kendinden önceki bir cümleye bağlı olmamalıdır","Mutlaka bağlaçla başlamalıdır","Her zaman soru olmalıdır","Önceki cümleyi açıklamalıdır","Sonuç bildirmelidir"],0,"Paragrafın başlangıcını düşün.","Giriş cümlesi bağımsız ve konuyu başlatan nitelikte olmalıdır."],
+  ["Paragrafta örnekleme yapılmasının amacı nedir?",["Düşünceyi somutlaştırmak","Anlatımı belirsizleştirmek","Konuyu değiştirmek","Sonucu gizlemek","Karşılaştırmayı kaldırmak"],0,"Soyut düşüncenin anlaşılmasını kolaylaştırır.","Örnekler düşünceyi somutlaştırıp anlaşılır kılar."]
+ ],
+ "Ses Bilgisi":[
+  ["“Kitapçı” sözcüğünde hangi ses olayı vardır?",["Ünsüz benzeşmesi","Ünlü daralması","Ünsüz yumuşaması","Ünlü düşmesi","Kaynaştırma"],0,"p sert ünsüzünden sonra gelen c'nin ç'ye dönüşmesine dikkat et.","Sert ünsüz etkisiyle c, ç'ye dönüşmüştür."],
+  ["“Ağacı” sözcüğünde hangi ses olayı vardır?",["Ünsüz yumuşaması","Ünsüz benzeşmesi","Ünlü daralması","Ünlü türemesi","Ünsüz düşmesi"],0,"Ağaç sözcüğünün sonundaki ç'ye bak.","Ç, ünlüyle başlayan ek alınca c'ye dönüşmüştür."],
+  ["“Burnu” sözcüğünde hangi ses olayı vardır?",["Ünlü düşmesi","Ünsüz türemesi","Ünlü daralması","Ünsüz benzeşmesi","Kaynaştırma"],0,"Burun sözcüğüne iyelik eki getirildiğinde ne olur?","Burun sözcüğünde ikinci hecedeki u düşmüştür."],
+  ["“Başlıyor” sözcüğünde hangi ses olayı vardır?",["Ünlü daralması","Ünsüz yumuşaması","Ünlü düşmesi","Ünsüz türemesi","Ulama"],0,"-yor eki öncesindeki a sesine dikkat et.","Başla- fiilindeki a, -yor ekiyle ı'ya daralmıştır."],
+  ["“Hissetmek” sözcüğünde hangi ses olayı vardır?",["Ünsüz türemesi","Ünlü düşmesi","Ünsüz yumuşaması","Ünlü daralması","Kaynaştırma"],0,"His + etmek birleşimini düşün.","Birleşme sırasında s ünsüzü türemiştir."],
+  ["“Sınıfta” sözcüğünde hangi ses olayı vardır?",["Ünsüz benzeşmesi","Ünlü düşmesi","Ünsüz yumuşaması","Ünlü türemesi","Daralma"],0,"f sert ünsüzünden sonra gelen d'nin değişimine bak.","-da eki, sert ünsüz etkisiyle -ta olmuştur."]
+ ],
+ "Yazım Kuralları":[
+  ["Aşağıdaki cümlelerin hangisinde “de” doğru yazılmıştır?",["Ben de sizinle geleceğim.","Evde ki kitap benim.","Sende gel.","Okul da buluştuk.","Dünkü sınavda kolaydı."],0,"Bağlaç olan de ayrı yazılır.","Bağlaç olan de ayrı yazılır; cümlede doğru kullanım “Ben de”dir."],
+  ["Aşağıdaki sözcüklerden hangisinin yazımı doğrudur?",["Her şey","Herşey","Bir kaç","Yanlız","Hiç bir"],0,"Ayrı yazılan birleşik ifadeyi hatırla.","“Her şey” ayrı yazılır."],
+  ["Aşağıdaki cümlelerin hangisinde “ki” doğru yazılmıştır?",["Biliyorum ki başaracaksın.","Evdeki de ayrı yazılır.","Duydumki gelmiş.","Mademki ayrı yazılır.","Öyleki anlatamam."],0,"Bağlaç olan ki ayrı yazılır.","“Biliyorum ki” kullanımında ki bağlaçtır ve ayrı yazılır."],
+  ["Aşağıdaki kısaltmalardan hangisine gelen ek doğru yazılmıştır?",["TBMM'nin","TBMM nin","TBMM-nin","TBMMye","TBMM'ne"],0,"Büyük harfli kısaltmalara gelen ek kesmeyle ayrılır.","Kısaltmaya gelen ek kesme işaretiyle ayrılır."],
+  ["Aşağıdaki cümlelerin hangisinde sayıların yazımı doğrudur?",["Toplantı 15.30'da başlayacak.","Toplantı onbeş otuzda başlayacak.","Saat 15:30 da başlayacak.","15,30'da başlayacak.","Saat onbeş.30'da başlayacak."],0,"Saat ve dakika arasındaki gösterime dikkat et.","Saat ve dakika noktayla ayrılır; ek kesmeyle yazılır."],
+  ["Aşağıdaki sözcüklerden hangisi bitişik yazılır?",["Birçok","Her gün","Bir şey","Peş peşe","Art arda"],0,"Kalıplaşmış birleşik sözcüğü seç.","“Birçok” bitişik yazılır."]
+ ],
+ "Noktalama":[
+  ["Tamamlanmış cümlenin sonuna hangi işaret konur?",["Nokta","Virgül","İki nokta","Noktalı virgül","Kısa çizgi"],0,"Cümlenin bittiğini gösterir.","Tamamlanmış cümlenin sonuna nokta konur."],
+  ["Eş görevli sözcükleri ayırmak için genellikle hangi işaret kullanılır?",["Virgül","Nokta","Soru işareti","Üç nokta","Kesme işareti"],0,"Sıralı ögeleri ayırır.","Eş görevli sözcük ve söz grupları virgülle ayrılır."],
+  ["Doğrudan aktarılan sözlerden önce hangi işaret kullanılabilir?",["İki nokta","Nokta","Virgül","Ünlem","Kesme"],0,"Açıklama veya alıntı öncesini düşün.","Doğrudan aktarılan sözden önce iki nokta kullanılabilir."],
+  ["Soru anlamı taşıyan cümlenin sonuna hangi işaret konur?",["Soru işareti","Nokta","Virgül","Noktalı virgül","Kısa çizgi"],0,"Cümlenin soru olduğunu gösterir.","Soru cümlelerinin sonuna soru işareti konur."],
+  ["“Eyvah! Otobüsü kaçırdım.” cümlesinde “Eyvah” sözcüğünün sonuna hangi işaret gelmelidir?",["Ünlem","Virgül","Nokta","İki nokta","Noktalı virgül"],0,"Duygu bildiren sözcüğe dikkat et.","Eyvah sözü ünlemle ayrılır."],
+  ["Açıklama yapılacağını bildiren cümlede hangi işaret kullanılabilir?",["İki nokta","Soru işareti","Kesme","Üç nokta","Kısa çizgi"],0,"Ardından açıklama veya örnek gelir.","Açıklama öncesinde iki nokta kullanılabilir."]
+ ],
+ "Sözcük Türleri":[
+  ["“Güzel bir gün geçirdik.” cümlesinde “güzel” sözcüğü hangi türdedir?",["Sıfat","Zarf","Zamir","Edat","Bağlaç"],0,"İsmi nitelemektedir.","Güzel, gün adını nitelediği için sıfattır."],
+  ["“Hızlı koştu.” cümlesinde “hızlı” sözcüğü hangi türdedir?",["Zarf","Sıfat","İsim","Zamir","Bağlaç"],0,"Fiilin nasıl yapıldığını belirtir.","Hızlı, koşma eylemini durum yönünden belirttiği için zarftır."],
+  ["“Ben bugün geliyorum.” cümlesinde “ben” hangi türdedir?",["Zamir","Sıfat","Zarf","Edat","Ünlem"],0,"İsmin yerini tutar.","Ben kişi zamiridir."],
+  ["“Kitap ve defter aldım.” cümlesindeki “ve” hangi türdedir?",["Bağlaç","Edat","Zamir","Sıfat","Zarf"],0,"İki sözcüğü birbirine bağlar.","Ve bağlaçtır."],
+  ["“Ev gibi sessizdi.” cümlesinde “gibi” hangi türdedir?",["Edat","Bağlaç","Zamir","Fiil","Sıfat"],0,"Benzetme ilgisi kurar.","Gibi benzetme anlamı kuran edattır."],
+  ["“Ah, yine geç kaldım!” cümlesinde “Ah” hangi türdedir?",["Ünlem","Bağlaç","Edat","Zamir","Sıfat"],0,"Duygu bildirir.","Ah, duygu bildiren ünlemdir."]
+ ],
+ "Fiiller":[
+  ["“Yarın Ankara'ya gideceğim.” cümlesindeki fiilin zamanı hangisidir?",["Gelecek zaman","Geniş zaman","Şimdiki zaman","Görülen geçmiş zaman","Öğrenilen geçmiş zaman"],0,"-ecek/-acak ekine dikkat et.","Gideceğim fiili gelecek zaman bildirir."],
+  ["“Her sabah yürür.” cümlesindeki fiil hangi zamanı bildirir?",["Geniş zaman","Şimdiki zaman","Gelecek zaman","Görülen geçmiş zaman","Öğrenilen geçmiş zaman"],0,"Alışkanlık ve genel durum bildirir.","Yürür fiili geniş zamandadır."],
+  ["“Kitabı okudum.” cümlesindeki fiil hangi kiptir?",["Görülen geçmiş zaman","Öğrenilen geçmiş zaman","Gelecek zaman","Şimdiki zaman","Geniş zaman"],0,"-dı/-di ekine dikkat et.","Okudum görülen geçmiş zamandır."],
+  ["“Gelmelisin.” fiilinde hangi anlam vardır?",["Gereklilik","İstek","Şart","Emir","Haber"],0,"-malı/-meli ekini bul.","-malı/-meli gereklilik kipidir."],
+  ["“Keşke bize gelse.” cümlesindeki fiil hangi dilek kipindedir?",["Dilek-şart","Gereklilik","Emir","Haber","Geniş zaman"],0,"-sa/-se ekine dikkat et.","Gelse fiili dilek-şart kipindedir."],
+  ["“Koşarak geldi.” cümlesindeki fiilimsi hangisidir?",["Zarf-fiil","İsim-fiil","Sıfat-fiil","Çekimli fiil","Ek-fiil"],0,"-arak/-erek ekini incele.","Koşarak, zarf-fiildir."]
+ ],
+ "Cümlenin Ögeleri":[
+  ["“Ali dün okula gitti.” cümlesinin öznesi hangisidir?",["Ali","Dün","Okula","Gitti","Okula gitti"],0,"Yükleme kim sorusunu sor.","Giden kim? Ali."],
+  ["“Ayşe kitabı okudu.” cümlesinde belirtili nesne hangisidir?",["Kitabı","Ayşe","Okudu","Ayşe kitabı","Belirtili nesne yok"],0,"Yükleme neyi sorusunu sor.","Neyi okudu? Kitabı."],
+  ["“Çocuk bahçede oynuyor.” cümlesinde yer tamlayıcısı hangisidir?",["Bahçede","Çocuk","Oynuyor","Çocuk bahçede","Yok"],0,"Yükleme nerede sorusunu sor.","Nerede oynuyor? Bahçede."],
+  ["“Sabah erkenden uyandı.” cümlesinde zarf tümleci hangisidir?",["Sabah erkenden","Uyandı","Sabah","Erkenden","Özne"],0,"Ne zaman ve nasıl sorularını düşün.","Uyandığı zamanı belirten söz grubu zarf tümlecidir."],
+  ["“Öğretmen konuyu anlattı.” cümlesinin yüklemi hangisidir?",["Anlattı","Öğretmen","Konuyu","Öğretmen konuyu","Yok"],0,"Cümlede yargıyı bildiren ögeyi bul.","Yargı “anlattı” sözcüğüdür."],
+  ["“Babam bana bir kalem aldı.” cümlesinde dolaylı tümleç hangisidir?",["Bana","Babam","Bir kalem","Aldı","Babam bana"],0,"Kime sorusunu sor.","Kime aldı? Bana."]
+ ],
+ "Cümle Türleri":[
+  ["“Bugün hava çok güzel.” cümlesi yüklemin türüne göre nasıldır?",["İsim cümlesi","Fiil cümlesi","Eksiltili cümle","Soru cümlesi","Devrik cümle"],0,"Yüklem isim soyludur.","Güzel sözcüğü isim soylu yüklemdir."],
+  ["“Çocuklar bahçede oynuyor.” cümlesi yüklemin yerine göre nasıldır?",["Kurallı","Devrik","Eksiltili","Soru","Ünlem"],0,"Yüklem sonda mı?","Yüklem sonda olduğu için kurallıdır."],
+  ["“Ne zaman geleceksin?” cümlesi anlamına göre nasıldır?",["Soru","Olumlu","Olumsuz","Ünlem","Şart"],0,"Soru anlamı taşıyor.","Cümle soru cümlesidir."],
+  ["“Bu işi yapmadım.” cümlesi anlamına göre nasıldır?",["Olumsuz","Olumlu","Soru","Ünlem","Eksiltili"],0,"-ma olumsuzluk ekine dikkat et.","Yapmadım fiili olumsuzdur."],
+  ["“Kapıyı kapat!” cümlesi hangi türdedir?",["Emir","Soru","Şart","İstek","Haber"],0,"Bir eylem yapılması isteniyor.","Cümle emir anlamı taşır."],
+  ["“Akşam oldu, sokaklar sessiz...” cümlesinin sonu nasıl adlandırılır?",["Eksiltili","Kurallı","Devrik","Soru","Olumsuz"],0,"Yüklem tamamlanmamıştır.","Yargı tamamlanmadığı için eksiltili cümledir."]
+ ],
+ "Anlatım Bozuklukları":[
+  ["“Herkes kendi fikrini ve düşüncesini söyledi.” cümlesindeki anlatım bozukluğu hangi nedenle oluşmuştur?",["Gereksiz sözcük kullanımı","Özne eksikliği","Çatı uyuşmazlığı","Tamlama yanlışlığı","Ek yanlışlığı"],0,"Fikir ve düşünce yakın anlamlıdır.","Aynı anlamı karşılayan sözcükler gereksiz yere birlikte kullanılmıştır."],
+  ["“Bu konuda herkes fikir ve düşüncelerini açıkladılar.” cümlesindeki bozukluk nedir?",["Özne-yüklem uyumsuzluğu","Gereksiz sözcük","Tamlama hatası","Nesne eksikliği","Noktalama"],0,"Herkes tekil anlamlıdır.","Herkes öznesiyle yüklem tekil olmalıdır: açıkladı."],
+  ["“Kitabı okudu ve çok beğenildi.” cümlesinde hangi öge eksikliği vardır?",["Nesne eksikliği","Özne eksikliği","Dolaylı tümleç","Zarf tümleci","Yüklem"],0,"İkinci eylemi kimin yaptığı ve neyin beğenildiği belirsiz.","“Kitabı okudu ve onu çok beğendi” biçiminde nesne tamamlanabilir."],
+  ["“Yaklaşık tam iki saat bekledik.” cümlesindeki bozukluk nedir?",["Anlamca çelişen sözcükler","Özne eksikliği","Yüklem eksikliği","Tamlama yanlışlığı","Ek fiil"],0,"Yaklaşık ve tam sözcüklerinin anlam ilişkisini düşün.","Yaklaşık ve tam ifadeleri bu kullanımda çelişir."],
+  ["“Sorunu çözmek için çok uğraştı ama başaramadı.” cümlesinde anlatım bozukluğu var mıdır?",["Yoktur","Özne eksikliği vardır","Nesne eksikliği vardır","Gereksiz sözcük vardır","Tamlama yanlışı vardır"],0,"Cümlede anlam ve dil bilgisi uyumunu kontrol et.","Cümle kurallı ve anlamca tutarlıdır."],
+  ["“Öğrenciler sınava girdiler ve soruları çözdü.” cümlesinde hangi anlatım bozukluğu vardır?",["Kişi uyumsuzluğu","Gereksiz sözcük","Tamlama yanlışı","Çatı uyuşmazlığı","Noktalama"],0,"Eylemleri yapan kişilerin tutarlılığına bak.","Özne çoğul olduğu hâlde yüklem tekil kullanılmıştır; özne-yüklem uyumu sağlanmalıdır."]
+ ]
+ };
+ const list=sets[topic]||sets["Sözcükte Anlam"];
+ addShuffledQuestion("Türkçe",topic,level,list[t],i);
 }
 function makeChemistry(topic,i){
  const level=levels[Math.floor((i%60)/15)],n=2+(i%8),m=2+((i*3)%7);
@@ -124,8 +408,9 @@ function makeChemistry(topic,i){
  "Kimya Her Yerde":[["Sabun ve deterjanların temizlemedeki temel görevi nedir?",["Yağ ve kiri uzaklaştırmaya yardımcı olmak","Suyu metale dönüştürmek","Mikropları her koşulda yok etmek","Sertliği artırmak","Oksijeni tüketmek"],0,"Yağ ile su arasındaki etkileşimi düşün.","Yüzey aktif maddeler yağ ve kirin suyla uzaklaştırılmasını kolaylaştırır."],["Polimerlere örnek hangisidir?",["Polietilen","Sodyum atomu","Saf demir","Oksijen gazı","Helyum"],0,"Plastiklerin yapısındaki uzun zincirli maddeleri düşün.","Polietilen, tekrar eden birimlerden oluşan polimerdir."],["Gıda etiketlerinde katkı maddelerinin belirtilmesinin temel amacı nedir?",["İçerik hakkında tüketiciyi bilgilendirmek","Ürünün kütlesini gizlemek","Gıdayı elemente çevirmek","Son kullanma tarihini kaldırmak","Enerjiyi yok etmek"],0,"Tüketici bilgisi ve şeffaflık.","Etiketler içerik ve katkı maddeleri konusunda bilgi verir."],["Aşağıdakilerden hangisi kozmetik ürünlere örnektir?",["Şampuan","Çimento","Motor yağı","Cam kumu","Demir cevheri"],0,"Kişisel bakım ürününü seç.","Şampuan kişisel bakım ve kozmetik ürünüdür."],["Temizlik ürünlerini kullanırken en güvenli yaklaşım hangisidir?",["Etiketteki talimatlara uymak","Farklı ürünleri rastgele karıştırmak","Kapalı alanda yoğun solumak","İçecek şişesinde saklamak","Etiketi çıkarmak"],0,"Üretici güvenlik talimatlarını izle.","Temizlik ürünleri etiket talimatlarına uygun kullanılmalı, gelişigüzel karıştırılmamalıdır."],["Geri dönüştürülebilen plastiklerin ayrıştırılmasının yararı nedir?",["Atıkların yeniden ham maddeye dönüşmesini sağlamak","Çöp miktarını artırmak","Doğal kaynak tüketimini artırmak","Suyu kirletmek","Enerji üretimini durdurmak"],0,"Malzemenin tekrar kullanılmasını düşün.","Plastiklerin uygun ayrıştırılması geri kazanımı destekler."]]
  };
  const list=sets[topic]||sets["Kimya Bilimi"],item=list[i%list.length];
- addQuestion("Kimya",topic,level,item[0],item[1],item[2],item[3],item[4]);
+ addShuffledQuestion("Kimya",topic,level,item,i);
 }
+
 function makeBiology(topic,i){
  const level=levels[Math.floor((i%60)/15)];
  const sets={
@@ -140,19 +425,104 @@ function makeBiology(topic,i){
  "Güncel Çevre Sorunları":[["Biyolojik çeşitliliğin azalmasının nedenlerinden biri hangisidir?",["Habitat kaybı","Koruma alanlarının artması","Sürdürülebilir kullanım","Ağaçlandırma","Atıkların azaltılması"],0,"Yaşam alanlarının yok edilmesini düşün.","Habitat kaybı türlerin yaşam alanlarını daraltarak çeşitliliği azaltır."],["Küresel iklim değişikliğinin başlıca nedenlerinden biri hangisidir?",["Sera gazı salımlarının artması","Ozonun doğal oluşumu","Gelgitler","Ay'ın evreleri","Dünya'nın günlük dönüşü"],0,"Fosil yakıt kullanımını düşün.","İnsan kaynaklı sera gazı artışı küresel ısınmanın temel etkenlerindendir."],["Ötrofikasyon hangi durumla ilişkilidir?",["Suların azot ve fosforca zenginleşmesi","Toprağın tamamen kuruması","Atmosfer basıncının artması","Ozon tabakasının kalınlaşması","Deniz suyunun donması"],0,"Aşırı gübre ve besin tuzu girişi.","Besin tuzlarının artışı alg patlamalarına ve sudaki oksijenin azalmasına yol açabilir."],["Sürdürülebilir kalkınmanın amacı nedir?",["Gelecek kuşakların ihtiyaçlarını tehlikeye atmadan bugünün ihtiyaçlarını karşılamak","Tüm kaynakları hızla tüketmek","Üretimi tamamen durdurmak","Atıkları artırmak","Doğal alanları yok etmek"],0,"Bugün ve gelecek arasında denge.","Sürdürülebilirlik, gelecek kuşakların olanaklarını koruyarak bugünün ihtiyaçlarını karşılamayı hedefler."],["Atıkların kaynağında ayrıştırılması ne sağlar?",["Geri dönüşüm ve geri kazanımı kolaylaştırır","Atıkların doğaya karışmasını hızlandırır","Kirliliği artırır","Kaynak tüketimini artırır","Arıtmayı gereksiz kılar"],0,"Atık yönetiminin ilk adımlarından biri.","Kaynağında ayrıştırma geri dönüşümü kolaylaştırır."],["Ormansızlaşmanın sonuçlarından biri hangisidir?",["Habitat kaybı ve erozyon riskinin artması","Biyoçeşitliliğin kesin artması","Toprak oluşumunun hızlanması","Karbon tutulumunun artması","Su döngüsünün etkilenmemesi"],0,"Ağaç örtüsünün kaybını düşün.","Ormansızlaşma habitat kaybına, erozyona ve karbon depolamanın azalmasına yol açabilir."]]
  };
  const list=sets[topic]||sets["Yaşam Bilimi Biyoloji"],item=list[i%list.length];
- addQuestion("Biyoloji",topic,level,item[0],item[1],item[2],item[3],item[4]);
+ addShuffledQuestion("Biyoloji",topic,level,item,i);
 }
+
 function makePhysics(topic,i){
- const level=levels[Math.floor((i%60)/15)],n=2+i%12,templates=[
- [`Bir araç ${2*n} m yolu ${n} saniyede alırsa ortalama sürati kaç m/s olur?`,["1","2",String(n),String(n*2),"0"],1,"Sürat = yol / zaman.","Sürat = "+(2*n)+"/"+n+" = 2 m/s."],
- [`Kütlesi ${n} kg olan cisme ${n*2} N kuvvet uygulanır. İvmesi kaç m/s² olur?`,["1","2",String(n),String(n*2),"0"],1,"Newton: F=m·a.","a=F/m=2 m/s²."],
- [`${n} kg kütleli cismin ağırlığı (g=10 m/s²) kaç N'dur?`,[String(n),String(n*5),String(n*10),String(n*20),"10"],2,"Ağırlık=m·g.","G="+n+"×10="+n*10+" N."],
- [`Bir enerji dönüşümüne örnek hangisidir?`,["Elektrik enerjisinin ışığa dönüşmesi","Kütlenin yok olması","Zamanın durması","Sıcaklığın ölçülmemesi","Hacmin sıfırlanması"],0,"Lambayı düşün.","Lambada elektrik enerjisi ışık enerjisine dönüşür."],
- [`Isı hangi yönde aktarılır?`,["Sıcaktan soğuğa","Soğuktan sıcağa kendiliğinden","Her zaman aşağı","Yalnız vakumda","Aktarılmaz"],0,"Sıcaklık farkını düşün.","Isı kendiliğinden sıcak olandan soğuk olana geçer."],
- [`Basınç hangi ifadeyle hesaplanır?`,["Kuvvet/alan","Kütle×hacim","Yol/zaman","İş×zaman","Alan/kuvvet"],0,"Yüzeye etki eden kuvveti alanla ilişkilendir.","Basınç=P=F/A."]
- ];
- let item=templates[i%templates.length];addQuestion("Fizik",topic,level,item[0],item[1],item[2],item[3],item[4]);
+ const level=levels[Math.floor((i%60)/15)],a=2+(i%9),b=2+((i*3)%7),t=i%6;
+ let q="",ans=0,hint="",sol="";
+ if(topic==="Fizik Bilimine Giriş"){
+  const cases=[
+   ["Fizikte uzunluğun SI birimi hangisidir?",["Metre","Kilogram","Saniye","Amper","Kelvin"],0,"Temel SI birimlerini hatırla.","Uzunluğun SI birimi metredir."],
+   ["Kütlenin SI birimi hangisidir?",["Kilogram","Newton","Metre","Joule","Pascal"],0,"Kütle ile ağırlığı ayır.","Kütlenin SI birimi kilogramdır."],
+   ["Aşağıdakilerden hangisi skaler büyüklüktür?",["Sürat","Kuvvet","Hız","İvme","Yer değiştirme"],0,"Yön gerektirmeyen büyüklüğü seç.","Sürat yalnız sayısal değerle ifade edilir."],
+   ["Aşağıdakilerden hangisi vektörel büyüklüktür?",["Kuvvet","Kütle","Zaman","Sıcaklık","Enerji"],0,"Büyüklük ve yönü birlikte düşün.","Kuvvet yönü ve büyüklüğü olan vektörel bir niceliktir."],
+   ["Fizik bilimi temel olarak neyi inceler?",["Madde, enerji ve etkileşimlerini","Canlıların sınıflandırılmasını","Dil kurallarını","Tarihî olayları","Yalnız gezegenleri"],0,"Doğa olaylarını inceleyen bilimdir.","Fizik madde, enerji, hareket ve etkileşimleri inceler."],
+   ["Ölçüm sonucunda birim kullanmanın amacı nedir?",["Büyüklüğü standart biçimde ifade etmek","Ölçümü belirsizleştirmek","Hata oluşturmak","Sayıyı gizlemek","Yönü kaldırmak"],0,"Ortak ölçüm standardını düşün.","Birimler ölçümlerin anlaşılır ve karşılaştırılabilir olmasını sağlar."]
+  ];let z=cases[t];addShuffledQuestion("Fizik",topic,level,z,i);return;
+ }
+ if(topic==="Madde ve Özellikleri"){
+  const cases=[
+   [`Kütlesi ${a*2} g, hacmi ${a} cm³ olan maddenin özkütlesi kaç g/cm³'tür?`,2,"Özkütle=kütle/hacim.",`${a*2}/${a}=2 g/cm³.`],
+   ["Maddenin miktarına bağlı olan özellik hangisidir?",["Kütle","Özkütle","Sıcaklık","Erime noktası","Kaynama noktası"],0,"Madde miktarı değişince değişen özelliği bul.","Kütle madde miktarına bağlıdır."],
+   ["Aynı koşullarda saf maddeler için ayırt edici özellik hangisidir?",["Özkütle","Kütle","Hacim","Ağırlık","Uzunluk"],0,"Madde miktarından bağımsız özelliği düşün.","Özkütle saf maddeler için ayırt edici olabilir."],
+   ["Sıvının hacmini ölçmek için hangi araç kullanılır?",["Dereceli silindir","Termometre","Dinamometre","Ampermetre","Kronometre"],0,"Hacim ölçüm aracını seç.","Sıvı hacmi dereceli silindirle ölçülebilir."],
+   ["Katı basıncını artırmak için hangi değişiklik yapılabilir?",["Temas alanını azaltmak","Kuvveti azaltmak","Temas alanını artırmak","Cismi hafifletmek","Yüzeyi büyütmek"],0,"Basınç kuvvetle doğru, alanla ters orantılıdır.","Aynı kuvvette alan azalırsa basınç artar."],
+   ["Bir maddenin kütlesi değişmeden hacmi artarsa özkütlesi nasıl değişir?",["Azalır","Artar","Değişmez","Sıfır olur","Önce artar sonra azalır"],0,"d=m/V bağıntısını kullan.","Kütle sabitken hacim artarsa özkütle azalır."]
+  ];let z=cases[t];if(typeof z[1]==="number")numericQuestion("Fizik",topic,level,z[0],z[1],z[2],z[3],i);else addShuffledQuestion("Fizik",topic,level,z,i);return;
+ }
+ if(topic==="Hareket ve Kuvvet"){
+  const cases=[
+   [`Bir araç ${a*10} m yolu ${a*2} saniyede alırsa ortalama sürati kaç m/s olur?`,5,"Sürat=yol/zaman.",`${a*10}/${a*2}=5 m/s.`],
+   [`Kütlesi ${a} kg olan cisme ${a*3} N net kuvvet uygulanırsa ivmesi kaç m/s² olur?`,3,"F=ma bağıntısını kullan.",`a=F/m=${a*3}/${a}=3 m/s².`],
+   [`${a} m/s hızla ${b} saniye hareket eden cisim kaç metre yol alır?`,a*b,"Yol=hız×zaman.",`${a}×${b}=${a*b} m.`],
+   ["Bir cisme etki eden net kuvvet sıfırsa cisim için hangisi kesinlikle doğrudur?",["İvmesi sıfırdır","Kesinlikle duruyordur","Hızı kesinlikle artar","Yönü sürekli değişir","Kütlesi sıfırdır"],0,"Newton'un birinci yasasını hatırla.","Net kuvvet sıfırsa ivme sıfırdır; cisim durabilir veya sabit hızla hareket edebilir."],
+   ["Etki-tepki kuvvetleri için hangisi doğrudur?",["Farklı cisimlere etki eder","Aynı cisme etki eder","Büyüklükleri farklıdır","Aynı yöndedir","Birbirini yok eder"],0,"Newton'un üçüncü yasasını düşün.","Etki ve tepki kuvvetleri eşit büyüklükte, zıt yönlü ve farklı cisimler üzerindedir."],
+   ["Hızın zamana göre değişimine ne denir?",["İvme","Yer değiştirme","Sürat","Kütle","Enerji"],0,"Hız değişim oranı.","İvme, hız değişiminin zamana oranıdır."]
+  ];let z=cases[t];if(typeof z[1]==="number")numericQuestion("Fizik",topic,level,z[0],z[1],z[2],z[3],i);else addShuffledQuestion("Fizik",topic,level,z,i);return;
+ }
+ if(topic==="İş Güç Enerji"){
+  const cases=[
+   [`${a} N kuvvet, cismi kuvvet yönünde ${b} m hareket ettirirse yapılan iş kaç J olur?`,a*b,"İş=kuvvet×yer değiştirme.",`${a}×${b}=${a*b} J.`],
+   [`${a*10} J iş ${a*2} saniyede yapılırsa güç kaç W olur?`,5,"Güç=iş/zaman.",`${a*10}/${a*2}=5 W.`],
+   [`Kütlesi ${a} kg olan cisim ${b} m/s hızla hareket ediyorsa kinetik enerjisi kaç J'dür?`,a*b*b/2,"Eₖ=½mv².",`½×${a}×${b}²=${a*b*b/2} J.`],
+   ["Bir cisim yerden yükseltildiğinde hangi enerji türü artar?",["Çekim potansiyel enerjisi","Ses enerjisi","Elektrik yükü","Kütle","Basınç"],0,"Yükseklikle ilişkili enerjiyi düşün.","Yükseklik arttıkça çekim potansiyel enerjisi artar."],
+   ["Sürtünmesiz ortamda mekanik enerji için hangisi doğrudur?",["Korunur","Sürekli artar","Sürekli azalır","Sıfırlanır","Kütleye dönüşür"],0,"Enerjinin korunumu ilkesini hatırla.","Sürtünme yoksa kinetik ve potansiyel enerjilerin toplamı korunur."],
+   ["Elektrik enerjisinin lambada ışık ve ısıya dönüşmesi hangi kavramdır?",["Enerji dönüşümü","Enerji yok olması","Kütle azalması","Basınç artışı","Hız değişimi"],0,"Enerji farklı türlere dönüşebilir.","Lambada elektrik enerjisi ışık ve ısı enerjisine dönüşür."]
+  ];let z=cases[t];if(typeof z[1]==="number")numericQuestion("Fizik",topic,level,z[0],z[1],z[2],z[3],i);else addShuffledQuestion("Fizik",topic,level,z,i);return;
+ }
+ if(topic==="Isı ve Sıcaklık"){
+  const cases=[
+   ["Isı hangi yönde kendiliğinden aktarılır?",["Sıcaktan soğuğa","Soğuktan sıcağa","Her zaman yukarı","Yalnız katılarda","Aktarılmaz"],0,"Sıcaklık farkını düşün.","Isı kendiliğinden sıcak olandan soğuk olana aktarılır."],
+   ["Sıcaklığın SI birimi hangisidir?",["Kelvin","Joule","Newton","Pascal","Watt"],0,"Temel sıcaklık birimini hatırla.","SI sıcaklık birimi kelvindir."],
+   [`Kütlesi ${a} kg olan suyun sıcaklığı 1 °C artırılırken yaklaşık kaç kcal ısı gerekir? (c=1 kcal/kg°C)`,a,"Q=m·c·ΔT.",`Q=${a}×1×1=${a} kcal.`],
+   ["Saf bir maddenin hâl değişimi sırasında sıcaklığı (basınç sabitken) nasıl değişir?",["Sabit kalır","Sürekli artar","Sürekli azalır","Önce sıfır olur","Rastgele değişir"],0,"Hâl değişiminde alınan/verilen ısıyı düşün.","Saf maddede hâl değişimi sırasında sıcaklık sabit kalır."],
+   ["Isı ve sıcaklık için hangisi doğrudur?",["Isı enerji aktarımıdır, sıcaklık ölçüdür","İkisi aynı kavramdır","Sıcaklık enerji birimidir","Isı termometreyle ölçülür","İkisi de kütleye eşittir"],0,"Enerji aktarımı ile ölçülen büyüklüğü ayır.","Isı enerji aktarımıdır; sıcaklık termometreyle ölçülen bir büyüklüktür."],
+   ["Isı aktarımının temas olmadan gerçekleşebildiği yol hangisidir?",["Işıma","İletim","Taşınım","Sürtünme","Yoğuşma"],0,"Güneş'ten Dünya'ya enerji gelişini düşün.","Işıma elektromanyetik dalgalarla ve temas olmadan gerçekleşebilir."]
+  ];let z=cases[t];if(typeof z[1]==="number")numericQuestion("Fizik",topic,level,z[0],z[1],z[2],z[3],i);else addShuffledQuestion("Fizik",topic,level,z,i);return;
+ }
+ if(topic==="Basınç"){
+  const cases=[
+   [`${a*10} N kuvvet ${a*2} m² alana dik uygulanırsa basınç kaç Pa olur?`,5,"P=F/A.",`${a*10}/${a*2}=5 Pa.`],
+   ["Katılarda basınç hangi durumda artar?",["Kuvvet artıp temas alanı azalırsa","Kuvvet azalırsa","Temas alanı artarsa","Kuvvet sıfırlanırsa","Yüzey alanı sonsuz olursa"],0,"P=F/A bağıntısını kullan.","Kuvvet artışı ve alan azalışı basıncı artırır."],
+   ["Sıvı basıncı derinlik arttıkça nasıl değişir?",["Artar","Azalır","Değişmez","Sıfır olur","Önce azalır"],0,"Sıvı sütununun yüksekliğini düşün.","Sıvı basıncı derinlikle artar."],
+   ["Açık hava basıncını ölçen araç hangisidir?",["Barometre","Termometre","Dinamometre","Ampermetre","Kronometre"],0,"Atmosfer basıncı ölçüm aracı.","Barometre açık hava basıncını ölçer."],
+   ["Sıvı basıncı hangi büyüklüğe bağlı değildir?",["Kabın şekline","Sıvının yoğunluğuna","Derinliğe","Yer çekimi ivmesine","Sıvı cinsine"],0,"Aynı derinlikte sıvı basıncı bağıntısını düşün.","Sıvı basıncı kabın şekline bağlı değildir."],
+   ["Aynı kuvvet daha küçük yüzeye uygulanırsa basınç nasıl değişir?",["Artar","Azalır","Değişmez","Sıfır olur","Yön değiştirir"],0,"Basınç alanla ters orantılıdır.","Alan küçüldüğünde basınç artar."]
+  ];let z=cases[t];if(typeof z[1]==="number")numericQuestion("Fizik",topic,level,z[0],z[1],z[2],z[3],i);else addShuffledQuestion("Fizik",topic,level,z,i);return;
+ }
+ if(topic==="Kaldırma Kuvveti"){
+  const cases=[
+   ["Sıvı içindeki cisme etki eden kaldırma kuvvetinin yönü hangisidir?",["Yukarı","Aşağı","Yatay","Hareket yönünde","Her zaman sağa"],0,"Ağırlığa zıt yönü düşün.","Kaldırma kuvveti yukarı yönlüdür."],
+   ["Bir cismin sıvıda yüzmesi için ortalama özkütlesi sıvının özkütlesine göre nasıl olmalıdır?",["Daha küçük","Daha büyük","Her zaman eşit","Sıfırdan küçük","Önemsiz"],0,"Yüzen cisimde ağırlık ve kaldırma kuvveti dengelenir.","Yüzen cismin ortalama özkütlesi sıvınınkinden küçüktür."],
+   ["Cisim sıvıya daha fazla batırıldığında, tamamen batmamışsa kaldırma kuvveti genellikle nasıl değişir?",["Artar","Azalır","Değişmez","Sıfır olur","Yön değiştirir"],0,"Batan hacim artar.","Batan hacim arttıkça yer değiştiren sıvı ve kaldırma kuvveti artar."],
+   ["Kaldırma kuvveti hangi büyüklüğe bağlıdır?",["Yer değiştiren sıvının ağırlığına","Cismin rengine","Kabın şekline tek başına","Sıvının kokusuna","Cismin sıcaklığına tek başına"],0,"Arşimet ilkesini hatırla.","Kaldırma kuvveti yer değiştiren sıvının ağırlığına eşittir."],
+   ["Yoğunluğu sudan küçük olan tahta parçası suda nasıl davranır?",["Yüzer","Batar","Askıda kalır","Buharlaşır","Çözünür"],0,"Ortalama özkütleleri karşılaştır.","Tahtanın özkütlesi sudan küçükse yüzer."],
+   ["Sıvı içinde askıda kalan cisim için hangi durum geçerlidir?",["Cismin ağırlığı kaldırma kuvvetine eşittir","Ağırlık sıfırdır","Kaldırma kuvveti sıfırdır","Cisim mutlaka yüzeydedir","Cisim kesinlikle batar"],0,"Denge koşulunu düşün.","Askıda dengede ağırlık ve kaldırma kuvveti eşittir."]
+  ];addShuffledQuestion("Fizik",topic,level,cases[t],i);return;
+ }
+ if(topic==="Elektrik"){
+  const cases=[
+   [`${a} A akım ${b} saniye sürerse iletilen yük kaç C olur?`,a*b,"Q=I·t.",`Q=${a}×${b}=${a*b} C.`],
+   [`${a} V gerilim ve ${a*2} Ω direnç varsa akım kaç A olur?`,0.5,"Ohm yasası: I=V/R.",`I=${a}/${a*2}=0,5 A.`],
+   ["Elektrik akımının SI birimi hangisidir?",["Amper","Volt","Ohm","Watt","Coulomb"],0,"Akım birimini hatırla.","Elektrik akımının birimi amperdir."],
+   ["Aynı gerilimde direnç artarsa akım nasıl değişir?",["Azalır","Artar","Değişmez","Sıfırdan büyük olamaz","Yönü zorunlu değişir"],0,"I=V/R bağıntısını kullan.","Gerilim sabitken direnç artarsa akım azalır."],
+   ["Elektrik yükünün birimi hangisidir?",["Coulomb","Amper","Volt","Ohm","Watt"],0,"Yük birimini hatırla.","Elektrik yükünün birimi coulomb'dur."],
+   ["İletken bir cisimde elektrik yükleri hangi taneciklerin hareketiyle taşınır?",["Elektronlar","Protonlar","Nötronlar","Çekirdekler","Atom kütlesi"],0,"Metallerde hareketli yük taşıyıcılarını düşün.","Metallerde elektrik akımı serbest elektronların hareketiyle oluşur."]
+  ];let z=cases[t];if(typeof z[1]==="number")numericQuestion("Fizik",topic,level,z[0],z[1],z[2],z[3],i);else addShuffledQuestion("Fizik",topic,level,z,i);return;
+ }
+ if(topic==="Optik"){
+  const cases=[
+   ["Işığın düzgün ve parlak yüzeyden geri dönmesine ne denir?",["Yansıma","Kırılma","Soğurulma","Girişim","Kutuplanma"],0,"Ayna olayını düşün.","Işığın yüzeye çarpıp geri dönmesi yansımadır."],
+   ["Işık bir ortamdan başka ortama geçerken doğrultu değiştirirse hangi olay gerçekleşir?",["Kırılma","Yansıma","Gölge","Soğurulma","Dağılma"],0,"Ortam değişiminde hız da değişebilir.","Işığın ortam değiştirirken yön değiştirmesi kırılmadır."],
+   ["Düz aynada görüntünün özellikleri hangisidir?",["Sanal, düz ve cisimle aynı boyda","Gerçek ve ters","Her zaman küçük","Her zaman büyük","Ekrana düşürülebilir"],0,"Düz aynanın görüntü özelliklerini hatırla.","Düz ayna sanal, düz ve cisimle aynı boyda görüntü oluşturur."],
+   ["Işığın boşluktaki hızı yaklaşık kaç m/s'dir?",["3×10⁸","3×10⁶","3×10⁴","300","1500"],0,"Işık hızının bilinen değerini hatırla.","Işık boşlukta yaklaşık 3×10⁸ m/s hızla yayılır."],
+   ["Bir merceğin ışığı bir noktada toplaması hangi merceğin özelliğidir?",["İnce kenarlı mercek","Kalın kenarlı mercek","Düz ayna","Prizma","Saydam olmayan cisim"],0,"Yakınsak merceği düşün.","İnce kenarlı mercek paralel ışınları odakta toplar."],
+   ["Beyaz ışığın renklerine ayrılması hangi olaydır?",["Ayrışma","Yansıma","Tam yansıma","Gölge","Elektriklenme"],0,"Prizmadan geçen ışığı düşün.","Beyaz ışık farklı dalga boylarına ayrılabilir."]
+  ];addShuffledQuestion("Fizik",topic,level,cases[t],i);return;
+ }
 }
+
 Object.entries(curriculum.TYT).forEach(([sub,topics])=>topics.forEach(topic=>{for(let i=0;i<60;i++){if(sub==="Matematik")makeMath(topic,i);else if(sub==="Türkçe")makeTurkish(topic,i);else if(sub==="Fizik")makePhysics(topic,i);else if(sub==="Kimya")makeChemistry(topic,i);else if(sub==="Biyoloji")makeBiology(topic,i)}}));
 const STORAGE_KEY = "pusula2027v2";
 const BACKUP_KEY = "pusula2027v2_backup";
@@ -204,7 +574,7 @@ if (!store) {
 }
 store.solved=store.solved||0;store.correct=store.correct||0;store.wrong=store.wrong||[];store.results=store.results||{};store.tasks=store.tasks||[];store.adaptiveAdded=store.adaptiveAdded||{};
 // Önceden kazanılmış ek soru haklarını sayfa açıldığında tekrar bankaya yükle.
-Object.entries(store.adaptiveAdded).forEach(([key,count])=>{let [sub,topic]=key.split("|");for(let i=0;i<count;i++){let ix=60+i;if(sub==="Kimya")makeChemistry(topic,ix);else if(sub==="Biyoloji")makeBiology(topic,ix);else if(sub==="Fizik")makePhysics(topic,ix);else if(sub==="Matematik")makeMath(topic,ix);}});
+Object.entries(store.adaptiveAdded).forEach(([key,count])=>{let [sub,topic]=key.split("|");for(let i=0;i<count;i++){let ix=60+i;if(sub==="Kimya")makeChemistry(topic,ix);else if(sub==="Biyoloji")makeBiology(topic,ix);else if(sub==="Fizik")makePhysics(topic,ix);else if(sub==="Matematik")makeMath(topic,ix);else if(sub==="Türkçe")makeTurkish(topic,ix);}});
 function save() {
     try {
         if (!validStore(store)) {
