@@ -246,7 +246,15 @@ function renderToday(){let today=new Date().toISOString().slice(0,10),tasks=stor
 document.getElementById("taskDate").value=new Date().toISOString().slice(0,10);
 let examSet=[],ei=0,examStarted=false,examInterval=null,seconds=1200,examScore=0;
 function startExam(){clearInterval(examInterval);examSet=bank.slice().sort(()=>Math.random()-.5).slice(0,10);ei=0;examScore=0;examStarted=true;seconds=1200;document.getElementById("examResult").innerHTML="";renderExamQ();updateTimer();examInterval=setInterval(()=>{seconds--;updateTimer();if(seconds<=0)finishExam();},1000);}
-function updateTimer(){document.getElementById("timer").textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}
+function updateTimer() {
+    const clock = document.getElementById("examClock");
+
+    if (clock) {
+        clock.textContent =
+            Math.floor(seconds / 60) + ":" +
+            String(seconds % 60).padStart(2, "0");
+    }
+}
 function renderExamQ(){if(ei>=examSet.length){finishExam();return;}renderQ("examQuiz",examSet,ei,true);document.getElementById("examBar").style.width=(ei/examSet.length*100)+"%";}
 function examChoose(n){answer(n,examSet,ei,"examQuiz",true);if(n===examSet[ei].c)examScore++;}
 function examHint(){document.getElementById("examQuizfeedback").innerHTML=`<div class="feedback">${examSet[ei].h}</div>`;}
